@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bowls Pub / Crackerjack Expense Report October 2026</title>
+<style>
+:root{
+  --bg:#f6f5f2;--panel:#ffffff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e4e2dc;--soft:#f0efea;
+  --accent:#1f5f8b;--accent-soft:#e7f1fb;
+  --fix:#b42318;--fix-bg:#fdecea;--check:#b54708;--check-bg:#fdf0e3;--price:#8a6100;--price-bg:#fbf3d9;
+  --cut:#5b45c2;--cut-bg:#efedff;--rcpt:#55534e;--rcpt-bg:#eeede9;--ok:#1d7a3e;--ok-bg:#e5f4e4;
+  --act:#b42318;--act-bg:#fff4f2;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151513;--panel:#1e1e1b;--ink:#ecebe6;--muted:#a3a19a;--line:#33322e;--soft:#26251f;
+  --accent:#7fb6e0;--accent-soft:#1c2b38;
+  --fix:#ff8a7a;--fix-bg:#3a1d19;--check:#f6b26b;--check-bg:#3a2a17;--price:#e8c768;--price-bg:#352c12;
+  --cut:#b3a6ff;--cut-bg:#28234a;--rcpt:#c9c7c0;--rcpt-bg:#2c2b27;--ok:#7fd49a;--ok-bg:#1b3323;
+  --act:#ff8a7a;--act-bg:#2d1a17;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1560px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:19px;margin:36px 0 6px}
+h3{font-size:15px;margin:0}
+p{margin:6px 0}
+.sub{color:var(--muted);font-size:13px}
+.lead{font-size:15px;max-width:900px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--muted)}
+.good{color:var(--ok)}.bad{color:var(--fix)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input[type=search]{flex:1;min-width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--panel);color:var(--ink);padding:7px 11px;font:inherit;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:#fff}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 11px;border-radius:8px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{font-weight:600;color:var(--act)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:12px;color:var(--muted);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:650;background:var(--soft)}
+tr.actioned td{background:var(--act-bg)}
+tr.actioned td:first-child{box-shadow:inset 3px 0 0 var(--act)}
+td.act{width:150px;white-space:nowrap}
+.act select.who{font:12px/1.2 inherit;font-family:inherit;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 4px;max-width:140px;cursor:pointer}
+tr.actioned .act select.who{color:var(--act);border-color:var(--act);font-weight:600}
+tr.done .act select.who{color:var(--ok);border-color:var(--ok)}
+.act .dn{margin-top:5px}
+.act .dn[hidden]{display:none}
+.act .dt{display:block;font-size:11px;color:var(--ok);margin-top:2px;white-space:normal}
+tr.done td{background:var(--ok-bg)}
+tr.done td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+tr.done .act .dn{color:var(--ok);font-weight:600}
+.whof{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer}
+td.note{min-width:150px;width:13%}
+.notenames{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px;font-size:13px;color:var(--muted)}
+.notenames input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 8px;width:150px}
+th.nh{min-width:150px}
+.act label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;font-size:12px;color:var(--muted)}
+.act input{width:16px;height:16px;accent-color:var(--ok);cursor:pointer}
+tr.actioned .act label{color:var(--act);font-weight:600}
+textarea.nt{width:100%;min-height:30px;resize:vertical;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:12px/1.4 inherit;font-family:inherit;padding:5px 6px}
+textarea.nt:hover{border-color:var(--line)}
+textarea.nt:focus{outline:none;border-color:var(--accent);background:var(--panel)}
+textarea.nt.has{background:var(--accent-soft);border-color:transparent}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.6;white-space:normal}
+.b-fix{background:var(--fix-bg);color:var(--fix)}.b-check{background:var(--check-bg);color:var(--check)}
+.b-price{background:var(--price-bg);color:var(--price)}.b-cut{background:var(--cut-bg);color:var(--cut)}
+.b-rcpt{background:var(--rcpt-bg);color:var(--rcpt)}.b-info{background:var(--ok-bg);color:var(--ok)}
+details.acct{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:8px;overflow:hidden}
+details.acct summary{cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:center;list-style:none;flex-wrap:wrap}
+details.acct summary::-webkit-details-marker{display:none}
+details.acct summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+details.acct[open] summary::before{transform:rotate(90deg)}
+details.acct summary .amt{margin-left:auto;font-weight:650;font-variant-numeric:tabular-nums}
+details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
+.pill{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px}
+.pill.f{color:var(--fix);border-color:var(--fix-bg);background:var(--fix-bg)}
+.pill.a{color:#fff;background:var(--act);border-color:var(--act)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.hide{display:none!important}
+.foot{margin-top:28px;color:var(--muted);font-size:12px}
+.saved{font-size:12px;color:var(--muted)}
+@media print{
+  .bar,.noprint{display:none!important}
+  body{background:#fff}
+  details.acct{break-inside:avoid}
+  textarea.nt{border:0;background:none!important}
+}
+@media (max-width:640px){h1{font-size:21px}.kpi .v{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back noprint" href="../#2026-10" style="display:inline-block;margin-bottom:10px;font-size:13px;color:var(--accent);text-decoration:none">← All expense reports</a>
+  <h1>Bowls Pub / Crackerjack Expense Report – October 2026</h1>
+  <div class="sub">Your Mate Bowlsy Pty Ltd (Bowls Pub) · 1–31 October 2026 · Updated 8 Dec 2026 for Christen McGarry · All figures ex-GST from Xero</div>
+  <div class="kpis" id="kpis"></div>
+  <p class="lead">The Bowls Pub (Crackerjack) spent <b>$46.4k</b> on operating expenses in October: <b>$9.6k (26%) over</b> the $36.8k budget and level with October last year. Cost of sales is left out, as in the Q1 report.</p><p class="lead">Rent is most of the overspend again: Good Mates Property Trust 2 charged $16,250 rent, $1,500 outgoings and the $1,000 a month of extra FY27 outgoings, <b>$6.4k over budget</b>. The rest is entertainment ($2.9k, budget $1.3k), new content creation from Contento ($1,300, not budgeted) and equipment hire. There's one duplicate line to fix (Finley Wegener, $200) and a butcher's bill coded to entertainment.</p>
+  <div class="bar noprint">
+    <input type="search" id="q" placeholder="Search transactions, suppliers, notes…">
+    <div class="seg" id="view">
+      <button data-v="all" class="on">All</button>
+      <button data-v="flagged">Flagged</button>
+      <button data-v="action">Open actions <span id="cnt2"></span></button>
+      <button data-v="done">Done <span id="cnt3"></span></button>
+      <button data-v="notes">With notes</button>
+    </div>
+    <select class="whof" id="whof" aria-label="Show actions assigned to"></select>
+    <span class="count" id="cnt"></span>
+    <button class="btn" id="expand">Expand all</button>
+    <button class="btn" id="csv">Export action list (CSV)</button>
+    <button class="btn primary" id="savecopy">Save copy with notes</button>
+    <button class="btn" onclick="window.print()">Print</button>
+    <span class="saved" id="saved"></span>
+  </div>
+  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are shared across all the expense reports on this device.</span></div>
+
+  
+  <h2>Account summary</h2>
+  <p class="sub">Each account vs last month, October last year and the Bowls Pub budget, sorted by October spend.</p>
+  <div class="card scroll"><table id="summary"></table></div>
+  <p class="sub" style="margin-top:8px">Operating expenses only. “Rent – Outgoings” is budgeted separately but billed inside Rent, so the two are combined. $8.9k of October costs are recharged from Your Mates Brewing Co (Shared Business Expense $4.4k, digital ads $2.1k, power $1.9k, equipment hire $0.6k). Budget is “FY25 Forecast w/ Asian” (October 2026 column).</p>
+
+  <h2>Incorrect, missing or miscoded transactions</h2>
+  <p class="sub">7 items to fix or check, most important first.</p>
+  <div class="card scroll"><table id="issues"></table></div>
+  <p class="sub" style="margin-top:8px">Quiz Meisters repeats weekly with different invoice numbers – that's five quiz nights, not a duplicate.</p>
+
+  <h2>Price increases over time</h2>
+  <p class="sub">Cleaning suppliers have all put prices up since last year. The towel jump may be a bigger carton, so check the invoice.</p>
+  <div class="card scroll"><table id="prices"></table></div>
+
+  <h2>Spend to cut or that looks overpriced</h2>
+  <p class="sub">Rent is still the biggest lever, and it's a related-party lease. Entertainment and content are quicker wins.</p>
+  <div class="card scroll"><table id="cuts"></table></div>
+
+  <h2>Transactions by account</h2>
+  <p class="sub">All 153 October 2026 transactions in operating expense accounts (13 flagged); each account total matches the Xero P&amp;L. Price flags compare the unit price with the earliest quarter it was bought from the same supplier. Type: PI = bill, SM = spend money, MJ = manual journal, RM = receive money.</p>
+  <div class="legend">
+    <span class="badge b-fix">Fix – miscoded, wrong period or missing</span>
+    <span class="badge b-check">Check – possible duplicate or error</span>
+    <span class="badge b-price">Price up</span>
+    <span class="badge b-cut">Cut? / over budget</span>
+    <span class="badge b-rcpt">No receipt</span>
+  </div>
+  <div id="accts"></div>
+
+  <p class="foot">Source: Xero Account Transactions and Profit &amp; Loss, pulled 8 Dec 2026 from the Your Mate Bowlsy Pty Ltd Xero file, budget “FY25 Forecast w/ Asian” (October 2026 column). Your Mates Brewing Co. departments are in separate reports. Actions and notes save in this browser automatically; use <b>Save copy with notes</b> to keep or send a version that carries them.</p>
+</div>
+<script id="saved-state" type="application/json">{}</script>
+<script>
+/* ---------- DATA ---------- */
+const CONFIG={"key": "ymb-bowlspub-2026-10-v1-", "file": "Bowls-Pub-Expense-Report-Oct-2026", "title": "Bowls Pub / Crackerjack Expense Report – October 2026", "kpis": [["October operating expenses", "$46.4k", "Excludes cost of sales (food, drinks, bar & kitchen wages)"], ["Budget", "$36.8k", "<span class='bad'>$9.6k (26%) over<\/span>"], ["October last year", "$46.4k", "Level with Oct 2025"], ["Rent (related party)", "$18.8k", "<span class='bad'>$6.4k over budget<\/span>"]]};
+const SUMMARY=[["Rent", 18750.0, 18750.0, 17750.0, 12333.0], ["Shared Business Expense", 4356.06, 4791.67, 4356.06, 4167.0], ["Advertising - Music & Entertainment", 2856.61, 1996.59, 0.0, 1299.0], ["Green Maintenance", 2850.0, 2850.0, 2850.0, 2850.0], ["Advertising - Digital Ads", 2498.47, 1242.67, 1328.42, 2500.0], ["Hospitality Equipment Expenses", 1879.37, 2629.04, 2690.79, 1800.0], ["Light, Power, Heating", 1856.27, 1659.73, 1470.28, 1600.0], ["Cleaning", 1763.97, 2681.77, 1674.77, 1300.0], ["Gas - Retail", 1515.56, 1165.78, 722.51, 1200.0], ["Repairs and Maintenance", 1340.02, 1675.49, 1439.33, 1600.0], ["Advertising - Content Creation", 1300.0, 0.0, 0.0, 0.0], ["Hire Equipment", 1187.05, 523.64, 0.0, 0.0], ["Insurance - Company", 883.85, 427.18, 444.22, 2138.0], ["Subscriptions", 808.81, 1034.81, 690.0, 651.0], ["Waste and Recyclables", 691.6, 1263.42, 834.74, 700.0], ["Consumables Kitchen", 511.58, 339.39, 814.17, 800.0], ["HR Expense", 468.18, 0.0, 38.7, 500.0], ["Consumables Bar", 421.72, 0.0, 62.58, 300.0], ["Telephone & Internet", 113.64, 113.64, 109.09, 120.0], ["Motor Vehicle - Fuel", 101.99, 364.11, 540.57, 150.0], ["Printing, Postage & Stationery", 77.96, 116.39, 168.93, 200.0], ["General Expenses", 53.08, 66.36, 55.53, 200.0], ["Bank Fees", 40.0, 39.87, 40.0, 50.0], ["Merchant Fee", 34.87, 191.73, 26.64, 50.0], ["Stripe Fees (no GST)", 30.25, 25.64, 0.0, 0.0], ["Wages and Salaries - Management On Costs", 0.0, 0.0, 903.01, 0.0], ["Advertising - Events", 0.0, 540.0, 0.0, 0.0], ["Advertising - Product & Merchandise", 0.0, 255.17, 0.0, 0.0], ["Wages and Salaries - Management", 0.0, 0.0, 4865.42, 0.0], ["Advertising - Traditional", 0.0, 0.0, 645.45, 0.0], ["Safety", 0.0, 345.77, 0.0, 50.0], ["Security", 0.0, 143.0, 0.0, 0.0], ["Depreciation", 0.0, 0.0, 1468.9, 0.0], ["Advertising - Print, Design & POS", 0.0, 786.26, 351.38, 250.0], ["Donations and Charity Events", 0.0, 0.0, 31.15, 0.0]];
+const SUMMARY_COGS=[];
+const ISSUES=[["6 Oct", "Advertising - Music & Entertainment", "Finley Wegener Production – invoice 274 entered twice", 200.0, "Two $200 lines with the same invoice number on the same day.", "Delete one line, or check the invoice really was for two performances."], ["2 Oct", "Advertising - Music & Entertainment", "Wright Cut Meats – meat trays (invoice 6735)", 200.0, "Meat trays for raffles coded to entertainment.", "Recode to the account you use for raffle prizes, or Food COG if it was kitchen stock."], ["20 Oct", "Rent", "Good Mates Property Trust 2 – Extra Outgoings per month FY27 (INV-0039)", 1000.0, "Related-party charge not in the budget. Same as Q1.", "Decide whether the extra outgoings stand, and update the budget if so."], ["2 Oct", "Green Maintenance", "GC & MT Pike – greenkeeping for September", 2850.0, "September's greenkeeping dated 2 October.", "Fine if it's always a month behind; otherwise date it to September."], ["31 Oct", "Hire Equipment", "Your Mates Brewing Co recharge – $590", 590.0, "This recharge was in Hospitality Equipment Expenses July–September and is in Hire Equipment now.", "Pick one account so months compare."], ["23 Oct", "Insurance - Company", "Monument Funding – insurance instalment and application fee", 456.67, "Insurance is $884: the usual $427 plus a new Monument premium-funding instalment ($402.12) and a $54.55 application fee. Budget is $2,138.", "Check whether the Monument funding replaces the existing instalment or adds to it, and that the fee is one-off."], ["18 Oct", "Waste and Recyclables", "Enda reimbursement – $30.91", 30.91, "Enda's reimbursements usually go to Hospitality Equipment Expenses.", "Check what was bought and recode if needed."]];
+const PRICES=[["Tensens – Whisper Deluxe fold towel", "Cleaning", "$51.90", "$90.00", "+73%", "Q2 FY26 (check pack size)"], ["Super Clean Tank Q – tank clean", "Cleaning", "$180.00", "$200.00", "+11%", "Q2 FY26"], ["Tensens – oven & grill cleaner 20L", "Cleaning", "$149.01", "$160.18", "+7%", "Q2 FY26"], ["On The Spot – filter exchange", "Cleaning", "$42.50", "$47.50", "+12%", "Q2 FY26"], ["Telstra – business internet", "Telephone & Internet", "$109.09", "$113.64", "+4%", "Q4 FY26"]];
+const CUTS=[["Related-party rent and outgoings", "Rent", "$18,750 / month", "$6.4k a month over budget, including $1,000 extra outgoings.", "Agree a rent that matches the budget, or update the budget.", "$77,000"], ["Entertainment", "Advertising - Music & Entertainment", "$2,857 in Oct (budget $1,299)", "Five quiz nights plus four acts.", "Set a monthly cap and track bar sales on entertainment nights.", "$15,000"], ["Contento content creation", "Advertising - Content Creation", "$1,300 in Oct", "Not budgeted; the brewery also pays a $2,000 a month agency retainer.", "Use one content supplier across the group.", "$7,800"], ["Sadie Technology", "Subscriptions", "$299 in Oct (new)", "New subscription this month.", "Check what it replaces and whether it's needed.", "$3,600"]];
+const ACCTS=[["Advertising - Content Creation", 1300.0, "", [["9 Oct", "PI", "Contento Studios - Crackerjack Cooroy (01.10.26) / Photog + Reels Content Package", "INV-CJ10", 1300.0, "Cut? – unbudgeted content creation"]]], ["Advertising - Digital Ads", 2498.47, "", [["31 Oct", "PI", "OpenTable Australia - OpenTable Pro", "INV-FS1602859-102026", 349.0, ""], ["31 Oct", "PI", "OpenTable Australia - Payment Processing Fee", "INV-FS1602859-102026", 20.0, ""], ["31 Oct", "PI", "Your Mates Brewing Company Pty Ltd - Meta Platforms Ireland - Facebook Ads", "INV-20436", 888.98, ""], ["31 Oct", "PI", "Your Mates Brewing Company Pty Ltd - Meta Platforms Ireland - Facebook Ads", "INV-20436", 489.8, ""], ["31 Oct", "PI", "Your Mates Brewing Company Pty Ltd - Meta Platforms Ireland - Facebook Ads", "INV-20436", 536.46, ""], ["31 Oct", "PI", "Your Mates Brewing Company Pty Ltd - Meta Platforms Ireland - Facebook Ads", "INV-20436", 214.23, ""]]], ["Advertising - Music & Entertainment", 2856.61, "", [["1 Oct", "PI", "OneMusic Australia - This Tax Invoice is for licence fees as per your music licence agreement(s) with us.", "APAU-000273541", 82.51, ""], ["2 Oct", "PI", "QUIZ MEISTERS PTY LTD - Trivia Night // Hosting", "INV-106008", 201.82, ""], ["2 Oct", "PI", "Wright Cut Meats - MEAT TRAY-$50", "6735", 200.0, "Fix – butcher coded to entertainment"], ["5 Oct", "PI", "Suzanne Sims - Face painting - 4 hours at $135 per hour", "STFP-20261004-YM", 540.0, ""], ["6 Oct", "PI", "Finley Wegener Production - DJ Set Abstract Human Radio DJ Set at Crackerjack Cooroy 02/08/2026 5pm - 8pm", "274", 200.0, "Fix – invoice 274 entered twice"], ["6 Oct", "PI", "Finley Wegener Production - DJ Set Abstract Human Radio DJ Set at Crackerjack Cooroy 04/08/2026 5pm - 8pm", "274", 200.0, "Fix – invoice 274 entered twice"], ["6 Oct", "PI", "Miss D Sings - Entertainment at Crackerjacks Cooroy on Sunday 4th October 2026 (12-3pm)", "MDS1002", 200.0, ""], ["9 Oct", "PI", "QUIZ MEISTERS PTY LTD - Trivia Night // Hosting", "INV-106240", 201.82, ""], ["16 Oct", "PI", "QUIZ MEISTERS PTY LTD - Trivia Night // Hosting", "INV-106459", 201.82, ""], ["19 Oct", "PI", "Finley Wegener Production - DJ Set Fin Wegener DJ set at Crackerjack 16/10/2026", "276", 200.0, ""], ["23 Oct", "PI", "QUIZ MEISTERS PTY LTD - Trivia Night // Hosting", "INV-106745", 201.82, ""], ["30 Oct", "PI", "QUIZ MEISTERS PTY LTD - Trivia Night // Hosting", "INV-106981", 201.82, ""], ["30 Oct", "PI", "Owen James Newcomb - DJ ECOTONE 5-8pm", "INV-0991", 225.0, ""]]], ["Bank Fees", 40.0, "", [["1 Oct", "SM", "Commonwealth Bank - Transaction Fee", "", 40.0, ""]]], ["Cleaning", 1763.97, "", [["1 Oct", "PI", "Mad Fresh Australia - Wipe - Heavy Duty Blue 45mx30cm 6 Units/Ctn", "SI-00003650", 19.0, ""], ["1 Oct", "PI", "Super Clean Tank Qld - Super Clean Tank", "INV-5006", 200.0, ""], ["1 Oct", "PI", "TENSENS - True Blue Combi Clean 5L", "266040/01", 63.14, ""], ["1 Oct", "PI", "TENSENS - True Blue Labels Scaleoff", "266040/01", 2.61, ""], ["1 Oct", "PI", "TENSENS - Bottle 750ml Long Neck Natural", "266040/01", 2.59, ""], ["1 Oct", "PI", "TENSENS - True Blue Labelled Bottle - Trifecta", "266040/01", 18.16, ""], ["1 Oct", "PI", "TENSENS - True Blue Labelled Bottle - Wiipeout", "266040/01", 18.16, ""], ["1 Oct", "PI", "TENSENS - True Blue Labelled Bottle - B&N", "266040/01", 9.08, ""], ["1 Oct", "PI", "TENSENS - Labelled Bottle TUF PLUS 500mL", "266040/01", 4.49, ""], ["1 Oct", "PI", "TENSENS - Canyon Spray Trigger 225mm Stem Blue", "266040/01", 25.92, ""], ["1 Oct", "PI", "TENSENS - Canyon Spray Trigger 225mm Stem Green", "266040/01", 12.96, ""], ["1 Oct", "PI", "TENSENS - Canyon Hazard Spray Trigger 225mm Black", "266040/01", 7.59, ""], ["1 Oct", "PI", "TENSENS - Temporary Fuel Levy", "266040/01", 5.0, ""], ["5 Oct", "PI", "THE CLEANER - Cleaning of Cracker Jacks Restaurant 28.9", "INV984", 100.0, ""], ["12 Oct", "PI", "QCC Australia - Cloth Wiper Roll All Purpose Blue 300x500mm 90 Sheet", "A", 24.66, ""], ["12 Oct", "PI", "QCC Australia - Freight", "A", 25.0, ""], ["12 Oct", "PI", "THE CLEANER - Cleaning of Cracker Jacks Restaurant 5.10", "INV985", 100.0, ""], ["23 Oct", "PI", "On The Spot Filter Clean - C2, Filter Exchange", "INV-97521", 47.5, ""], ["28 Oct", "PI", "TENSENS - True Blue Dishmatic L Automatic dishwashing detergent 15L", "266945/01", 96.84, ""], ["28 Oct", "PI", "TENSENS - Clean Plus Tuf Plus Oven & Grill Cleaner 20 - CPLTUFPLUS20", "266945/01", 160.18, ""], ["28 Oct", "PI", "TENSENS - True Blue DFA Kitchen Degeaser5L", "266945/01", 221.35, ""], ["28 Oct", "PI", "TENSENS - Whisper Deluxe Ultra Fold Towel 1ply 23x24cm 4000 sheet ctn", "266945/01", 90.0, "Price up +73% (check pack size)"], ["28 Oct", "PI", "TENSENS - Bin Liner 82L Heavy Duty 250/Ctn - Code PNIG82330S", "266945/01", 40.18, ""], ["28 Oct", "PI", "TENSENS - Bastion Vinyl Blue Powder Free Gloves X- Large 1000/ctn", "266945/01", 39.83, ""], ["28 Oct", "PI", "TENSENS - Temporary Fuel Levy", "266945/01", 5.0, ""], ["28 Oct", "PI", "Consolidated Linen Group - Laundry Bag", "057994651", 1.29, ""], ["28 Oct", "PI", "Consolidated Linen Group - Kitchen Swab FW", "057994651", 19.5, ""], ["28 Oct", "PI", "Consolidated Linen Group - Polishing Cloth Momie", "057994651", 19.5, ""], ["28 Oct", "PI", "Consolidated Linen Group - Tea Towel Kitchen", "057994651", 117.0, ""], ["28 Oct", "PI", "Consolidated Linen Group - Rental", "057994651", 134.36, ""], ["28 Oct", "PI", "Consolidated Linen Group - Casual Trading Surcharge", "057994651", 29.17, ""], ["28 Oct", "PI", "Consolidated Linen Group - Fuel Surcharge less CTS", "057994651", 3.91, ""], ["30 Oct", "PI", "THE CLEANER - Cleaning of Cracker Jacks Restaurant 19.10", "INV986", 100.0, ""]]], ["Consumables Bar", 421.72, "", [["12 Oct", "PI", "QCC Australia - Toilet Paper Roll Jumbo 2Ply 300M Classic Indulgence (Ct8)", "A", 63.04, ""], ["15 Oct", "PI", "Busy Nippers - Christmas activity bags", "90765-1", 358.68, ""]]], ["Consumables Kitchen", 511.58, "", [["1 Oct", "PI", "QCC Australia - Chopsticks Bamboo 210mm Wrapped (Pk100)", "386645", 24.4, ""], ["1 Oct", "PI", "QCC Australia - Cutlery Sleeve Kraft W/ 2Ply Bamboo Napkin Value (Ct1000)", "386645", 171.54, ""], ["9 Oct", "PI", "PFD Food Services - 15MX33CM(12) GO BETWEEN GLAD", "LW467074", 8.1, ""], ["10 Oct", "PI", "PFD Food Services - 50(10) ROUND MICROWAVE LID SUITS 280-700ML AWESOME", "LW481656", 34.9, ""], ["10 Oct", "PI", "PFD Food Services - 50(10) 440ML ROUND MICROWAVE CONTAINER AWESOME", "LW481656", 42.96, ""], ["10 Oct", "PI", "PFD Food Services - 100(10) 200X250MM 70UOM BAG VACUUM CLEAR PAK", "LW481656", 22.0, ""], ["12 Oct", "PI", "QCC Australia - Toothpick Wood 65mm Double Point One Tree (Pk1000)", "A", 3.6, ""], ["17 Oct", "PI", "PFD Food Services - 50(10) 1000ML RECTANGLE CONTAINER FREEZER GRADE PLUSPAK", "LW553150", 70.04, ""], ["23 Oct", "PI", "PFD Food Services - 50(10) #1 BIOBOARD TRAY FSC RECYCLED BIOPAK", "LW612896", 8.24, ""], ["26 Oct", "PI", "QCC Australia - Cutlery Sleeve Kraft W/ 2Ply Bamboo Napkin Value (Ct1000)", "A", 125.8, ""]]], ["Gas - Retail", 1515.56, "", [["1 Oct", "PI", "BOC LIMITED - CO2 FOOD FRESH F SIZE (22KG NET)", "4042766280", 227.68, ""], ["1 Oct", "PI", "BOC LIMITED - Fuel Surcharge", "4042766280", 11.64, ""], ["1 Oct", "PI", "Cellar Maintenance Australia - Gas Monitor Cellar Buddy Premium Rental Serial No: E4126003884 Asset No: CMA0312", "INV-3884", 81.82, ""], ["1 Oct", "PI", "Cellar Maintenance Australia - PPSR Registration", "INV-3884", 20.0, ""], ["1 Oct", "PI", "Elgas - Gas retail", "1023257976", 196.09, ""], ["7 Oct", "PI", "Elgas - Gas retail", "1023266121", 196.81, ""], ["15 Oct", "PI", "Elgas - Gas retail", "1023278954", 263.42, ""], ["21 Oct", "PI", "Elgas - Gas retail", "1023289644", 172.42, ""], ["28 Oct", "PI", "Elgas - Gas retail", "1023298608", 223.76, ""], ["29 Oct", "PI", "BOC LIMITED - R082F CO2 FOOD FRESH F SIZE", "4042898259", 121.92, ""]]], ["General Expenses", 53.08, "", [["1 Oct", "PI", "Pet Affair Cooroy - Algae wafer", "101364", 30.9, ""], ["23 Oct", "PI", "Cooroy IGA - Crackerjack - Raffle Ticket Top Up", "RB22266936500", 22.18, ""]]], ["Green Maintenance", 2850.0, "", [["2 Oct", "PI", "GC & MT Pike Greenkeepig - Greenkeeping services for the month of September 2026", "1481", 2850.0, "Check – September service dated October"]]], ["HR Expense", 468.18, "", [["31 Oct", "PI", "Your Mates Brewing Company Pty Ltd - SEEK - Crackerjack Cooroy Chef", "INV-20436", 468.18, ""]]], ["Hire Equipment", 1187.05, "", [["2 Oct", "PI", "Silver Chef - As per Equipment Schedule reference number: SO-09262.Hiller", "", 73.41, ""], ["9 Oct", "PI", "Silver Chef - As per Equipment Schedule reference number: SO-09262.Hiller", "", 73.41, ""], ["16 Oct", "PI", "Silver Chef - As per Equipment Schedule reference number: SO-09262.Hiller", "", 73.41, ""], ["23 Oct", "PI", "Silver Chef - As per Equipment Schedule reference number: SO-09262.Hiller", "", 73.41, ""], ["30 Oct", "PI", "Silver Chef - As per Equipment Schedule reference number: SO-09262.Hiller", "", 73.41, ""], ["31 Oct", "PI", "Kleer Ice Supplies Pty Ltd - For the supply and hire of one only Orford double door upright freezer Model FFM30S2L-A Serial No. 09106049 for the period as stated above and ongoing at the agreed rate. (Approx 3-6 mths hire) 15amp Single Phase, includes 2 x 3 Tier Shelves", "00112039", 150.0, ""], ["31 Oct", "PI", "Kleer Ice Supplies Pty Ltd - For the supply and hire of one only Two door white fridge with top light Model No and Serial No TBA for the period as stated above and ongoing at the agreed rate Min 6 month hire", "00112039", 80.0, ""], ["31 Oct", "PI", "Your Mates Brewing Company Pty Ltd - Kleer Ice Supplies Pty Ltd - For the supply and hire of one 3.6 x 2.4 Cold Room for the period as stated above and ongoing at the agreed rate", "INV-20436", 365.0, "Check – recharge moved from Hospitality Equipment"], ["31 Oct", "PI", "Your Mates Brewing Company Pty Ltd - Kleer Ice Supplies Pty Ltd - For the supply and hire of one Manitowoc ID0452A Head Serial No. 1101224379 for the period as stated above and ongoing at the agreed rate.", "INV-20436", 225.0, "Check – recharge moved from Hospitality Equipment"]]], ["Hospitality Equipment Expenses", 1879.37, "", [["1 Oct", "PI", "Commercial Dishwasher Specialists - Rent for 1 month @ $58 + GST per week", "RE14329", 251.36, ""], ["1 Oct", "PI", "QCC Australia - Ashtray / Litterbin S/S W/Insert 250x600mm", "383757", 134.51, ""], ["1 Oct", "PI", "QCC Australia - Zester / Grater 320mm Black Premium Microplane", "386645", 48.57, ""], ["1 Oct", "PI", "QCC Australia - Sauce / Squeeze Bottle Plastic Clear 1L Red Lid Decor", "386645", 46.56, ""], ["4 Oct", "PI", "Callum Reimbursement - Kitchen: 10x Chopping boards @ $16 - For grazing platters and canapes for functions. 20x Small Bowls @ 75c - For serving rice Bar: 4x Basketballs @ $5 - For our basketball hoop (A cheaper and easily replaced alternative) 4x Plastic table tennis paddles @ $15.05 - Less likely to break. Delivery: $12.95", "695935817", 243.77, ""], ["6 Oct", "PI", "QCC Australia - Cloth Wiper Roll All Purpose Blue 300x500mm 90 Sheet", "A", 49.34, ""], ["15 Oct", "PI", "Callum Reimbursement - Just topping up glassware and replacing a kettle McGarry binned.", "715345387", 69.09, ""], ["16 Oct", "PI", "QCC Australia - Beer Glass 425mL Certified Washington Crown", "395081", 125.67, ""], ["16 Oct", "PI", "QCC Australia - Chopsticks Bamboo 210mm Wrapped (Pk100)", "395081", 9.76, ""], ["16 Oct", "PI", "QCC Australia - Napkin Dinner Quilted Kraft Trifold 400x400mm Ecosafe (Ct1000)", "395081", 47.0, ""], ["16 Oct", "PI", "QCC Australia - Table Sign - Reserved S/S A-Frame 100x43mm", "395081", 243.63, ""], ["16 Oct", "PI", "QCC Australia - Timer Countdown/Up Magnetic Rbs (806-105)", "395395", 231.0, ""], ["16 Oct", "PI", "QCC Australia - Table Fork 202mm 18/0 Brisbane Trenton", "A", 51.09, ""], ["16 Oct", "PI", "QCC Australia - Table Knife 225mm 18/0 Brisbane Trenton", "A", 91.59, ""], ["26 Oct", "PI", "QCC Australia - Cocktail Strainer Mesh Snub Nose S/S 234x85x40mm Zanzi", "A", 7.69, ""], ["26 Oct", "PI", "QCC Australia - Timer Countdown/Up Magnetic Rbs (806-105)", "A", 38.5, ""], ["26 Oct", "PI", "QCC Australia - Table Fork 202mm 18/0 Brisbane Trenton", "A", 68.12, ""], ["26 Oct", "PI", "QCC Australia - Table Knife 225mm 18/0 Brisbane Trenton", "A", 122.12, ""]]], ["Insurance - Company", 883.85, "", [["7 Oct", "SM", "Work Cover QLD - WORKCOVER", "", 427.18, ""], ["23 Oct", "PI", "Monument Funding - Insurance Instalment", "LOAN NUMBER 5454219", 402.12, "Check – new premium-funding instalment"], ["23 Oct", "PI", "Monument Funding - Application Fee", "LOAN NUMBER 5454219", 54.55, "Check – new premium-funding instalment"]]], ["Light, Power, Heating", 1856.27, "", [["31 Oct", "PI", "Your Mates Brewing Company Pty Ltd - Momentum Energy - Electricity - 5 OPAL Street COOROY QLD 4563 01-Sep-2026 30-Sep-2026", "INV-20436", 1856.27, ""]]], ["Merchant Fee", 34.87, "", [["1 Oct", "RM", "MEANDU - Platform Fees", "MIS", 17.25, ""], ["7 Oct", "RM", "MEANDU - Platform Fees", "MIS", 2.19, ""], ["8 Oct", "RM", "MEANDU - Platform Fees", "MIS", 4.93, ""], ["29 Oct", "RM", "MEANDU - Platform Fees", "MIS", 3.11, ""], ["30 Oct", "RM", "MEANDU - Platform Fees", "MIS", 7.39, ""]]], ["Motor Vehicle - Fuel", 101.99, "", [["16 Oct", "SM", "UNITED BLI BLI - Fuel for Sally Van", "", 58.09, ""], ["31 Oct", "PI", "Caltex - Fuel - Caltex", "RB22400424900", 43.9, ""]]], ["Printing, Postage & Stationery", 77.96, "", [["7 Oct", "PI", "Cooroy Newsagency - Office supplies", "441000001235 R2", 16.32, ""], ["20 Oct", "PI", "Sharp Sunshine Coast - Photocopier Billing Job", "705871", 61.64, ""]]], ["Rent", 18750.0, "Good Mates Property Trust 2: rent $16,250, outgoings $1,500 and extra FY27 outgoings $1,000.", [["20 Oct", "PI", "Good Mates Property Trust 2 - Rent", "INV-0033", 16250.0, ""], ["20 Oct", "PI", "Good Mates Property Trust 2 - Outgoings", "INV-0033", 1500.0, ""], ["20 Oct", "PI", "Good Mates Property Trust 2 - Extra Outgoings per month FY27", "INV-0039", 1000.0, "Cut? – unbudgeted related-party outgoings"]]], ["Repairs and Maintenance", 1340.02, "", [["14 Oct", "PI", "Man With A Mower - Labour", "6575", 226.0, ""], ["22 Oct", "PI", "Sunshine Mitre 10 - Door Closer Screen Door", "34368275", 28.67, ""], ["23 Oct", "PI", "Sunshine Mitre 10 - Screw S/Tapper P/Head ZP", "34372715", 5.35, ""], ["28 Oct", "PI", "Man With A Mower - Labour", "6636", 1050.0, ""], ["28 Oct", "PI", "Man With A Mower - tip fees", "6636", 30.0, ""]]], ["Shared Business Expense", 4356.06, "", [["31 Oct", "PI", "Your Mates Brewing Company Pty Ltd - Shared Expense FY25 - Shared Expense", "INV-20436", 4356.06, ""]]], ["Stripe Fees (no GST)", 30.25, "", [["20 Oct", "SM", "Xero - Transaction fees for pi_3USS5LS9PlJuONOP0njiiH54", "pi_3USS5LS9PlJuONOP0njiiH54", 14.19, ""], ["24 Oct", "SM", "Xero - Transaction fees for pi_3UTreFS9PlJuONOP08s5crWE", "pi_3UTreFS9PlJuONOP08s5crWE", 9.82, ""], ["27 Oct", "SM", "Xero - Transaction fees for pi_3UUxg7S9PlJuONOP0uQKqCmN", "pi_3UUxg7S9PlJuONOP0uQKqCmN", 6.24, ""]]], ["Subscriptions", 808.81, "", [["1 Oct", "PI", "Sadie Technology - Monthly - Reserves For venues that take reservations by phone. October 2, 2026 – November 2, 2026", "INV-4240", 299.0, "Check – new subscription"], ["1 Oct", "PI", "Bretts Plants Sunshine Coast - Monthly hire and maintenance of indoor plants and containers situated at the above premises.", "OCT17364", 418.0, ""], ["8 Oct", "SM", "HUBBL - KAYO SPORT - Kayo subscription", "", 41.81, ""], ["14 Oct", "PI", "Poole Group - Dext Subscription", "INV-21586", 50.0, ""]]], ["Telephone & Internet", 113.64, "", [["14 Oct", "PI", "TELSTRA - Telstra Upfront Business Internet Plan Essential", "TTI20231373679", 113.64, ""]]], ["Waste and Recyclables", 691.6, "", [["18 Oct", "PI", "Enda Reimbursement - Removal of MSW", "TP45033\\1", 30.91, "Check – usually coded to Hospitality Equipment"], ["31 Oct", "PI", "JJ Richards - 26/10/26 3 SERVICES", "180076632610", 39.6, ""], ["31 Oct", "PI", "JJ Richards - 05/10/26 1 SERVICE EXCESS WEIGHT 100kg - 1100L MGB FRONTLIFT", "180076632610", 19.91, ""], ["31 Oct", "PI", "JJ Richards - 12/10/26 1 SERVICE EXCESS WEIGHT 76kg - 1100L MGB FRONTLIFT", "180076632610", 11.18, ""], ["31 Oct", "PI", "JJ Richards - 26/10/26 1 BIN", "180076632610", 16.07, ""], ["31 Oct", "PI", "JJ Richards - 26/10/26 4 BINS", "180076632610", 66.29, ""], ["31 Oct", "PI", "JJ Richards - 05/10/26 1 BIN", "180076632610", 76.45, ""], ["31 Oct", "PI", "JJ Richards - 12/10/26 1 BIN", "180076632610", 76.45, ""], ["31 Oct", "PI", "JJ Richards - 19/10/26 1 BIN", "180076632610", 76.45, ""], ["31 Oct", "PI", "JJ Richards - 26/10/26 1 BIN", "180076632610", 76.45, ""], ["31 Oct", "PI", "JJ Richards - 01/10/26 1 BIN", "180076632610", 36.8, ""], ["31 Oct", "PI", "JJ Richards - 08/10/26 1 BIN", "180076632610", 36.8, ""], ["31 Oct", "PI", "JJ Richards - 15/10/26 1 BIN", "180076632610", 36.8, ""], ["31 Oct", "PI", "JJ Richards - 22/10/26 1 BIN", "180076632610", 36.8, ""], ["31 Oct", "PI", "JJ Richards - 29/10/26 1 BIN", "180076632610", 36.8, ""], ["31 Oct", "PI", "JJ Richards - 31/10/26 1 CHARGE", "180076632610", 17.84, ""]]]];
+
+/* ---------- STATE ---------- */
+let state={},EMB={};
+try{EMB=JSON.parse(document.getElementById('saved-state').textContent||'{}')||{};}catch(e){EMB={};}
+const KEY=CONFIG.key+(EMB._savedAt||"orig");
+state=Object.assign({},EMB.items||{});
+try{const ls=JSON.parse(localStorage.getItem(KEY)||'null');if(ls){state=Object.assign({},state,ls);}}catch(e){}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));document.getElementById('saved').textContent='Saved in this browser '+new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});}
+  catch(e){document.getElementById('saved').textContent='Not saved – use "Save copy with notes"';}
+  refreshCounts();
+}
+/* ---------- MIGRATE IDS FROM PREVIOUS VERSION ---------- */
+if(typeof IDMAP!=='undefined'&&!state._m2){const ns={_m2:1};let moved=0;
+  for(const [k,v] of Object.entries(state)){if(k==='_m2')continue;
+    if(Object.prototype.hasOwnProperty.call(IDMAP,k)){if(IDMAP[k]){ns[IDMAP[k]]=v;moved++;}}
+    else if(/^(t\d+_\d+|s\d+|sc\d+)$/.test(k)){ns['old_'+k]=v;}
+    else ns[k]=v;}
+  state=ns;}
+const st=id=>state[id]||(state[id]={a:false,n:""});
+const NF=['n','n2','n3'];
+const isOpen=s=>!!s&&!!s.a&&!s.d;
+const isDone=s=>!!s&&!!s.a&&!!s.d;
+const whoIdx=s=>s&&s.a&&s.w!=null&&s.w!==''?Number(s.w):-1;
+const whoName=s=>{const i=whoIdx(s);return i<0?'Unassigned':(NAMES[i]||('Person '+(i+1)));};
+const hasNote=s=>!!s&&NF.some(f=>(s[f]||'').trim());
+const allNotes=s=>s?NF.map(f=>s[f]||'').join(' '):'';
+const NKEY='ymb-q1fy27-note-names';
+let NAMES=['Person 1','Person 2','Person 3'];
+try{if(Array.isArray(EMB.names))NAMES=EMB.names.slice(0,3);}catch(e){}
+try{const nn=JSON.parse(localStorage.getItem(NKEY)||'null');if(Array.isArray(nn))NAMES=nn.slice(0,3);}catch(e){}
+const NH=()=>NAMES.map((n,i)=>`<th class="nh" data-nh="${i}">Notes – ${esc(n||('Person '+(i+1)))}</th>`).join('');
+
+/* ---------- HELPERS ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=(v,dp=2)=>{const a=Math.abs(v).toLocaleString('en-AU',{minimumFractionDigits:dp,maximumFractionDigits:dp});return v<0?'('+a+')':a;};
+const pct=(a,b)=>{if(b===0)return a===0?'–':'new';if((a<0)!==(b<0))return 'n/m';const p=(a-b)/Math.abs(b)*100;return Math.abs(p)>999?'n/m':(p>=0?'+':'')+p.toFixed(0)+'%';};
+function badgeClass(f){const s=f.toLowerCase();if(s.startsWith('fix'))return 'b-fix';if(s.startsWith('check'))return 'b-check';if(s.startsWith('price'))return 'b-price';if(s.startsWith('cut')||s.startsWith('high'))return 'b-cut';if(s.startsWith('no receipt'))return 'b-rcpt';return 'b-info';}
+function badges(f){if(!f)return '';return f.split(/;\s*/).map(p=>`<span class="badge ${badgeClass(p)}">${esc(p)}</span>`).join(' ');}
+function actCells(id){const s=state[id]||{a:false,n:''};
+  const w=s.a?(whoIdx(s)<0?'u':String(whoIdx(s))):'';
+  const opts=[['','No action'],['u','Action – unassigned']].concat(NAMES.map((n,i)=>[String(i),'Action – '+(n||('Person '+(i+1)))]));
+  return `<td class="act"><select class="who" data-id="${id}" aria-label="Assign action">${opts.map(o=>`<option value="${o[0]}"${o[0]===w?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`+
+    `<label class="dn"${s.a?'':' hidden'}><input type="checkbox" class="dnc" data-id="${id}" ${s.d?'checked':''}> Done</label><span class="dt">${s.d&&s.dd?esc('Ticked '+s.dd+(s.db?' by '+s.db:'')):''}</span></td>`+
+         NF.map((f,i)=>`<td class="note"><textarea class="nt${s[f]?' has':''}" data-id="${id}" data-f="${f}" rows="1" placeholder="${esc(NAMES[i]||'')} note…">${esc(s[f]||'')}</textarea></td>`).join('');}
+const ROWMETA={};
+
+/* ---------- RENDER ---------- */
+function renderKPIs(){
+  const k=CONFIG.kpis.concat([["Open actions","<span id='kact'>0</span>","<span id='kactd'>0 done</span>"]]);
+  document.getElementById('kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+}
+function renderSummary(el='summary',DATA=SUMMARY,pfx='s'){
+  let h=`<tr><th>Account</th><th class="n">Oct 2026 ($)</th><th class="n">Sep 2026 ($)</th><th class="n">vs Sep</th><th class="n">Oct 2025 ($)</th><th class="n">vs Oct 25</th><th class="n">Budget ($)</th><th class="n">Over / (under) ($)</th><th>Action / assigned to</th>${NH()}</tr>`;
+  const T=[0,0,0,0];
+  DATA.forEach((r,i)=>{const id=pfx+i;const [a,c,p,y,b]=r;T[0]+=c;T[1]+=p;T[2]+=y;T[3]+=b;const v=c-b;
+    ROWMETA[id]={sec:'Summary',acct:a,desc:a,amt:c,flag:''};
+    h+=`<tr data-row="${id}" data-text="${esc(a.toLowerCase())}"><td>${esc(a)}</td><td class="n">${money(c,0)}</td><td class="n">${money(p,0)}</td><td class="n">${pct(c,p)}</td><td class="n">${money(y,0)}</td><td class="n">${pct(c,y)}</td><td class="n">${money(b,0)}</td><td class="n ${v>0?'bad':v<0?'good':''}">${money(v,0)}</td>${actCells(id)}</tr>`;});
+  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td></tr>`;
+  document.getElementById(el).innerHTML=h;
+}
+function renderSimple(el,head,rows,prefix,sec,amtIdx,map){
+  let h='<tr>'+head.map((x,i)=>`<th${i===amtIdx?' class="n"':''}>${x}</th>`).join('')+'<th>Action / assigned to</th>'+NH()+'</tr>';
+  rows.forEach((r,i)=>{const id=prefix+i;ROWMETA[id]=map(r);
+    h+=`<tr data-row="${id}" data-flag="1" data-text="${esc(r.join(' ').toLowerCase())}">`+r.map((c,j)=>`<td${j===amtIdx?' class="n"':''}>${j===amtIdx&&typeof c==='number'?money(c):esc(c)}</td>`).join('')+actCells(id)+'</tr>';});
+  document.getElementById(el).innerHTML=h;
+}
+function renderAccts(){
+  let h='',lastG=null;
+  ACCTS.forEach((acc,ai)=>{const [name,total,note,rows]=acc;const grp=acc[4];if(grp&&grp!==lastG){h+=`<h3 style="margin:22px 0 4px;font-size:16px">${esc(grp)}</h3>`;lastG=grp;}const flagged=rows.filter(r=>r[5]).length;
+    let t=`<tr><th>Date</th><th>Type</th><th>Description</th><th>Ref</th><th class="n">Amount ($)</th><th>Flag</th><th>Action / assigned to</th>${NH()}</tr>`;
+    rows.forEach((r,ri)=>{const id='t'+ai+'_'+ri;ROWMETA[id]={sec:'Transactions',acct:name,date:r[0],desc:r[2],ref:r[3],amt:r[4],flag:r[5]};
+      t+=`<tr data-row="${id}" ${r[5]?'data-flag="1"':''} data-text="${esc((name+' '+r.join(' ')).toLowerCase())}"><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="n">${money(r[4])}</td><td>${badges(r[5])}</td>${actCells(id)}</tr>`;});
+    h+=`<details class="acct" data-acct="${ai}"><summary><h3>${esc(name)}</h3><span class="pill">${rows.length} transaction${rows.length>1?'s':''}</span>${flagged?`<span class="pill f">${flagged} flagged</span>`:''}<span class="pill a hide" data-acnt="${ai}"></span><span class="amt">$${money(total)}</span></summary>${note?`<div class="anote">${esc(note)}</div>`:''}<div class="scroll"><table>${t}</table></div></details>`;});
+  document.getElementById('accts').innerHTML=h;
+}
+
+/* ---------- FILTERS & COUNTS ---------- */
+let view='all',whof='all';
+function applyFilter(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  document.querySelectorAll('tr[data-row]').forEach(tr=>{const id=tr.dataset.row;const s=state[id]||{};
+    let ok=true;
+    if(view==='flagged')ok=!!tr.dataset.flag;
+    if(view==='action')ok=isOpen(s);
+    if(view==='done')ok=isDone(s);
+    if(ok&&whof!=='all'){ok=!!s.a&&(whof==='u'?whoIdx(s)<0:whoIdx(s)===Number(whof));}
+    if(view==='notes')ok=hasNote(s);
+    if(ok&&q)ok=tr.dataset.text.includes(q)||allNotes(s).toLowerCase().includes(q);
+    tr.classList.toggle('hide',!ok);});
+  document.querySelectorAll('details.acct').forEach(d=>{const any=d.querySelector('tr[data-row]:not(.hide)');d.classList.toggle('hide',!any);if((view!=='all'||q)&&any)d.open=true;});
+}
+function refreshCounts(){
+  let n=0;const per={};
+  let dn=0;const pw=[0,0,0],pu=[0];
+  Object.entries(state).forEach(([id,s])=>{if(isDone(s))dn++;if(isOpen(s)){n++;const i=whoIdx(s);if(i<0)pu[0]++;else pw[i]=(pw[i]||0)+1;const m=id.match(/^t(\d+)_/);if(m)per[m[1]]=(per[m[1]]||0)+1;}});
+  document.getElementById('cnt').textContent=n?n+' open action'+(n>1?'s':''):'';
+  document.getElementById('cnt2').textContent=n?'('+n+')':'';
+  document.getElementById('cnt3').textContent=dn?'('+dn+')':'';
+  const k=document.getElementById('kact');if(k)k.textContent=n;
+  const kd=document.getElementById('kactd');if(kd)kd.textContent=dn+' done · open: '+NAMES.map((x,i)=>(x||'Person '+(i+1))+' '+pw[i]).join(' · ');
+  const wf=document.getElementById('whof');if(wf){const o=[['all','All reviewers']].concat(NAMES.map((x,i)=>[String(i),(x||'Person '+(i+1))+' ('+pw[i]+' open)']),[['u','Unassigned ('+pu[0]+' open)']]);
+    wf.innerHTML=o.map(x=>`<option value="${x[0]}"${x[0]===whof?' selected':''}>${esc(x[1])}</option>`).join('');}
+  document.querySelectorAll('[data-acnt]').forEach(p=>{const c=per[p.dataset.acnt]||0;p.textContent=c+' open';p.classList.toggle('hide',!c);});
+  document.querySelectorAll('tr[data-row]').forEach(tr=>{const s=state[tr.dataset.row]||{};tr.classList.toggle('actioned',isOpen(s));tr.classList.toggle('done',isDone(s));});
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('select.who[data-id]')){const s=st(t.dataset.id);const v=t.value;
+    if(v===''){s.a=false;delete s.w;delete s.d;delete s.dd;delete s.db;}
+    else{s.a=true;s.w=v==='u'?null:Number(v);}
+    const td=t.closest('td');td.querySelector('.dn').hidden=!s.a;if(!s.a){td.querySelector('.dnc').checked=false;td.querySelector('.dt').textContent='';}
+    persist();if(view!=='all'||whof!=='all')applyFilter();}
+  else if(t.matches('input.dnc[data-id]')){const s=st(t.dataset.id);s.d=t.checked;
+    if(s.d){const d=new Date();s.dd=d.toLocaleDateString('en-AU',{day:'numeric',month:'short'});s.db=whoIdx(s)<0?'':whoName(s);}else{delete s.dd;delete s.db;}
+    t.closest('td').querySelector('.dt').textContent=s.d?'Ticked '+s.dd+(s.db?' by '+s.db:''):'';
+    persist();if(view!=='all')applyFilter();}
+  else if(t.id==='whof'){whof=t.value;applyFilter();}
+});
+document.addEventListener('input',e=>{if(e.target.matches('textarea.nt')){const t=e.target;st(t.dataset.id)[t.dataset.f||'n']=t.value;t.classList.toggle('has',!!t.value);t.style.height='auto';t.style.height=t.scrollHeight+'px';clearTimeout(t._tm);t._tm=setTimeout(persist,300);}});
+document.getElementById('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;document.querySelectorAll('#view button').forEach(x=>x.classList.toggle('on',x===b));applyFilter();});
+document.getElementById('q').addEventListener('input',applyFilter);
+document.getElementById('expand').addEventListener('click',e=>{const ds=[...document.querySelectorAll('details.acct')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);e.target.textContent=open?'Collapse all':'Expand all';});
+document.getElementById('csv').addEventListener('click',()=>{
+  const rows=[["Section","Account","Date","Description","Ref","Amount","Flag","Action","Assigned to","Done","Done date",...NAMES.map((n,i)=>"Notes – "+(n||("Person "+(i+1))))]];
+  Object.entries(state).forEach(([id,s])=>{if(!s||(!s.a&&!hasNote(s)))return;const m=ROWMETA[id];if(!m)return;
+    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'']);});
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=CONFIG.title+' - action list.csv';a.click();
+});
+document.getElementById('savecopy').addEventListener('click',()=>{
+  const clean={};Object.entries(state).forEach(([k,v])=>{if(v&&(v.a||hasNote(v)))clean[k]=v;});
+  const doc=document.documentElement.cloneNode(true);
+  doc.querySelector('#saved-state').textContent=JSON.stringify({_savedAt:Date.now(),items:clean,names:NAMES}).replace(/</g,'\\u003c');
+  ['#summary','#issues','#prices','#cuts','#accts','#kpis'].forEach(s=>{const el=doc.querySelector(s);if(el)el.innerHTML='';});
+  const html='<!doctype html>\n'+doc.outerHTML;
+  const d=new Date();const stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=CONFIG.file+' (notes '+stamp+').html';a.click();
+});
+
+
+/* ---------- NOTE NAMES ---------- */
+NAMES.forEach((n,i)=>{const el=document.getElementById('nn'+i);if(!el)return;el.value=n;
+  el.addEventListener('input',()=>{NAMES[i]=el.value;try{localStorage.setItem(NKEY,JSON.stringify(NAMES));}catch(e){}
+    document.querySelectorAll(`th[data-nh="${i}"]`).forEach(th=>th.textContent='Notes – '+(el.value||('Person '+(i+1))));
+    document.querySelectorAll(`textarea.nt[data-f="${NF[i]}"]`).forEach(t=>t.placeholder=(el.value||'')+' note…');
+    document.querySelectorAll(`select.who option[value="${i}"]`).forEach(o=>o.textContent='Action – '+(el.value||('Person '+(i+1))));refreshCounts();});});
+/* ---------- INIT ---------- */
+renderKPIs();renderSummary();if(SUMMARY_COGS.length)renderSummary('summary_cogs',SUMMARY_COGS,'sc');
+renderSimple('issues',['Date','Account','Transaction','Amount ($)','Issue','Suggested fix'],ISSUES,'i','Incorrect / missing',3,r=>({sec:'Incorrect / missing',acct:r[1],date:r[0],desc:r[2],amt:r[3],flag:r[4]+' → '+r[5]}));
+renderSimple('prices',['Supplier / item','Account','Before','Now (Oct 2026)','Change','Since'],PRICES,'p','Price increases',-1,r=>({sec:'Price increases',acct:r[1],desc:r[0],flag:r[2]+' → '+r[3]+' ('+r[4]+')'}));
+renderSimple('cuts',['Item','Account','Current cost','Why','Suggestion','Est. annual saving ($)'],CUTS,'c','Cut / overpriced',-1,r=>({sec:'Cut / overpriced',acct:r[1],desc:r[0],flag:r[4]+' (saving '+r[5]+')'}));
+renderAccts();refreshCounts();
+document.querySelectorAll('textarea.nt.has').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';});
+</script>
+</body>
+</html>

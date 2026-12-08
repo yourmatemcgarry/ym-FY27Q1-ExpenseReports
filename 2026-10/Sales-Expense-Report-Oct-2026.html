@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sales Expense Report October 2026</title>
+<style>
+:root{
+  --bg:#f6f5f2;--panel:#ffffff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e4e2dc;--soft:#f0efea;
+  --accent:#1f5f8b;--accent-soft:#e7f1fb;
+  --fix:#b42318;--fix-bg:#fdecea;--check:#b54708;--check-bg:#fdf0e3;--price:#8a6100;--price-bg:#fbf3d9;
+  --cut:#5b45c2;--cut-bg:#efedff;--rcpt:#55534e;--rcpt-bg:#eeede9;--ok:#1d7a3e;--ok-bg:#e5f4e4;
+  --act:#b42318;--act-bg:#fff4f2;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151513;--panel:#1e1e1b;--ink:#ecebe6;--muted:#a3a19a;--line:#33322e;--soft:#26251f;
+  --accent:#7fb6e0;--accent-soft:#1c2b38;
+  --fix:#ff8a7a;--fix-bg:#3a1d19;--check:#f6b26b;--check-bg:#3a2a17;--price:#e8c768;--price-bg:#352c12;
+  --cut:#b3a6ff;--cut-bg:#28234a;--rcpt:#c9c7c0;--rcpt-bg:#2c2b27;--ok:#7fd49a;--ok-bg:#1b3323;
+  --act:#ff8a7a;--act-bg:#2d1a17;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1560px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:19px;margin:36px 0 6px}
+h3{font-size:15px;margin:0}
+p{margin:6px 0}
+.sub{color:var(--muted);font-size:13px}
+.lead{font-size:15px;max-width:900px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--muted)}
+.good{color:var(--ok)}.bad{color:var(--fix)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input[type=search]{flex:1;min-width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--panel);color:var(--ink);padding:7px 11px;font:inherit;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:#fff}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 11px;border-radius:8px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{font-weight:600;color:var(--act)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:12px;color:var(--muted);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:650;background:var(--soft)}
+tr.actioned td{background:var(--act-bg)}
+tr.actioned td:first-child{box-shadow:inset 3px 0 0 var(--act)}
+td.act{width:150px;white-space:nowrap}
+.act select.who{font:12px/1.2 inherit;font-family:inherit;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 4px;max-width:140px;cursor:pointer}
+tr.actioned .act select.who{color:var(--act);border-color:var(--act);font-weight:600}
+tr.done .act select.who{color:var(--ok);border-color:var(--ok)}
+.act .dn{margin-top:5px}
+.act .dn[hidden]{display:none}
+.act .dt{display:block;font-size:11px;color:var(--ok);margin-top:2px;white-space:normal}
+tr.done td{background:var(--ok-bg)}
+tr.done td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+tr.done .act .dn{color:var(--ok);font-weight:600}
+.whof{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer}
+td.note{min-width:150px;width:13%}
+.notenames{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px;font-size:13px;color:var(--muted)}
+.notenames input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 8px;width:150px}
+th.nh{min-width:150px}
+.act label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;font-size:12px;color:var(--muted)}
+.act input{width:16px;height:16px;accent-color:var(--ok);cursor:pointer}
+tr.actioned .act label{color:var(--act);font-weight:600}
+textarea.nt{width:100%;min-height:30px;resize:vertical;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:12px/1.4 inherit;font-family:inherit;padding:5px 6px}
+textarea.nt:hover{border-color:var(--line)}
+textarea.nt:focus{outline:none;border-color:var(--accent);background:var(--panel)}
+textarea.nt.has{background:var(--accent-soft);border-color:transparent}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.6;white-space:normal}
+.b-fix{background:var(--fix-bg);color:var(--fix)}.b-check{background:var(--check-bg);color:var(--check)}
+.b-price{background:var(--price-bg);color:var(--price)}.b-cut{background:var(--cut-bg);color:var(--cut)}
+.b-rcpt{background:var(--rcpt-bg);color:var(--rcpt)}.b-info{background:var(--ok-bg);color:var(--ok)}
+details.acct{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:8px;overflow:hidden}
+details.acct summary{cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:center;list-style:none;flex-wrap:wrap}
+details.acct summary::-webkit-details-marker{display:none}
+details.acct summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+details.acct[open] summary::before{transform:rotate(90deg)}
+details.acct summary .amt{margin-left:auto;font-weight:650;font-variant-numeric:tabular-nums}
+details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
+.pill{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px}
+.pill.f{color:var(--fix);border-color:var(--fix-bg);background:var(--fix-bg)}
+.pill.a{color:#fff;background:var(--act);border-color:var(--act)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.hide{display:none!important}
+.foot{margin-top:28px;color:var(--muted);font-size:12px}
+.saved{font-size:12px;color:var(--muted)}
+@media print{
+  .bar,.noprint{display:none!important}
+  body{background:#fff}
+  details.acct{break-inside:avoid}
+  textarea.nt{border:0;background:none!important}
+}
+@media (max-width:640px){h1{font-size:21px}.kpi .v{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back noprint" href="../#2026-10" style="display:inline-block;margin-bottom:10px;font-size:13px;color:var(--accent);text-decoration:none">← All expense reports</a>
+  <h1>Sales Expense Report – October 2026</h1>
+  <div class="sub">Your Mates Brewing Co. · 1–31 October 2026 · Updated 8 Dec 2026 for Christen McGarry · All figures ex-GST from Xero</div>
+  <div class="kpis" id="kpis"></div>
+  <p class="lead">Sales spent <b>$28.5k</b> in October: <b>$46.4k (62%) under</b> the $74.9k budget and well under half of October last year ($73.6k). Wages are the biggest line at $14.2k, and most of the gap to budget is advertising that hasn't been spent: trade spend, digital ads and brand spend together came to $574 against $21.8k budgeted.</p><p class="lead">Wages fell because <b>Sales Full Time</b> dropped from $11.9k in September to $6.2k, about one full-time wage less from the 5 October pay run. <b>Marketing</b> wages ($7.4k with on-costs) carried on as in September. Freight is up to $6.6k because All Purpose Transport sent three invoices this month instead of two, and the Swigg data subscription ($1.3–1.5k a month) hasn't been billed since August.</p>
+  <div class="bar noprint">
+    <input type="search" id="q" placeholder="Search transactions, suppliers, notes…">
+    <div class="seg" id="view">
+      <button data-v="all" class="on">All</button>
+      <button data-v="flagged">Flagged</button>
+      <button data-v="action">Open actions <span id="cnt2"></span></button>
+      <button data-v="done">Done <span id="cnt3"></span></button>
+      <button data-v="notes">With notes</button>
+    </div>
+    <select class="whof" id="whof" aria-label="Show actions assigned to"></select>
+    <span class="count" id="cnt"></span>
+    <button class="btn" id="expand">Expand all</button>
+    <button class="btn" id="csv">Export action list (CSV)</button>
+    <button class="btn primary" id="savecopy">Save copy with notes</button>
+    <button class="btn" onclick="window.print()">Print</button>
+    <span class="saved" id="saved"></span>
+  </div>
+  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are shared across all the expense reports on this device.</span></div>
+
+  
+  <h2>Account summary</h2>
+  <p class="sub">Each account vs last month, October last year and the Your Mates Xero File Budget, sorted by October spend.</p>
+  <div class="card scroll"><table id="summary"></table></div>
+  <p class="sub" style="margin-top:8px">“Marketing” wage accounts are included here in every column. Budget is the FY25 Your Mates Xero File Budget (October 2026 column). Revenue accounts and cost of goods for kegs sold are left out.</p>
+
+  <h2>Incorrect, missing or miscoded transactions</h2>
+  <p class="sub">6 items to fix or check, most important first.</p>
+  <div class="card scroll"><table id="issues"></table></div>
+  <p class="sub" style="margin-top:8px">No duplicate bills found this month. Stripe merchant fees had no October charge (usually under $200).</p>
+
+  <h2>Price increases over time</h2>
+  <p class="sub">Few price changes this month. Adobe has gone up 17% since last year.</p>
+  <div class="card scroll"><table id="prices"></table></div>
+
+  <h2>Spend to cut or that looks overpriced</h2>
+  <p class="sub">Sales is well under budget, so the main job is to make sure the unspent advertising is a choice and not missed bills.</p>
+  <div class="card scroll"><table id="cuts"></table></div>
+
+  <h2>Transactions by account</h2>
+  <p class="sub">All 77 October 2026 transactions (15 flagged); each account total matches the Xero P&amp;L. Price flags compare the unit price with the earliest quarter it was bought from the same supplier. Type: PI = bill, SM = spend money, MJ = manual journal, RM = receive money.</p>
+  <div class="legend">
+    <span class="badge b-fix">Fix – miscoded, wrong period or missing</span>
+    <span class="badge b-check">Check – possible duplicate or error</span>
+    <span class="badge b-price">Price up</span>
+    <span class="badge b-cut">Cut? / over budget</span>
+    <span class="badge b-rcpt">No receipt</span>
+  </div>
+  <div id="accts"></div>
+
+  <p class="foot">Source: Xero (Your Mates Brewing Co.) Account Transactions and Profit &amp; Loss, pulled 8 Dec 2026, and the FY25 Your Mates Xero File Budget (October 2026 column). Every account total matches the October P&amp;L. The Bowls Pub is a separate Xero file and report. Actions and notes save in this browser automatically; use <b>Save copy with notes</b> to keep or send a version that carries them.</p>
+</div>
+<script id="saved-state" type="application/json">{}</script>
+<script>
+/* ---------- DATA ---------- */
+const CONFIG={"key": "ymb-sales-2026-10-v1-", "file": "Sales-Expense-Report-Oct-2026", "title": "Sales Expense Report – October 2026", "kpis": [["October spend", "$28.5k", "Sales and marketing accounts, ex-GST"], ["Budget", "$74.9k", "<span class='good'>$46.4k (62%) under<\/span>"], ["October last year", "$73.6k", "<span class='good'>−61%<\/span> vs Oct 2025"], ["Last month", "$48.3k", "<span class='good'>−41%<\/span> vs Sep 2026"]]};
+const SUMMARY=[["Freight (COGS)", 6647.65, 3896.97, 5623.59, 11607.0], ["Marketing - Wages and Salaries - Marketing Full Time", 6566.08, 5740.17, 12882.29, 8429.0], ["Wages – Sales Full Time", 6153.84, 11923.08, 27587.35, 13333.0], ["Advertising – Design & Content Creation", 2000.0, 2700.0, 43.89, 0.0], ["Fuel", 1956.41, 1812.97, 3729.58, 1500.0], ["Subscriptions – Sales", 1498.19, 1539.46, 2007.11, 1500.0], ["Service & Maintenance", 942.25, 967.25, 74.29, 800.0], ["Marketing - Wages and Salaries - Marketing On Costs", 784.6, 353.56, 3248.89, 0.0], ["Wages – Sales On Costs", 738.48, -301.69, 2036.07, 3509.0], ["Advertising – Print & POS", 671.72, 1396.65, 1997.66, 3625.0], ["Advertising – Digital Ads", 500.0, 743.91, 3412.76, 7500.0], ["Telephone & Internet", 152.72, 202.99, 141.81, 130.0], ["Food & Drink", 57.63, 0.0, 188.22, 250.0], ["Advertising – Trade Spend Beer", 56.91, 21.0, 2234.78, 7583.0], ["Advertising – Brand Spend Beer", 17.18, 17.03, 459.75, 2000.0], ["Advertising – Traditional", 11.82, 0.0, 27.27, 0.0], ["Registration", 0.0, 1392.63, 468.49, 500.0], ["Flights & Long Haul Driving", 0.0, 0.0, 0.0, 200.0], ["Marketing - Wages and Salaries - Marketing Annual Leave", 0.0, 825.91, 0.0, 0.0], ["Parking & Tolls", 0.0, 30.01, 28.24, 50.0], ["Subscriptions – Data", 0.0, 0.0, 2758.6, 1700.0], ["HR Expense", 0.0, 0.0, 0.0, 350.0], ["Advertising – Trade Spend Merchandise", 0.0, 10993.0, 0.01, 4500.0], ["Wages – Sales Road Crew", 0.0, 142.17, 229.39, 500.0], ["General Expenses", 0.0, 0.0, 1049.35, 80.0], ["Advertising – Paid Ambassadors", 0.0, 0.0, 0.0, 1000.0], ["Advertising – Brand Spend Merchandise", 0.0, 0.0, 0.0, 200.0], ["Larry Keg COGS", 0.0, 345.0, 0.0, 0.0], ["Safety", 0.0, 0.0, 0.0, 30.0], ["Advertising – Brewpub Hospitality", 0.0, 89.45, 251.8, 500.0], ["Repairs and Maintenance", 0.0, 0.0, 0.0, 150.0], ["Wages – Sales Annual Leave", 0.0, 2666.5, 0.0, 0.0], ["Accommodation", 0.0, 0.0, 0.0, 300.0], ["Merchant Fee – Sales", 0.0, 176.81, 156.35, 180.0], ["Taxi / Uber / Hire Car", 0.0, 0.0, 0.0, 50.0], ["Advertising – Events", -253.49, 598.16, 3000.0, 2858.0]];
+const SUMMARY_COGS=[];
+const ISSUES=[["5–26 Oct", "Wages – Sales Full Time", "Pay runs 5–26 Oct – Sales Full Time", 6153.84, "Sales Full Time is $1,538 a week in October against about $2,980 a week in September, so roughly one full-time sales wage stopped. Marketing wages are unchanged.", "Confirm whether a sales role ended or moved to another account, and update the forecast to match."], ["28 Oct", "Advertising – Events", "Brewpub wine from event stock – Brut and Pinot Noir", -517.24, "Journal credits Sales event spend for wine the Brew Pub took from event stock, leaving Events at −$253 for the month.", "Fine if the wine was charged to Brew Pub – Wine. Check the other side of the journal hit the Brew Pub cost account, not revenue."], ["3, 17, 31 Oct", "Freight (COGS)", "All Purpose Transport – invoices 187820, 188264, 188744", 6648.24, "Three freight invoices in October against two in September ($3.9k). Some lines repeat to the cent within an invoice (e.g. $340.44 twice on 188264).", "Check the 31 Oct invoice belongs to October, and match repeated lines to delivery dockets."], ["—", "Subscriptions – Data", "Swigg Consulting – no bill since August", 0, "Swigg billed $1,259–1,500 a month to August. Nothing in September or October.", "Check whether Swigg was cancelled or the bills are sitting unapproved. If cancelled, take $1.7k a month out of the forecast."], ["1 Oct", "Advertising – Design & Content Creation", "Sunny Advertising Group – October retainer INV-5102", 2000.0, "$2,000 a month retainer with no budget line. Same as September.", "Decide whether it stays. If it does, add it to the budget or offset it against digital ads, which is $7.0k under budget."], ["31 Oct", "Fuel", "BP card statement – 340AM8 Ford Transit", 1382.51, "One vehicle used $1,383 of fuel in October, 71% of all Sales fuel ($1,956).", "Check the vehicle's kilometres and that the card isn't being used for other vehicles."]];
+const PRICES=[["Adobe Creative Cloud", "Subscriptions – Sales", "$96.99", "$113.49", "+17%", "Q2 FY26"], ["Sunny Advertising – monthly retainer", "Advertising – Design & Content Creation", "$0 (not budgeted)", "$2,000 / month", "new", "Sep 2026"]];
+const CUTS=[["Sunny Advertising retainer", "Advertising – Design & Content Creation", "$2,000 / month", "Not budgeted; overlaps with the Bowls Pub's Contento content and in-house marketing wages.", "Agree a scope or move to per-job pricing.", "$12,000–24,000"], ["All Purpose Transport freight", "Freight (COGS)", "$6,648 in Oct", "Highest month this financial year; repeated line amounts within invoices.", "Get a rate review and check consolidation of small drops.", "$5,000"], ["Adobe licences across the business", "Subscriptions – Sales", "$113 / month here", "Adobe is also billed in Shared Expenses ($48 / month).", "Keep one plan and share it.", "$600"]];
+const ACCTS=[["Advertising – Brand Spend Beer", 17.18, "", [["2 Oct", "PI", "Headland Golf Club - Golf day with customers - drinks for team after event", "23749", 17.18, ""]]], ["Advertising – Design & Content Creation", 2000.0, "", [["1 Oct", "PI", "Sunny Advertising Group - Your Mates - Monthly Retainer - October 2026", "INV-5102", 2000.0, "Cut? – unbudgeted $2,000 monthly retainer"]]], ["Advertising – Digital Ads", 500.0, "", [["23 Oct", "PI", "Mix In By Endeavour - Sep Criteo SP DM Your Mates Brewing SP", "1800013272", 500.0, ""]]], ["Advertising – Events", -253.49, "", [["3 Oct", "PI", "Sunshine Brewery - Passport to Malt & Mayhem Oktoberfest shortfall", "23092", 263.75, ""], ["28 Oct", "MJ", "Brewpub wine from event stock - Brewpub wine from event stock - Brut 6 bottles", "#396522", -357.02, "Check – journal credit for Brew Pub wine from event stock"], ["28 Oct", "MJ", "Brewpub wine from event stock - Brewpub wine from event stock - Pinot Noir 1 Case", "#396522", -160.22, "Check – journal credit for Brew Pub wine from event stock"]]], ["Advertising – Print & POS", 671.72, "", [["26 Oct", "PI", "Print Ezy - Print A4 double sided on 250gsm gloss, 2 side matt cello & score - QTY 240", "INV-37773", 318.18, ""], ["26 Oct", "PI", "Print Ezy - Print 2000x750mm on 5mm corflute, custom cut with strut", "INV-37773", 136.36, ""], ["26 Oct", "PI", "Print Ezy - Print Media wall 2400x2200mm + Frame", "INV-37773", 500.0, ""], ["26 Oct", "PI", "Print Ezy - Print stickers A4 poly SAV & kiss cut x 20 sheets", "INV-37773", 104.55, ""], ["26 Oct", "PI", "Print Ezy - Less Sponsorship discount 50%", "INV-37773", -529.55, ""], ["27 Oct", "PI", "Print Ezy - Print 800x1100mm corflute - Table Plan", "INV-37832", 36.36, ""], ["27 Oct", "PI", "Print Ezy - Print Novelty Cheque 1200x480mm - laminate - 1 kind x 2", "INV-37832", 105.82, ""]]], ["Advertising – Trade Spend Beer", 56.91, "", [["2 Oct", "PI", "Headland Golf Club - Golf day with customers - drinks for team after event", "23722", 56.91, ""]]], ["Advertising – Traditional", 11.82, "", [["2 Oct", "PI", "Caltex - Ice for esky - golf day at budrium", "00153962", 11.82, ""]]], ["Food & Drink", 57.63, "", [["6 Oct", "PI", "Brightwater Hotel - Lunch with Hep after meeting", "574678", 20.36, ""], ["6 Oct", "PI", "Brightwater Hotel - Lunch with Hep after meeting", "574692", 37.27, ""]]], ["Freight (COGS)", 6647.65, "Three All Purpose Transport invoices this month (two in September).", [["3 Oct", "PI", "All Purpose Transport - 24/09/26 YOUR MATES BREWING C UPPER QUEENS PARK", "187820", 380.56, ""], ["3 Oct", "PI", "All Purpose Transport - 24/09/26 YOUR MATES BREWING C GHPL - EAGLE FARM", "187820", 342.07, ""], ["3 Oct", "PI", "All Purpose Transport - 25/09/26 YOUR MATES BREWING C ALM CRESTMEAD", "187820", 290.88, ""], ["3 Oct", "PI", "All Purpose Transport - 29/09/26 YOUR MATES BREWING C ATT LOGISTICS", "187820", 424.61, ""], ["3 Oct", "PI", "All Purpose Transport - 29/09/26 YOUR MATES BREWING C JIM PEARSONS TRANSPOR", "187820", 290.66, ""], ["3 Oct", "PI", "All Purpose Transport - 02/10/26 YOUR MATES BREWING C GHPL DC EAGLE FARM", "187820", 341.81, ""], ["3 Oct", "PI", "All Purpose Transport - 02/10/26 YOUR MATES BREWING C ALM CRESTMEAD", "187820", 290.66, ""], ["17 Oct", "PI", "All Purpose Transport - JN1776505 06/10/26 UPPER QUEENS PARK YOUR MATES BREWING C email 1.12pm 15/09 Corinne", "188264", 263.46, ""], ["17 Oct", "PI", "All Purpose Transport - JN1779396 09/10/26 YOUR MATES BREWING C GHPL DC EAGLE FARM 71214174R", "188264", 340.73, ""], ["17 Oct", "PI", "All Purpose Transport - JN1779554 08/10/26 YOUR MATES BREWING C JIM PEARSONS TRANSPOR 0111620094", "188264", 289.74, ""], ["17 Oct", "PI", "All Purpose Transport - JN1779556 08/10/26 YOUR MATES BREWING C ATT LOGISTICS 0111620604", "188264", 423.26, ""], ["17 Oct", "PI", "All Purpose Transport - JN1779567 08/10/26 YOUR MATES BREWING C ALM CRESTMEAD 421247", "188264", 289.74, ""], ["17 Oct", "PI", "All Purpose Transport - JN1780438 12/10/26 YOUR MATES BREWING C ILG SWANBANK WAREHO 331633", "188264", 231.6, ""], ["17 Oct", "PI", "All Purpose Transport - JN1781198 15/10/26 YOUR MATES BREWING C GHPL DC EAGLE FARM 71216198R", "188264", 340.44, ""], ["17 Oct", "PI", "All Purpose Transport - JN1781697 15/10/26 YOUR MATES BREWING C ALM CRESTMEAD 421618", "188264", 340.44, ""], ["31 Oct", "PI", "All Purpose Transport - JN1783493 22/10/26 YOUR MATES BREWING C GHPL DC EAGLE FARM 71218230R", "188744", 289.41, "Check – third freight invoice this month"], ["31 Oct", "PI", "All Purpose Transport - JN1784225 22/10/26 YOUR MATES BREWING C ALM CRESTMEAD 422034", "188744", 373.11, "Check – third freight invoice this month"], ["31 Oct", "PI", "All Purpose Transport - JN1784542 27/10/26 YOUR MATES BREWING C ATT LOGISTICS 111699205", "188744", 423.17, "Check – third freight invoice this month"], ["31 Oct", "PI", "All Purpose Transport - JN1785346 29/10/26 YOUR MATES BREWING C GHPL DC EAGLE FARM 71220636R", "188744", 340.65, "Check – third freight invoice this month"], ["31 Oct", "PI", "All Purpose Transport - JN1785873 29/10/26 YOUR MATES BREWING C ALM CRESTMEAD 422429", "188744", 340.65, "Check – third freight invoice this month"]]], ["Fuel", 1956.41, "", [["31 Oct", "SM", "BP - 065ZZG VW Caddy", "14647770", 92.94, ""], ["31 Oct", "SM", "BP - 066ZZG VW Caddy", "14647770", 2.68, ""], ["31 Oct", "SM", "BP - 340AM8 Ford Transit", "14647770", 1382.51, "Check – $1,383 for one vehicle in a month"], ["31 Oct", "SM", "BP - 358YMV Ford Transit", "14647770", 475.6, ""], ["31 Oct", "SM", "BP - 813YSU VW Amarok", "14647770", 2.68, ""]]], ["Marketing - Wages and Salaries - Marketing Full Time", 6566.08, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Marketing Full Time", "#398969", 1641.52, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Marketing Full Time", "#398973", 1641.52, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Marketing Full Time", "#398971", 1641.52, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Marketing Full Time", "#398995", 1641.52, ""]]], ["Marketing - Wages and Salaries - Marketing On Costs", 784.6, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Marketing On Costs", "#398969", 196.15, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Marketing On Costs", "#398973", 196.15, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Marketing On Costs", "#398971", 196.15, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Marketing On Costs", "#398995", 196.15, ""]]], ["Service & Maintenance", 942.25, "", [["1 Oct", "PI", "Cricks Volkswagen - 813YSU - VW Amarok 180,000km Service + Repairs", "VBCSV225168- Part 3", 942.25, ""]]], ["Subscriptions – Sales", 1498.19, "", [["5 Oct", "SM", "Adobe Systems - Matts card - No receipt", "", 113.49, "No receipt"], ["6 Oct", "PI", "Forte Information Solutions - October 26 User License Fee", "6931", 337.65, ""], ["6 Oct", "PI", "Forte Information Solutions - Admin Users", "6931", 11.25, ""], ["6 Oct", "PI", "Forte Information Solutions - Monthly email Integration Fee", "6931", 20.0, ""], ["15 Oct", "PI", "Ontap Data - Monthly Fee Direct Data", "6168", 150.0, ""], ["15 Oct", "PI", "Ontap Data - Standard CRM Export", "6168", 80.0, ""], ["15 Oct", "PI", "Ontap Data - Monthly Fee Rep and Segment Maintenance", "6168", 80.0, ""], ["15 Oct", "PI", "Ontap Data - Data Management and Hosting", "6168", 100.0, ""], ["15 Oct", "PI", "Ontap Data - Monthly Fee - Live Warehouse data", "6168", 375.0, ""], ["18 Oct", "SM", "Beverex - No receipt - Monthly subscription", "", 189.0, "No receipt"], ["23 Oct", "PI", "Adobe Systems Software - Creative Cloud Files Storage 1 TB - monthly plan (marketing", "", 14.54, ""], ["27 Oct", "PI", "ByteDance - Capcut Pro Monthly Sub", "CC2026R606180971", 27.26, ""]]], ["Telephone & Internet", 152.72, "", [["1 Oct", "SM", "AMAYSIM - AMAYSIM MOBILE - Josh Pitts 0478 496 669", "", 22.73, ""], ["2 Oct", "PI", "AMAYSIM - 0468431281", "136489923", 27.27, ""], ["5 Oct", "PI", "AMAYSIM - Unlimited 55GB - 0434657166", "136625271", 27.27, ""], ["19 Oct", "PI", "AMAYSIM - Unlimited 32GB - amaysim no: 0432246202 (marketing)", "137303509", 27.27, ""], ["28 Oct", "PI", "Aldi Mobile - Mobile phone - Deliveries", "206987503", 20.91, ""], ["30 Oct", "PI", "AMAYSIM - amaysim no: 0468431281 (Jakes old number)", "137830782", 27.27, ""]]], ["Wages – Sales Full Time", 6153.84, "Down from $11.9k in September – about one full-time wage less.", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Sales Full Time", "#398969", 1538.46, "Check – about one full-time wage less than September"], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Sales Full Time", "#398973", 1538.46, "Check – about one full-time wage less than September"], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Sales Full Time", "#398971", 1538.46, "Check – about one full-time wage less than September"], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Sales Full Time", "#398995", 1538.46, "Check – about one full-time wage less than September"]]], ["Wages – Sales On Costs", 738.48, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Sales On Costs", "#398969", 184.62, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Sales On Costs", "#398973", 184.62, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Sales On Costs", "#398971", 184.62, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Sales On Costs", "#398995", 184.62, ""]]]];
+
+/* ---------- STATE ---------- */
+let state={},EMB={};
+try{EMB=JSON.parse(document.getElementById('saved-state').textContent||'{}')||{};}catch(e){EMB={};}
+const KEY=CONFIG.key+(EMB._savedAt||"orig");
+state=Object.assign({},EMB.items||{});
+try{const ls=JSON.parse(localStorage.getItem(KEY)||'null');if(ls){state=Object.assign({},state,ls);}}catch(e){}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));document.getElementById('saved').textContent='Saved in this browser '+new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});}
+  catch(e){document.getElementById('saved').textContent='Not saved – use "Save copy with notes"';}
+  refreshCounts();
+}
+/* ---------- MIGRATE IDS FROM PREVIOUS VERSION ---------- */
+if(typeof IDMAP!=='undefined'&&!state._m2){const ns={_m2:1};let moved=0;
+  for(const [k,v] of Object.entries(state)){if(k==='_m2')continue;
+    if(Object.prototype.hasOwnProperty.call(IDMAP,k)){if(IDMAP[k]){ns[IDMAP[k]]=v;moved++;}}
+    else if(/^(t\d+_\d+|s\d+|sc\d+)$/.test(k)){ns['old_'+k]=v;}
+    else ns[k]=v;}
+  state=ns;}
+const st=id=>state[id]||(state[id]={a:false,n:""});
+const NF=['n','n2','n3'];
+const isOpen=s=>!!s&&!!s.a&&!s.d;
+const isDone=s=>!!s&&!!s.a&&!!s.d;
+const whoIdx=s=>s&&s.a&&s.w!=null&&s.w!==''?Number(s.w):-1;
+const whoName=s=>{const i=whoIdx(s);return i<0?'Unassigned':(NAMES[i]||('Person '+(i+1)));};
+const hasNote=s=>!!s&&NF.some(f=>(s[f]||'').trim());
+const allNotes=s=>s?NF.map(f=>s[f]||'').join(' '):'';
+const NKEY='ymb-q1fy27-note-names';
+let NAMES=['Person 1','Person 2','Person 3'];
+try{if(Array.isArray(EMB.names))NAMES=EMB.names.slice(0,3);}catch(e){}
+try{const nn=JSON.parse(localStorage.getItem(NKEY)||'null');if(Array.isArray(nn))NAMES=nn.slice(0,3);}catch(e){}
+const NH=()=>NAMES.map((n,i)=>`<th class="nh" data-nh="${i}">Notes – ${esc(n||('Person '+(i+1)))}</th>`).join('');
+
+/* ---------- HELPERS ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=(v,dp=2)=>{const a=Math.abs(v).toLocaleString('en-AU',{minimumFractionDigits:dp,maximumFractionDigits:dp});return v<0?'('+a+')':a;};
+const pct=(a,b)=>{if(b===0)return a===0?'–':'new';if((a<0)!==(b<0))return 'n/m';const p=(a-b)/Math.abs(b)*100;return Math.abs(p)>999?'n/m':(p>=0?'+':'')+p.toFixed(0)+'%';};
+function badgeClass(f){const s=f.toLowerCase();if(s.startsWith('fix'))return 'b-fix';if(s.startsWith('check'))return 'b-check';if(s.startsWith('price'))return 'b-price';if(s.startsWith('cut')||s.startsWith('high'))return 'b-cut';if(s.startsWith('no receipt'))return 'b-rcpt';return 'b-info';}
+function badges(f){if(!f)return '';return f.split(/;\s*/).map(p=>`<span class="badge ${badgeClass(p)}">${esc(p)}</span>`).join(' ');}
+function actCells(id){const s=state[id]||{a:false,n:''};
+  const w=s.a?(whoIdx(s)<0?'u':String(whoIdx(s))):'';
+  const opts=[['','No action'],['u','Action – unassigned']].concat(NAMES.map((n,i)=>[String(i),'Action – '+(n||('Person '+(i+1)))]));
+  return `<td class="act"><select class="who" data-id="${id}" aria-label="Assign action">${opts.map(o=>`<option value="${o[0]}"${o[0]===w?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`+
+    `<label class="dn"${s.a?'':' hidden'}><input type="checkbox" class="dnc" data-id="${id}" ${s.d?'checked':''}> Done</label><span class="dt">${s.d&&s.dd?esc('Ticked '+s.dd+(s.db?' by '+s.db:'')):''}</span></td>`+
+         NF.map((f,i)=>`<td class="note"><textarea class="nt${s[f]?' has':''}" data-id="${id}" data-f="${f}" rows="1" placeholder="${esc(NAMES[i]||'')} note…">${esc(s[f]||'')}</textarea></td>`).join('');}
+const ROWMETA={};
+
+/* ---------- RENDER ---------- */
+function renderKPIs(){
+  const k=CONFIG.kpis.concat([["Open actions","<span id='kact'>0</span>","<span id='kactd'>0 done</span>"]]);
+  document.getElementById('kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+}
+function renderSummary(el='summary',DATA=SUMMARY,pfx='s'){
+  let h=`<tr><th>Account</th><th class="n">Oct 2026 ($)</th><th class="n">Sep 2026 ($)</th><th class="n">vs Sep</th><th class="n">Oct 2025 ($)</th><th class="n">vs Oct 25</th><th class="n">Budget ($)</th><th class="n">Over / (under) ($)</th><th>Action / assigned to</th>${NH()}</tr>`;
+  const T=[0,0,0,0];
+  DATA.forEach((r,i)=>{const id=pfx+i;const [a,c,p,y,b]=r;T[0]+=c;T[1]+=p;T[2]+=y;T[3]+=b;const v=c-b;
+    ROWMETA[id]={sec:'Summary',acct:a,desc:a,amt:c,flag:''};
+    h+=`<tr data-row="${id}" data-text="${esc(a.toLowerCase())}"><td>${esc(a)}</td><td class="n">${money(c,0)}</td><td class="n">${money(p,0)}</td><td class="n">${pct(c,p)}</td><td class="n">${money(y,0)}</td><td class="n">${pct(c,y)}</td><td class="n">${money(b,0)}</td><td class="n ${v>0?'bad':v<0?'good':''}">${money(v,0)}</td>${actCells(id)}</tr>`;});
+  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td></tr>`;
+  document.getElementById(el).innerHTML=h;
+}
+function renderSimple(el,head,rows,prefix,sec,amtIdx,map){
+  let h='<tr>'+head.map((x,i)=>`<th${i===amtIdx?' class="n"':''}>${x}</th>`).join('')+'<th>Action / assigned to</th>'+NH()+'</tr>';
+  rows.forEach((r,i)=>{const id=prefix+i;ROWMETA[id]=map(r);
+    h+=`<tr data-row="${id}" data-flag="1" data-text="${esc(r.join(' ').toLowerCase())}">`+r.map((c,j)=>`<td${j===amtIdx?' class="n"':''}>${j===amtIdx&&typeof c==='number'?money(c):esc(c)}</td>`).join('')+actCells(id)+'</tr>';});
+  document.getElementById(el).innerHTML=h;
+}
+function renderAccts(){
+  let h='',lastG=null;
+  ACCTS.forEach((acc,ai)=>{const [name,total,note,rows]=acc;const grp=acc[4];if(grp&&grp!==lastG){h+=`<h3 style="margin:22px 0 4px;font-size:16px">${esc(grp)}</h3>`;lastG=grp;}const flagged=rows.filter(r=>r[5]).length;
+    let t=`<tr><th>Date</th><th>Type</th><th>Description</th><th>Ref</th><th class="n">Amount ($)</th><th>Flag</th><th>Action / assigned to</th>${NH()}</tr>`;
+    rows.forEach((r,ri)=>{const id='t'+ai+'_'+ri;ROWMETA[id]={sec:'Transactions',acct:name,date:r[0],desc:r[2],ref:r[3],amt:r[4],flag:r[5]};
+      t+=`<tr data-row="${id}" ${r[5]?'data-flag="1"':''} data-text="${esc((name+' '+r.join(' ')).toLowerCase())}"><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="n">${money(r[4])}</td><td>${badges(r[5])}</td>${actCells(id)}</tr>`;});
+    h+=`<details class="acct" data-acct="${ai}"><summary><h3>${esc(name)}</h3><span class="pill">${rows.length} transaction${rows.length>1?'s':''}</span>${flagged?`<span class="pill f">${flagged} flagged</span>`:''}<span class="pill a hide" data-acnt="${ai}"></span><span class="amt">$${money(total)}</span></summary>${note?`<div class="anote">${esc(note)}</div>`:''}<div class="scroll"><table>${t}</table></div></details>`;});
+  document.getElementById('accts').innerHTML=h;
+}
+
+/* ---------- FILTERS & COUNTS ---------- */
+let view='all',whof='all';
+function applyFilter(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  document.querySelectorAll('tr[data-row]').forEach(tr=>{const id=tr.dataset.row;const s=state[id]||{};
+    let ok=true;
+    if(view==='flagged')ok=!!tr.dataset.flag;
+    if(view==='action')ok=isOpen(s);
+    if(view==='done')ok=isDone(s);
+    if(ok&&whof!=='all'){ok=!!s.a&&(whof==='u'?whoIdx(s)<0:whoIdx(s)===Number(whof));}
+    if(view==='notes')ok=hasNote(s);
+    if(ok&&q)ok=tr.dataset.text.includes(q)||allNotes(s).toLowerCase().includes(q);
+    tr.classList.toggle('hide',!ok);});
+  document.querySelectorAll('details.acct').forEach(d=>{const any=d.querySelector('tr[data-row]:not(.hide)');d.classList.toggle('hide',!any);if((view!=='all'||q)&&any)d.open=true;});
+}
+function refreshCounts(){
+  let n=0;const per={};
+  let dn=0;const pw=[0,0,0],pu=[0];
+  Object.entries(state).forEach(([id,s])=>{if(isDone(s))dn++;if(isOpen(s)){n++;const i=whoIdx(s);if(i<0)pu[0]++;else pw[i]=(pw[i]||0)+1;const m=id.match(/^t(\d+)_/);if(m)per[m[1]]=(per[m[1]]||0)+1;}});
+  document.getElementById('cnt').textContent=n?n+' open action'+(n>1?'s':''):'';
+  document.getElementById('cnt2').textContent=n?'('+n+')':'';
+  document.getElementById('cnt3').textContent=dn?'('+dn+')':'';
+  const k=document.getElementById('kact');if(k)k.textContent=n;
+  const kd=document.getElementById('kactd');if(kd)kd.textContent=dn+' done · open: '+NAMES.map((x,i)=>(x||'Person '+(i+1))+' '+pw[i]).join(' · ');
+  const wf=document.getElementById('whof');if(wf){const o=[['all','All reviewers']].concat(NAMES.map((x,i)=>[String(i),(x||'Person '+(i+1))+' ('+pw[i]+' open)']),[['u','Unassigned ('+pu[0]+' open)']]);
+    wf.innerHTML=o.map(x=>`<option value="${x[0]}"${x[0]===whof?' selected':''}>${esc(x[1])}</option>`).join('');}
+  document.querySelectorAll('[data-acnt]').forEach(p=>{const c=per[p.dataset.acnt]||0;p.textContent=c+' open';p.classList.toggle('hide',!c);});
+  document.querySelectorAll('tr[data-row]').forEach(tr=>{const s=state[tr.dataset.row]||{};tr.classList.toggle('actioned',isOpen(s));tr.classList.toggle('done',isDone(s));});
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('select.who[data-id]')){const s=st(t.dataset.id);const v=t.value;
+    if(v===''){s.a=false;delete s.w;delete s.d;delete s.dd;delete s.db;}
+    else{s.a=true;s.w=v==='u'?null:Number(v);}
+    const td=t.closest('td');td.querySelector('.dn').hidden=!s.a;if(!s.a){td.querySelector('.dnc').checked=false;td.querySelector('.dt').textContent='';}
+    persist();if(view!=='all'||whof!=='all')applyFilter();}
+  else if(t.matches('input.dnc[data-id]')){const s=st(t.dataset.id);s.d=t.checked;
+    if(s.d){const d=new Date();s.dd=d.toLocaleDateString('en-AU',{day:'numeric',month:'short'});s.db=whoIdx(s)<0?'':whoName(s);}else{delete s.dd;delete s.db;}
+    t.closest('td').querySelector('.dt').textContent=s.d?'Ticked '+s.dd+(s.db?' by '+s.db:''):'';
+    persist();if(view!=='all')applyFilter();}
+  else if(t.id==='whof'){whof=t.value;applyFilter();}
+});
+document.addEventListener('input',e=>{if(e.target.matches('textarea.nt')){const t=e.target;st(t.dataset.id)[t.dataset.f||'n']=t.value;t.classList.toggle('has',!!t.value);t.style.height='auto';t.style.height=t.scrollHeight+'px';clearTimeout(t._tm);t._tm=setTimeout(persist,300);}});
+document.getElementById('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;document.querySelectorAll('#view button').forEach(x=>x.classList.toggle('on',x===b));applyFilter();});
+document.getElementById('q').addEventListener('input',applyFilter);
+document.getElementById('expand').addEventListener('click',e=>{const ds=[...document.querySelectorAll('details.acct')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);e.target.textContent=open?'Collapse all':'Expand all';});
+document.getElementById('csv').addEventListener('click',()=>{
+  const rows=[["Section","Account","Date","Description","Ref","Amount","Flag","Action","Assigned to","Done","Done date",...NAMES.map((n,i)=>"Notes – "+(n||("Person "+(i+1))))]];
+  Object.entries(state).forEach(([id,s])=>{if(!s||(!s.a&&!hasNote(s)))return;const m=ROWMETA[id];if(!m)return;
+    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'']);});
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=CONFIG.title+' - action list.csv';a.click();
+});
+document.getElementById('savecopy').addEventListener('click',()=>{
+  const clean={};Object.entries(state).forEach(([k,v])=>{if(v&&(v.a||hasNote(v)))clean[k]=v;});
+  const doc=document.documentElement.cloneNode(true);
+  doc.querySelector('#saved-state').textContent=JSON.stringify({_savedAt:Date.now(),items:clean,names:NAMES}).replace(/</g,'\\u003c');
+  ['#summary','#issues','#prices','#cuts','#accts','#kpis'].forEach(s=>{const el=doc.querySelector(s);if(el)el.innerHTML='';});
+  const html='<!doctype html>\n'+doc.outerHTML;
+  const d=new Date();const stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=CONFIG.file+' (notes '+stamp+').html';a.click();
+});
+
+
+/* ---------- NOTE NAMES ---------- */
+NAMES.forEach((n,i)=>{const el=document.getElementById('nn'+i);if(!el)return;el.value=n;
+  el.addEventListener('input',()=>{NAMES[i]=el.value;try{localStorage.setItem(NKEY,JSON.stringify(NAMES));}catch(e){}
+    document.querySelectorAll(`th[data-nh="${i}"]`).forEach(th=>th.textContent='Notes – '+(el.value||('Person '+(i+1))));
+    document.querySelectorAll(`textarea.nt[data-f="${NF[i]}"]`).forEach(t=>t.placeholder=(el.value||'')+' note…');
+    document.querySelectorAll(`select.who option[value="${i}"]`).forEach(o=>o.textContent='Action – '+(el.value||('Person '+(i+1))));refreshCounts();});});
+/* ---------- INIT ---------- */
+renderKPIs();renderSummary();if(SUMMARY_COGS.length)renderSummary('summary_cogs',SUMMARY_COGS,'sc');
+renderSimple('issues',['Date','Account','Transaction','Amount ($)','Issue','Suggested fix'],ISSUES,'i','Incorrect / missing',3,r=>({sec:'Incorrect / missing',acct:r[1],date:r[0],desc:r[2],amt:r[3],flag:r[4]+' → '+r[5]}));
+renderSimple('prices',['Supplier / item','Account','Before','Now (Oct 2026)','Change','Since'],PRICES,'p','Price increases',-1,r=>({sec:'Price increases',acct:r[1],desc:r[0],flag:r[2]+' → '+r[3]+' ('+r[4]+')'}));
+renderSimple('cuts',['Item','Account','Current cost','Why','Suggestion','Est. annual saving ($)'],CUTS,'c','Cut / overpriced',-1,r=>({sec:'Cut / overpriced',acct:r[1],desc:r[0],flag:r[4]+' (saving '+r[5]+')'}));
+renderAccts();refreshCounts();
+document.querySelectorAll('textarea.nt.has').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';});
+</script>
+</body>
+</html>

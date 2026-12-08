@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shared Expenses Report October 2026</title>
+<style>
+:root{
+  --bg:#f6f5f2;--panel:#ffffff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e4e2dc;--soft:#f0efea;
+  --accent:#1f5f8b;--accent-soft:#e7f1fb;
+  --fix:#b42318;--fix-bg:#fdecea;--check:#b54708;--check-bg:#fdf0e3;--price:#8a6100;--price-bg:#fbf3d9;
+  --cut:#5b45c2;--cut-bg:#efedff;--rcpt:#55534e;--rcpt-bg:#eeede9;--ok:#1d7a3e;--ok-bg:#e5f4e4;
+  --act:#b42318;--act-bg:#fff4f2;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151513;--panel:#1e1e1b;--ink:#ecebe6;--muted:#a3a19a;--line:#33322e;--soft:#26251f;
+  --accent:#7fb6e0;--accent-soft:#1c2b38;
+  --fix:#ff8a7a;--fix-bg:#3a1d19;--check:#f6b26b;--check-bg:#3a2a17;--price:#e8c768;--price-bg:#352c12;
+  --cut:#b3a6ff;--cut-bg:#28234a;--rcpt:#c9c7c0;--rcpt-bg:#2c2b27;--ok:#7fd49a;--ok-bg:#1b3323;
+  --act:#ff8a7a;--act-bg:#2d1a17;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1560px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:19px;margin:36px 0 6px}
+h3{font-size:15px;margin:0}
+p{margin:6px 0}
+.sub{color:var(--muted);font-size:13px}
+.lead{font-size:15px;max-width:900px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--muted)}
+.good{color:var(--ok)}.bad{color:var(--fix)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input[type=search]{flex:1;min-width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--panel);color:var(--ink);padding:7px 11px;font:inherit;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:#fff}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 11px;border-radius:8px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{font-weight:600;color:var(--act)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:12px;color:var(--muted);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:650;background:var(--soft)}
+tr.actioned td{background:var(--act-bg)}
+tr.actioned td:first-child{box-shadow:inset 3px 0 0 var(--act)}
+td.act{width:150px;white-space:nowrap}
+.act select.who{font:12px/1.2 inherit;font-family:inherit;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 4px;max-width:140px;cursor:pointer}
+tr.actioned .act select.who{color:var(--act);border-color:var(--act);font-weight:600}
+tr.done .act select.who{color:var(--ok);border-color:var(--ok)}
+.act .dn{margin-top:5px}
+.act .dn[hidden]{display:none}
+.act .dt{display:block;font-size:11px;color:var(--ok);margin-top:2px;white-space:normal}
+tr.done td{background:var(--ok-bg)}
+tr.done td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+tr.done .act .dn{color:var(--ok);font-weight:600}
+.whof{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer}
+td.note{min-width:150px;width:13%}
+.notenames{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px;font-size:13px;color:var(--muted)}
+.notenames input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 8px;width:150px}
+th.nh{min-width:150px}
+.act label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;font-size:12px;color:var(--muted)}
+.act input{width:16px;height:16px;accent-color:var(--ok);cursor:pointer}
+tr.actioned .act label{color:var(--act);font-weight:600}
+textarea.nt{width:100%;min-height:30px;resize:vertical;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:12px/1.4 inherit;font-family:inherit;padding:5px 6px}
+textarea.nt:hover{border-color:var(--line)}
+textarea.nt:focus{outline:none;border-color:var(--accent);background:var(--panel)}
+textarea.nt.has{background:var(--accent-soft);border-color:transparent}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.6;white-space:normal}
+.b-fix{background:var(--fix-bg);color:var(--fix)}.b-check{background:var(--check-bg);color:var(--check)}
+.b-price{background:var(--price-bg);color:var(--price)}.b-cut{background:var(--cut-bg);color:var(--cut)}
+.b-rcpt{background:var(--rcpt-bg);color:var(--rcpt)}.b-info{background:var(--ok-bg);color:var(--ok)}
+details.acct{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:8px;overflow:hidden}
+details.acct summary{cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:center;list-style:none;flex-wrap:wrap}
+details.acct summary::-webkit-details-marker{display:none}
+details.acct summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+details.acct[open] summary::before{transform:rotate(90deg)}
+details.acct summary .amt{margin-left:auto;font-weight:650;font-variant-numeric:tabular-nums}
+details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
+.pill{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px}
+.pill.f{color:var(--fix);border-color:var(--fix-bg);background:var(--fix-bg)}
+.pill.a{color:#fff;background:var(--act);border-color:var(--act)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.hide{display:none!important}
+.foot{margin-top:28px;color:var(--muted);font-size:12px}
+.saved{font-size:12px;color:var(--muted)}
+@media print{
+  .bar,.noprint{display:none!important}
+  body{background:#fff}
+  details.acct{break-inside:avoid}
+  textarea.nt{border:0;background:none!important}
+}
+@media (max-width:640px){h1{font-size:21px}.kpi .v{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back noprint" href="../#2026-10" style="display:inline-block;margin-bottom:10px;font-size:13px;color:var(--accent);text-decoration:none">← All expense reports</a>
+  <h1>Shared Expenses Report – October 2026</h1>
+  <div class="sub">Your Mates Brewing Co. · 1–31 October 2026 · Updated 8 Dec 2026 for Christen McGarry · All figures ex-GST from Xero</div>
+  <div class="kpis" id="kpis"></div>
+  <p class="lead">Shared Expenses were <b>$76.1k</b> in October: <b>$10.5k (12%) under</b> the $86.6k budget. Most of the gap is management wages ($14.6k against $31.7k budgeted, now that Christen is paid by the distillery) and depreciation, which still isn't booked. Insurance is now paid through Monument premium funding ($5.0k against a $7.1k budget).</p><p class="lead">Three things push the other way. <b>Payroll tax</b> of $8.2k for September was booked in October when it was paid, after September showed a −$17.5k credit, so neither month is right on its own. <b>Interest</b> is $7.3k with no budget, driven by trade finance (one draw-down's interest doubled to $996). And bank and phone costs are up: an $1,750 Amex annual card fee, CBA fees of $1,472 (usually about $460), and OzeIT at $1,642 because the Brew Pub's share wasn't split out.</p>
+  <div class="bar noprint">
+    <input type="search" id="q" placeholder="Search transactions, suppliers, notes…">
+    <div class="seg" id="view">
+      <button data-v="all" class="on">All</button>
+      <button data-v="flagged">Flagged</button>
+      <button data-v="action">Open actions <span id="cnt2"></span></button>
+      <button data-v="done">Done <span id="cnt3"></span></button>
+      <button data-v="notes">With notes</button>
+    </div>
+    <select class="whof" id="whof" aria-label="Show actions assigned to"></select>
+    <span class="count" id="cnt"></span>
+    <button class="btn" id="expand">Expand all</button>
+    <button class="btn" id="csv">Export action list (CSV)</button>
+    <button class="btn primary" id="savecopy">Save copy with notes</button>
+    <button class="btn" onclick="window.print()">Print</button>
+    <span class="saved" id="saved"></span>
+  </div>
+  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are shared across all the expense reports on this device.</span></div>
+
+  
+  <h2>Account summary</h2>
+  <p class="sub">Each account vs last month, October last year and the Your Mates Xero File Budget, sorted by October spend.</p>
+  <div class="card scroll"><table id="summary"></table></div>
+  <p class="sub" style="margin-top:8px">Includes management wages and business-wide overheads (payroll tax, interest, merchant fees). The monthly “Shared Business Expenses” recharge journal (−$4,792, the Bowls Pub's share) is left out, as in Q1. Budget is the FY25 Your Mates Xero File Budget (October 2026 column).</p>
+
+  <h2>Incorrect, missing or miscoded transactions</h2>
+  <p class="sub">9 items to fix or check, most important first.</p>
+  <div class="card scroll"><table id="issues"></table></div>
+  <p class="sub" style="margin-top:8px">Coles staff-room shops are split across HR, cleaning, office and printing on the same receipt – fine, but a single account would be simpler.</p>
+
+  <h2>Price increases over time</h2>
+  <p class="sub">Interest is the biggest increase. The tax retainer doubled last year and is still at $1,000 a month.</p>
+  <div class="card scroll"><table id="prices"></table></div>
+
+  <h2>Spend to cut or that looks overpriced</h2>
+  <p class="sub">Most of the gap to budget is missing or mistimed bookings, not savings. Fix the payroll tax and depreciation entries before reading too much into the total.</p>
+  <div class="card scroll"><table id="cuts"></table></div>
+
+  <h2>Transactions by account</h2>
+  <p class="sub">All 217 October 2026 transactions (44 flagged); each account total matches the Xero P&amp;L. Price flags compare the unit price with the earliest quarter it was bought from the same supplier. Type: PI = bill, SM = spend money, MJ = manual journal, RM = receive money.</p>
+  <div class="legend">
+    <span class="badge b-fix">Fix – miscoded, wrong period or missing</span>
+    <span class="badge b-check">Check – possible duplicate or error</span>
+    <span class="badge b-price">Price up</span>
+    <span class="badge b-cut">Cut? / over budget</span>
+    <span class="badge b-rcpt">No receipt</span>
+  </div>
+  <div id="accts"></div>
+
+  <p class="foot">Source: Xero (Your Mates Brewing Co.) Account Transactions and Profit &amp; Loss, pulled 8 Dec 2026, and the FY25 Your Mates Xero File Budget (October 2026 column). Every account total matches the October P&amp;L. The Bowls Pub is a separate Xero file and report. Actions and notes save in this browser automatically; use <b>Save copy with notes</b> to keep or send a version that carries them.</p>
+</div>
+<script id="saved-state" type="application/json">{}</script>
+<script>
+/* ---------- DATA ---------- */
+const CONFIG={"key": "ymb-shared-2026-10-v1-", "file": "Shared-Expenses-Report-Oct-2026", "title": "Shared Expenses Report – October 2026", "kpis": [["October spend (as booked)", "$76.1k", "Shared Expense accounts + overheads incl. management wages"], ["Budget", "$86.6k", "<span class='good'>$10.5k (12%) under<\/span>"], ["October last year", "$129.4k", "<span class='good'>−41%<\/span> – mostly depreciation and management wages"], ["Interest", "$7.3k", "<span class='bad'>vs $1.7k last October; not budgeted<\/span>"]]};
+const SUMMARY=[["Shared Expense - Wages and Salaries - Admin Full Time", 13677.32, 13937.85, 18594.35, 14563.0], ["Payroll Tax", 8207.15, -17547.36, 0.0, 0.0], ["Wages and Salaries - Management", 7692.32, 7489.89, 0.0, 0.0], ["Shared Expense - Interest Expense", 7273.74, 6693.63, 1727.31, 0.0], ["Shared Expense - Wages and Salaries - Management", 6923.08, 6923.08, 33386.26, 31667.0], ["Shared Expense - Insurance", 4964.53, 0.0, 5758.25, 7083.0], ["Shared Expense - Subscriptions", 4909.39, 5161.3, 4907.84, 4705.0], ["Shared Expense - Waste and Recyclables", 4084.58, 3239.53, 2922.61, 2923.0], ["Shared Expense - Bank Fees", 3352.28, 607.05, 2967.97, 2967.0], ["Shared Expense - Telephone & Internet", 2767.04, 994.34, 920.44, 920.0], ["Shared Expense - Wages and Salaries - Admin Annual Leave", 2093.5, 217.7, 0.0, 0.0], ["Shared Expense - Wages and Salaries - Admin On Costs", 2077.16, 2594.57, 4857.03, 2767.0], ["Shared Expense - Wages and Salaries - Admin Casual", 1538.48, 1538.48, 874.0, 0.0], ["Shared Expense - Motor Vehicle - Fuel", 1369.96, 1732.62, 839.2, 979.0], ["Shared Expense - Accounting Fees", 1000.0, 1000.0, 860.0, 1000.0], ["Shared Expense - Wages and Salaries - Management On Costs", 830.76, 830.76, 6196.44, 6196.0], ["Shared Expense - HR People & Culture", 712.65, 2836.14, 4139.61, 4106.0], ["Shared Expense - Motor Vehicle - Registration", 594.5, 994.76, 242.8, 243.0], ["Shared Expense - Motor Vehicles - Service & Maintenance", 405.65, 265.62, 25.0, 25.0], ["Merchant Fee", 371.52, 0.0, 0.0, 0.0], ["Shared Expense - Printing, Postage & Stationery", 314.66, 450.91, 850.12, 1096.0], ["Shared Expense - Repairs and Maintenance", 309.38, 299.88, 2403.98, 2107.0], ["Shared Expense - Security", 240.0, 0.0, 240.0, 240.0], ["Shared Expense - Motor Vehicles - Parking & Tolls", 136.35, 384.15, 136.35, 136.0], ["Shared Expense - Travel - Taxi / Uber", 122.44, 140.54, 506.75, 507.0], ["Shared Expense - Realised Currency Gains", 115.76, 122.51, 205.01, 0.0], ["Shared Expense - Cleaning", 27.64, 385.5, 21.62, 22.0], ["Shared Expense - Office Expense", 12.15, 145.05, 245.56, 0.0], ["Shared Expense - Legal Expense", 0.0, 0.0, 1320.0, 0.0], ["Shared Expense - Taproom Discount Expense", 0.0, 350.34, 1766.0, 1766.0], ["Shared Expense - General Expenses", 0.0, 0.0, 29.53, 0.0], ["Shared Expense - Travel - Food", 0.0, 84.45, 0.0, 0.0], ["Shared Expense - Safety", 0.0, 29.55, 0.0, 0.0], ["Shared Expense - HR - Recruitment", 0.0, 730.0, 625.0, 625.0], ["Depreciation", 0.0, 0.0, 31867.87, 0.0]];
+const SUMMARY_COGS=[];
+const ISSUES=[["8 Oct", "Payroll Tax", "QRO QLD – Payroll Tax Sept (spend money)", 8207.15, "September payroll tax booked in October on payment. September shows a −$17,547 credit, so both months are distorted.", "Accrue payroll tax in the month it relates to and fix the September credit."], ["—", "Depreciation", "No depreciation booked", 0, "October last year had $31.9k. None booked since Q1.", "Post depreciation before relying on monthly profit."], ["23 Oct", "Shared Expense - Insurance", "Monument Premium Funding – insurance instalment and application fee", 5253.38, "Insurance is now a monthly premium-funding instalment ($5,198.83) plus a $54.55 application fee, net of an AJG refund ($288.85). Budget is $7,083 a month.", "Check the instalment covers every policy and that the $54.55 fee only happens once."], ["Oct", "Shared Expense - Telephone & Internet", "OzeIT – $1,642 incl. two $175 invoices (INV-41701, INV-41798)", 1642.0, "All of OzeIT is in Shared. In September $581 went to the Brew Pub.", "Split out the Brew Pub share and check the two $175 invoices aren't the same service."], ["4 Oct", "Shared Expense - Bank Fees", "Amex – annual card fee", 1750.0, "Annual fee on Matt's Amex.", "Check the card earns more than $1,750 a year in points or float."], ["Oct", "Shared Expense - Bank Fees", "Commonwealth Bank fees", 1472.0, "CBA fees are three times the usual ~$460 a month.", "Ask CBA for the fee breakdown."], ["—", "Shared Expense - Interest Expense", "Can De-Palletiser and Can Carrier finance interest – none in October", 0, "Both ran every month July–September ($305–787).", "Check the October interest wasn't missed when the Whirlpool pump refinance ($1,454) was posted."], ["—", "Shared Expense - Subscriptions", "Xero – no October charge", 0, "Xero was $227 a month July–September.", "Check which card it's on and find the October charge."], ["—", "Shared Expense - HR People & Culture", "Your Mates Bowls Pub recharge – none in October", 0, "A $721–1,271 monthly recharge from the Bowls Pub ran July–September.", "Check whether the October recharge invoice is missing."]];
+const PRICES=[["CBA trade finance – draw-down interest", "Shared Expense - Interest Expense", "$495.67", "$995.87", "+101%", "Q1 FY27"], ["Poole & Partners – monthly tax retainer", "Shared Expense - Accounting Fees", "$500.00", "$1,000.00", "+100%", "Q2 FY26"], ["Dext (Zer0Books) subscription", "Shared Expense - Subscriptions", "$50.00", "$100.00", "+100%", "Q1 FY27"], ["Linkt tolls (weekly)", "Shared Expense - Motor Vehicles - Parking & Tolls", "$22.80", "$45.45", "+99%", "Q2 FY26"], ["Efex copier – total care colour minimum", "Shared Expense - Printing, Postage & Stationery", "$79.35", "$91.25", "+15%", "Q2 FY26"], ["Starlink – 43 Tech internet", "Shared Expense - Telephone & Internet", "$126.36", "$136.36", "+8%", "Q2 FY26"]];
+const CUTS=[["Amex annual card fee", "Shared Expense - Bank Fees", "$1,750 / year", "Premium card fee on top of CBA business cards.", "Downgrade unless points cover the fee.", "$1,750"], ["Trade finance interest", "Shared Expense - Interest Expense", "$7,274 in Oct", "Not budgeted; draw-downs are larger.", "Pay down draw-downs from the November excise refund or move to a cheaper facility.", "$20,000"], ["AI and productivity subscriptions", "Shared Expense - Subscriptions", "OpenAI $84, Anthropic $34, Apple $148, Adobe $48", "Several overlapping tools on different cards.", "Keep one AI plan for the team and drop personal ones.", "$1,500"]];
+const ACCTS=[["Merchant Fee", 371.52, "", [["1 Oct", "SM", "STRIPE - Transaction fees for pi_3ULcKLF1FHq55L640mglJcx7", "pi_3ULcKLF1FHq55L640mglJcx7", 7.87, ""], ["2 Oct", "SM", "STRIPE - Transaction fees for ch_3ULwlvF1FHq55L641iiUHHtF", "ch_3ULwlvF1FHq55L641iiUHHtF", 15.27, ""], ["7 Oct", "SM", "STRIPE - Transaction fees for ch_3UNjiPF1FHq55L640mvy9Xqw", "ch_3UNjiPF1FHq55L640mvy9Xqw", 5.66, ""], ["7 Oct", "SM", "STRIPE - Transaction fees for ch_3UNnxpF1FHq55L640AJCyAWx", "ch_3UNnxpF1FHq55L640AJCyAWx", 3.87, ""], ["13 Oct", "SM", "STRIPE - Transaction fees for pi_3UPtiTF1FHq55L641fMs6n35", "pi_3UPtiTF1FHq55L641fMs6n35", 4.39, ""], ["15 Oct", "SM", "STRIPE - Transaction fees for pi_3UQZu0F1FHq55L640oZNHKl8", "pi_3UQZu0F1FHq55L640oZNHKl8", 7.62, ""], ["15 Oct", "SM", "STRIPE - Transaction fees for pi_3UQg1eF1FHq55L6419i9EbHa", "pi_3UQg1eF1FHq55L6419i9EbHa", 7.77, ""], ["15 Oct", "SM", "STRIPE - Transaction fees for pi_3UQhnLF1FHq55L640RaLzz9I", "pi_3UQhnLF1FHq55L640RaLzz9I", 5.16, ""], ["15 Oct", "SM", "STRIPE - Transaction fees for pi_3UQm3sF1FHq55L6404rnB4CT", "pi_3UQm3sF1FHq55L6404rnB4CT", 202.56, ""], ["16 Oct", "SM", "STRIPE - Transaction fees for ch_3UQwTiF1FHq55L640YLmgS4T", "ch_3UQwTiF1FHq55L640YLmgS4T", 2.74, ""], ["19 Oct", "SM", "STRIPE - Transaction fees for pi_3US5tYF1FHq55L640mIHLXuY", "pi_3US5tYF1FHq55L640mIHLXuY", 5.22, ""], ["20 Oct", "SM", "STRIPE - Transaction fees for ch_3USOrGF1FHq55L640ZYNwZmf", "ch_3USOrGF1FHq55L640ZYNwZmf", 16.02, ""], ["20 Oct", "SM", "STRIPE - Transaction fees for ch_3USQKTF1FHq55L6408n7yLCU", "ch_3USQKTF1FHq55L6408n7yLCU", 7.77, ""], ["21 Oct", "SM", "STRIPE - Transaction fees for pi_3USr9kF1FHq55L640PIyZtGn", "pi_3USr9kF1FHq55L640PIyZtGn", 7.25, ""], ["22 Oct", "SM", "STRIPE - Transaction fees for pi_3UTGAnF1FHq55L640YBkgoJ7", "pi_3UTGAnF1FHq55L640YBkgoJ7", 5.16, ""], ["23 Oct", "SM", "STRIPE - Transaction fees for pi_3UTborF1FHq55L641z3uIDk4", "pi_3UTborF1FHq55L641z3uIDk4", 5.88, ""], ["26 Oct", "SM", "STRIPE - Transaction fees for pi_3UUZq7F1FHq55L640tTAQnyI", "pi_3UUZq7F1FHq55L640tTAQnyI", 7.77, ""], ["28 Oct", "SM", "STRIPE - Transaction fees for pi_3UVPH0F1FHq55L641Nn18A0s", "pi_3UVPH0F1FHq55L641Nn18A0s", 7.77, ""], ["29 Oct", "SM", "STRIPE - Transaction fees for pi_3UVkcRF1FHq55L640pjP3Hlv", "pi_3UVkcRF1FHq55L640pjP3Hlv", 5.16, ""], ["29 Oct", "SM", "STRIPE - Transaction fees for pi_3UVl9fF1FHq55L641WhpO57Q", "pi_3UVl9fF1FHq55L641WhpO57Q", 10.09, ""], ["29 Oct", "SM", "STRIPE - Transaction fees for pi_3UVqS3F1FHq55L640AdAg8AT", "pi_3UVqS3F1FHq55L640AdAg8AT", 25.17, ""], ["30 Oct", "SM", "STRIPE - Transaction fees for pi_3UW9PbF1FHq55L640NBMZEXf", "pi_3UW9PbF1FHq55L640NBMZEXf", 5.35, ""]]], ["Payroll Tax", 8207.15, "September payroll tax, paid and booked in October.", [["8 Oct", "SM", "QRO QLD - Payroll Tax Sept", "", 8207.15, "Fix – September payroll tax booked in October"]]], ["Shared Expense - Accounting Fees", 1000.0, "", [["1 Oct", "PI", "Poole & Partners Service Trust - Monthly Retainer for Tax Work", "", 1000.0, ""]]], ["Shared Expense - Bank Fees", 3352.28, "", [["1 Oct", "SM", "Commonwealth Bank - Facility Line Fee", "", 287.67, ""], ["2 Oct", "SM", "Commonwealth Bank - G'TEE FEE 00726199", "", 984.38, "Check – CBA fees well above normal"], ["4 Oct", "SM", "Amex - Amex ANNUAL CARD FEE", "", 1750.0, "Cut? – $1,750 annual card fee"], ["5 Oct", "SM", "CommBank - Intnl Transaction Fee", "", 1.1, ""], ["6 Oct", "SM", "International Transaction - Bank Fee", "", 1.12, ""], ["6 Oct", "SM", "CommBank - Intnl Transaction Fee", "", 1.02, ""], ["7 Oct", "SM", "Commonwealth Bank - Trade Finance Settlement", "", 50.0, ""], ["14 Oct", "SM", "Commonwealth Bank - Trade Finance Settlement", "", 50.0, ""], ["15 Oct", "SM", "COMMBIZ FEE - TRANS FEES-0341637 COMMBIZ FEE", "", 0.3, ""], ["15 Oct", "SM", "COMMBIZ FEE - TRANS FEES-0341637 (T) COMMBIZ FEES", "", 4.68, ""], ["15 Oct", "SM", "COMMBIZ FEE - TRANS FEES-0341637 (T) COMMBIZ FEES", "", 119.9, ""], ["21 Oct", "SM", "International Transaction - Bank Fee", "", 1.11, ""], ["22 Oct", "SM", "Commonwealth Bank - Trade Finance Settlement", "", 50.0, ""], ["27 Oct", "SM", "International Transaction - Bank Fee", "", 1.0, ""], ["27 Oct", "SM", "Commonwealth Bank - Trade Finance Settlement", "", 50.0, ""]]], ["Shared Expense - Cleaning", 27.64, "", [["12 Oct", "PI", "COLES SUPERMARKETS - %Coles Simply Kitchen Tidy Bags Lemon Large 25 Pack", "277898107", 2.05, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Coles Ultra Dish Liquid Brush Refills 3 Pack", "277898107", 2.73, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Coles Ultra Oxi Bleach Tropical Toilet Gel 700mL", "277898107", 6.0, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Coles Easy Tie Top Garbage Bags 20 Pack", "282723803", 8.18, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Coles Simply Kitchen Tidy Bags Large 25 Pack", "282723803", 2.05, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Coles Ultra 3-ply White Paper Towel 3 Pack", "282723803", 2.27, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Coles Ultra Multi-purpose Domestic Cleaning Wipes", "282723803", 4.36, ""]]], ["Shared Expense - General Expenses", 0.0, "", [["9 Oct", "RM", "Bunnings - Bunnings", "", -56.27, ""], ["9 Oct", "SM", "Bunnings - Bunnings", "", 56.27, ""]]], ["Shared Expense - HR People & Culture", 712.65, "", [["2 Oct", "PI", "COLES SUPERMARKETS - HALLMARK CARD 1EACH", "3752", 1.82, ""], ["2 Oct", "PI", "COLES SUPERMARKETS - HALLMARK CARD 1EACH", "3752", 1.82, ""], ["2 Oct", "PI", "COLES SUPERMARKETS - HALLMARK CARD 1EACH", "3752", 1.82, ""], ["2 Oct", "PI", "COLES SUPERMARKETS - HALLMARK CARD 1EACH", "3752", 1.82, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Arnott''s Butternut Snap Cookie Biscuits 250g", "277898107", 2.27, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Arnott''s Value Cookies Triple Chocolate 400g", "277898107", 10.91, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Coles Butterscotch 225g", "277898107", 3.64, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Coles Musk Sticks 320g", "277898107", 5.45, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Darrell Lea Minty Crunch Bb''s 152g", "277898107", 2.73, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Darrell Lea Orange Bb''s 152g", "277898107", 2.73, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Darrell Lea Raspberry Twists 280g", "277898107", 5.0, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Oreo Original Cookies 140g", "277898107", 4.36, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %The Natural Confectionery Co. Snakes Lollies Party", "277898107", 11.36, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - Coles I''m Perfect Apples Prepacked 2kg", "277898107", 8.5, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - Coles Mini Pack Mandarins 850g", "277898107", 3.9, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - Bags x1", "277898107", 1.82, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - %Delivery/collection fee", "277898107", 1.82, ""], ["14 Oct", "SM", "MARKETBISTRO - Voucher for staff anniversary", "", 184.08, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Cadbury Dairy Milk Chocolate Caramello Koala Share", "282723803", 6.82, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Cadbury Dairy Milk Chocolate Freddo Strawberry Sha", "282723803", 3.41, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Cadbury Dairy Milk Chocolate Sharepack 12 Pack 144", "282723803", 6.82, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Maltesers Milk Chocolate Party Share Bag 11 Piece", "282723803", 3.41, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Mcvities Digestives Biscuits Dark Chocolate 266g", "282723803", 5.0, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Mcvities Digestives Biscuits Milk Chocolate 266g", "282723803", 5.0, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Milky Way Chocolate Party Share Bag 15 Piece 180g", "282723803", 6.82, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Snickers Chocolate Party Share Bag 12 Pieces 180g", "282723803", 6.82, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Sour Patch Kids Mini Heads Multipack 160g", "282723803", 6.82, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %The Natural Confectionery Co. Mega Snakes 170g", "282723803", 4.55, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %The Natural Confectionery Co. Party Mix Lollies 22", "282723803", 4.55, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - % The Natural Confectionery Co. Snakes Lollies 230g", "282723803", 4.55, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Twix Milk Chocolate Caramel Biscuit Party Share Ba", "282723803", 3.41, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - Coles Mini Pack Mandarins 850g", "282723803", 3.9, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - Bags x1", "282723803", 1.82, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Delivery/collection fee", "282723803", 1.82, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - Discounts and credits", "282723803", -9.18, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Delivery/collection fee", "282723803", -1.82, ""], ["29 Oct", "RCN", "Barberinos Buddina - Staff hair cutsYour Mates staff discount Sharpies haircuts 30th Sept to 28th Oct", "Staff hair cuts", 322.73, ""], ["30 Oct", "PI", "Kai Coffee - Coffee", "136788", 69.55, ""]]], ["Shared Expense - Insurance", 4964.53, "", [["5 Oct", "RM", "AJG AUD - Insurance refund for selling boat", "", -288.85, "Check – insurance refund"], ["23 Oct", "PI", "Monument Premium Funding - Insurance Instalments", "LOAN NUMBER 5454196 ", 5198.83, ""], ["23 Oct", "PI", "Monument Premium Funding - Application Fee", "LOAN NUMBER 5454196 ", 54.55, "Check – application fee should be one-off"]]], ["Shared Expense - Interest Expense", 7273.74, "Not budgeted. Includes the Whirlpool pump refinance and trade finance interest.", [["1 Oct", "SM", "CommBank - Main Account interest", "", 18.79, ""], ["1 Oct", "SM", "Commonwealth Bank - Trade Finance Settlement Interest Draw Down 61", "", 995.87, "Price up – interest on this draw-down doubled"], ["5 Oct", "SM", "AAU1565563 Ford 340AM8 - c Interest", "M T", 39.53, ""], ["5 Oct", "SM", "AAU1738017 Toyota Landcruiser - AAU1738017 Toyota Landcruiser", "M T", 364.34, ""], ["5 Oct", "SM", "AAU1738020 CANPRO CAN FILLER - AAU1738020 CANPRO CAN FILLER", "M T", 517.05, ""], ["5 Oct", "SM", "Whirlpool pump Refi AAU1738016 - Whirlpool pump Refi AAU1738016", "M T", 1454.13, ""], ["8 Oct", "SM", "CommBank - Interest Charges", "", 127.38, ""], ["9 Oct", "SM", "AU1616302 Anton Paar CO2 - AU1616302 Anton Paar CO2 - interest", "M T", 63.35, ""], ["12 Oct", "SM", "AAU1748829 Toyota Kluger - AAU1748829 Toyota Kluger - Interest", "M T", 326.01, ""], ["14 Oct", "SM", "Commonwealth Bank - Trade Finance Settlement Interest Draw Down 64", "", 822.67, "Price up – interest on this draw-down doubled"], ["19 Oct", "SM", "AAU1591865 Amarok - AAU1591865 Amarok", "M T", 69.01, ""], ["22 Oct", "SM", "AKFW000091DH-90 Dry Hops - AKFW000091DH-90 Dry Hops System", "M T", 117.72, ""], ["22 Oct", "SM", "Commonwealth Bank - Interest expesnes", "", 652.44, ""], ["23 Oct", "SM", "Commonwealth Bank - Seamscan Package AAU1612116", "M T", 35.93, ""], ["23 Oct", "SM", "AAU1768672 Toyota RAV4 - AAU1768672 Toyota RAV4", "M T", 365.0, ""], ["26 Oct", "SM", "AAU1623132 Tronics - AAU1623132 Tronics", "M T", 77.27, ""], ["26 Oct", "SM", "AKQR000180 Brew 250 Machine - AKQR000180 Brew 250 Machine", "M T", 547.05, ""], ["27 Oct", "SM", "AAU1512311 VW Amarok - Interest AAU1512311 VW Amarok", "M T", 57.32, ""], ["29 Oct", "SM", "AAU1557416 Volkswagen - AAU1557416 Volkswagen Interest", "M T", 6.97, ""], ["29 Oct", "SM", "AAU1557423 Volkswagen - AAU1557423 Volkswagen Interest", "M T", 6.97, ""], ["29 Oct", "SM", "Commonwealth Bank - Trade Finance Settlement Interest Draw Down 60", "", 608.94, "Price up – interest on this draw-down doubled"]]], ["Shared Expense - Motor Vehicle - Fuel", 1369.96, "", [["1 Oct", "SM", "Ampol - Matts card - no receipt", "", 134.68, "No receipt"], ["5 Oct", "SM", "BP Cooroy - Christens card - No receipt", "", 212.26, "No receipt"], ["13 Oct", "SM", "Reddy Express - Matts Amex - No receipt", "", 145.76, "No receipt"], ["17 Oct", "SM", "7 eleven - Matts Amex - No receipt", "", 416.19, "No receipt"], ["19 Oct", "SM", "Reddy Express - Christens card - no receipt", "", 197.37, "No receipt"], ["20 Oct", "SM", "Pacific Paradise Road House - Christens card - no receipt", "", 102.25, "No receipt"], ["25 Oct", "PI", "Kelly Reimbursement - Motor vehicle fuel", "Fuel Reimburesment", 143.47, ""], ["31 Oct", "SM", "BP - C & B McGarry", "14647770", 12.62, ""], ["31 Oct", "SM", "BP - M & C Hepburn", "14647770", 5.36, ""]]], ["Shared Expense - Motor Vehicle - Registration", 594.5, "", [["15 Oct", "PI", "Department of Transport - 6 months Rego 830OT5 - Toyota Kluger", "830OT5", 119.5, ""], ["15 Oct", "PI", "Department of Transport - 6 months Rego 830OT5 - Toyota Kluger", "830OT5", 339.35, ""], ["15 Oct", "PI", "Department of Transport - Renew registration for 950UJH, Expiry: 17/04/2027", "950UJH", 135.65, ""]]], ["Shared Expense - Motor Vehicles - Parking & Tolls", 136.35, "", [["9 Oct", "SM", "Linkt Brisbane - Tolls", "M T", 45.45, ""], ["16 Oct", "SM", "Linkt Brisbane - Tolls", "M T", 45.45, ""], ["26 Oct", "SM", "Linkt Brisbane - Tolls", "M T", 45.45, ""]]], ["Shared Expense - Motor Vehicles - Service & Maintenance", 405.65, "", [["6 Oct", "SM", "Wash n Cars - Christens card - No receipt", "", 22.2, "No receipt"], ["7 Oct", "PI", "ARB Maroochydore - REPLACE EVO 12S WINCH CONTROLLER MODULE WITH CORDED HAND PIECE", "211605 PROFORMA", 177.27, ""], ["7 Oct", "PI", "ARB Maroochydore - DIRTY LIFE DT1 WHEEL NUT SOCKET", "211605 PROFORMA", 24.36, ""], ["7 Oct", "PI", "ARB Maroochydore - REMOVE OLD BATTERIES & FIT NEW SUPPLIED ITECH100SS", "211605 PROFORMA", 181.82, ""]]], ["Shared Expense - Office Expense", 12.15, "", [["12 Oct", "PI", "COLES SUPERMARKETS - Coles Dairy Full Cream Milk 1L", "277898107", 1.75, ""], ["12 Oct", "PI", "COLES SUPERMARKETS - Vitasoy Unsweetened Almond Uht Milk 1L", "277898107", 5.2, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - Vitasoy Unsweetened Almond Uht Milk 1L", "282723803", 5.2, ""]]], ["Shared Expense - Printing, Postage & Stationery", 314.66, "", [["1 Oct", "PI", "Officeworks - PPS39848 PK6 PPS LIGHT DTY TPE 48X50 CR", "9429433001201745", 9.09, ""], ["14 Oct", "PI", "Ryan Henshaw Reimbursement - office works", "Reimbursement", 82.73, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Sellotape Masking Tape 24mmX18m 1 each", "282723803", 5.09, ""], ["28 Oct", "PI", "COLES SUPERMARKETS - %Sharpie Permanent Markers Fine Tip 2 Pack", "282723803", 10.18, ""], ["29 Oct", "PI", "efex technology managed - FINANCE RENTAL CHARGE Model: Kyocera ECOSYS M8124cidn Serial No.: VXY202054 Equipment Code: Your078917 Owner Description: WARANA Aggregate BLACK & WHITE Copies: 693 (All readings obtained via UGW) BLACK & WHITE Copies Over: 193", "HA02857041", 110.0, ""], ["29 Oct", "PI", "efex technology managed - TOTAL CARE BLACK EXCESS COPIES", "HA02857041", 1.76, ""], ["29 Oct", "PI", "efex technology managed - TOTAL CARE BLACK MINIMUM COPIES Aggregate COLOUR Copies: 450 (All readings obtained via UGW) COLOUR Copies Under: 550", "HA02857041", 4.56, ""], ["29 Oct", "PI", "efex technology managed - TOTAL CARE COLOUR MINIMUM COPIES", "HA02857041", 91.25, ""]]], ["Shared Expense - Realised Currency Gains", 115.76, "", [["2 Oct", "Pay", "Payment: Oculyze", "EB-16546", 5.99, ""], ["2 Oct", "Pay", "Payment: SHOPIFY", "597616528", 2.71, ""], ["4 Oct", "Pay", "Payment: The 5th Ingredient", "INV-17269", 103.8, ""], ["26 Oct", "Pay", "Payment: G-Accon", "INV-83887", 3.26, ""]]], ["Shared Expense - Repairs and Maintenance", 309.38, "", [["31 Oct", "PI", "Terry Lloyd - Mow footpath Edge footpath Pick up litter Spray weeds in gardens Air blow path Remove and dispose of dead palm fronds Twice per month Monthly When required When required When required When required", "31", 309.3, ""], ["31 Oct", "PI", "Terry Lloyd - Mow footpath Edge footpath Pick up litter Spray weeds in gardens Air blow path Remove and dispose of dead palm fronds Twice per month Monthly When required When required When required When required", "31", 0.08, ""]]], ["Shared Expense - Security", 240.0, "", [["8 Oct", "PI", "D.C.Alarms - Quarterly Monitoring Charge 264", "7036", 240.0, ""]]], ["Shared Expense - Subscriptions", 4909.39, "", [["2 Oct", "SM", "Apple - No card # - No receipt", "", 12.72, "No receipt"], ["4 Oct", "SM", "XRO: XERO CUSTOM C - Xero - Subsricption", "POS", 9.09, ""], ["6 Oct", "SM", "Anthropic - Claude - Christen - No receipt", "", 34.0, "No receipt"], ["6 Oct", "SM", "Open AI - Chat GPT - No receipt - Christens Card", "", 28.97, "No receipt"], ["7 Oct", "PI", "Peninsula - Monthly Subscription 01/05/2026-01/04/2027", "", 954.73, ""], ["7 Oct", "SM", "Adobe Systems - Christens card - no receipt", "", 47.99, "No receipt"], ["7 Oct", "SM", "Apple - No card # - No receipt", "", 72.72, "No receipt"], ["8 Oct", "SM", "Cake Australia - Equity Share Management - Subscription", "", 380.0, ""], ["9 Oct", "SM", "Meta Platforms Ireland - Meta Verified - Amex - No receipt", "", 19.99, "No receipt"], ["11 Oct", "SM", "Apple - No card # - No receipt", "", 49.07, "No receipt"], ["13 Oct", "PI", "Fathom - Pro - Starter for the period of 13 October 2026 to 12 November 2026", "1549926", 146.0, ""], ["21 Oct", "SM", "Open AI - Chat GPT - No receipt - Christens Card", "", 28.94, "No receipt"], ["21 Oct", "PI", "Zer0Books.com Pty Ltd - Dext Subscription", "INV-21596", 100.0, ""], ["24 Oct", "PI", "G-Accon - G-Accon for Xero Business Monthly", "INV-83887", 85.32, ""], ["27 Oct", "SM", "Open AI - Chat GPT - No receipt - Christens Card", "", 25.96, "No receipt"], ["28 Oct", "PI", "Tanda - Tanda Monthly Subscription", "1052044", 1168.11, ""], ["29 Oct", "SM", "Apple - No card # - No receipt", "", 13.63, "No receipt"], ["31 Oct", "PI", "Independent Brewers Association - Monthly Membership + CC Fee", "Annual Membership", 283.11, ""], ["31 Oct", "PI", "Google Australia - Google Workspace Business Standard Summary for Oct 1, 2026 - Oct 31, 2026", "5731750327", 1449.04, ""]]], ["Shared Expense - Telephone & Internet", 2767.04, "", [["1 Oct", "SM", "Telstra - Christens card - no receipt", "", 126.34, "No receipt"], ["4 Oct", "PI", "OzeIT - Your Mates Brewing Co IT Support", "INV-41701", 175.0, "Check – Brew Pub share not split out this month"], ["6 Oct", "SM", "Telstra - No details - No receipt", "", 125.33, "No receipt"], ["9 Oct", "SM", "Telstra - Telstra - Matt - No receipt", "", 290.15, "No receipt"], ["16 Oct", "PI", "OzeIT - Ubiquiti UniFi Dream Machine Pro - All-in-one Home/Office Network Solution - USG, UniFi Controller, Protect Server, and Gigabit Switch", "INV-41757", 824.0, "Check – Brew Pub share not split out this month"], ["16 Oct", "PI", "OzeIT - Shipping and Handling", "INV-41757", 25.0, "Check – Brew Pub share not split out this month"], ["19 Oct", "SM", "Telstra - Telstra - Matt - No receipt", "", 321.02, "No receipt"], ["23 Oct", "PI", "OzeIT - OzeIT Setup or Installation - #2753 - UniFi Security Gateway (USG) Support Ending - LABOUR", "INV-41798", 175.0, "Check – Brew Pub share not split out this month"], ["27 Oct", "SM", "Starlink Internet Services - 43 Tech - Internet", "", 136.36, ""], ["28 Oct", "PI", "OzeIT - Business Grade NBN 100/40Mbps Unlimited Data (Billed Monthly) Office Internet", "INV 41613", 218.0, "Check – Brew Pub share not split out this month"], ["28 Oct", "PI", "OzeIT - Business Grade NBN 100/40Mbps Unlimited Data - OctoberGuest Network", "INV 41613", 109.0, "Check – Brew Pub share not split out this month"], ["28 Oct", "PI", "OzeIT - VoIP Handset - Unlimited Plan (per extension)Unlimited Calls to Mobile, Local & NationalVoicemail to EmailNot including International", "INV 41613", 90.0, "Check – Brew Pub share not split out this month"], ["28 Oct", "PI", "OzeIT - Auto-Attendant Answering service providing directions to callers.", "INV 41613", 19.0, "Check – Brew Pub share not split out this month"], ["28 Oct", "PI", "OzeIT - Hunt Group", "INV 41613", 6.5, "Check – Brew Pub share not split out this month"], ["30 Oct", "SM", "Telstra - Christens card - no receipt", "", 126.34, "No receipt"]]], ["Shared Expense - Travel - Taxi / Uber", 122.44, "", [["4 Oct", "SM", "Uber - Amex - No Receipt", "", 27.39, "No receipt"], ["23 Oct", "SM", "Uber - Amex - No Receipt", "", 19.55, "No receipt"], ["28 Oct", "SM", "Uber - Amex - No Receipt", "", 24.99, "No receipt"], ["29 Oct", "SM", "Uber - Amex - No Receipt", "", 27.11, "No receipt"], ["31 Oct", "SM", "Uber - Amex - No Receipt", "", 23.4, "No receipt"]]], ["Shared Expense - Wages and Salaries - Admin Annual Leave", 2093.5, "", [["12 Oct", "MJ", "Pay Run 5 October - 11 October - Admin Annual Leave", "#398973", 1078.12, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Admin Annual Leave", "#398971", 338.46, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Admin Annual Leave", "#398995", 676.92, ""]]], ["Shared Expense - Wages and Salaries - Admin Casual", 1538.48, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Admin Casual", "#398969", 384.62, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Admin Casual", "#398973", 384.62, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Admin Casual", "#398971", 384.62, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Admin Casual", "#398995", 384.62, ""]]], ["Shared Expense - Wages and Salaries - Admin Full Time", 13677.32, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Admin Full Time", "#398969", 3799.61, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Admin Full Time", "#398973", 2753.48, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Admin Full Time", "#398971", 3472.41, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Admin Full Time", "#398995", 3651.82, ""]]], ["Shared Expense - Wages and Salaries - Admin On Costs", 2077.16, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Admin On Costs", "#398969", 502.12, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Admin On Costs", "#398973", 505.96, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Admin On Costs", "#398971", 503.47, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Admin On Costs", "#398995", 565.61, ""]]], ["Shared Expense - Wages and Salaries - Management", 6923.08, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Shared Exp Management", "#398969", 1730.77, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Shared Exp Management", "#398973", 1730.77, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Shared Exp Management", "#398971", 1730.77, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Shared Exp Management", "#398995", 1730.77, ""]]], ["Shared Expense - Wages and Salaries - Management On Costs", 830.76, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Shared Exp Management On Costs", "#398969", 207.69, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Shared Exp Management On Costs", "#398973", 207.69, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Shared Exp Management On Costs", "#398971", 207.69, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Shared Exp Management On Costs", "#398995", 207.69, ""]]], ["Shared Expense - Waste and Recyclables", 4084.58, "", [["6 Oct", "SM", "PIERCE AVE LANDFIL - Dump fees", "", 39.02, ""], ["7 Oct", "SM", "Sunshine Coast Regional Council - Dump Fees", "", 18.18, ""], ["31 Oct", "PI", "JJ Richards - Waste Removal Month: OCT-2026", "180047742610", 4027.3, ""], ["31 Oct", "PI", "JJ Richards - Waste Removal Month: OCT-2026", "180047742610", 0.08, ""]]], ["Wages and Salaries - Management", 7692.32, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Taproom Management", "#398969", 1923.08, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Taproom Management", "#398973", 1923.08, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Taproom Management", "#398971", 1923.08, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Taproom Management", "#398995", 1923.08, ""]]]];
+
+/* ---------- STATE ---------- */
+let state={},EMB={};
+try{EMB=JSON.parse(document.getElementById('saved-state').textContent||'{}')||{};}catch(e){EMB={};}
+const KEY=CONFIG.key+(EMB._savedAt||"orig");
+state=Object.assign({},EMB.items||{});
+try{const ls=JSON.parse(localStorage.getItem(KEY)||'null');if(ls){state=Object.assign({},state,ls);}}catch(e){}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));document.getElementById('saved').textContent='Saved in this browser '+new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});}
+  catch(e){document.getElementById('saved').textContent='Not saved – use "Save copy with notes"';}
+  refreshCounts();
+}
+/* ---------- MIGRATE IDS FROM PREVIOUS VERSION ---------- */
+if(typeof IDMAP!=='undefined'&&!state._m2){const ns={_m2:1};let moved=0;
+  for(const [k,v] of Object.entries(state)){if(k==='_m2')continue;
+    if(Object.prototype.hasOwnProperty.call(IDMAP,k)){if(IDMAP[k]){ns[IDMAP[k]]=v;moved++;}}
+    else if(/^(t\d+_\d+|s\d+|sc\d+)$/.test(k)){ns['old_'+k]=v;}
+    else ns[k]=v;}
+  state=ns;}
+const st=id=>state[id]||(state[id]={a:false,n:""});
+const NF=['n','n2','n3'];
+const isOpen=s=>!!s&&!!s.a&&!s.d;
+const isDone=s=>!!s&&!!s.a&&!!s.d;
+const whoIdx=s=>s&&s.a&&s.w!=null&&s.w!==''?Number(s.w):-1;
+const whoName=s=>{const i=whoIdx(s);return i<0?'Unassigned':(NAMES[i]||('Person '+(i+1)));};
+const hasNote=s=>!!s&&NF.some(f=>(s[f]||'').trim());
+const allNotes=s=>s?NF.map(f=>s[f]||'').join(' '):'';
+const NKEY='ymb-q1fy27-note-names';
+let NAMES=['Person 1','Person 2','Person 3'];
+try{if(Array.isArray(EMB.names))NAMES=EMB.names.slice(0,3);}catch(e){}
+try{const nn=JSON.parse(localStorage.getItem(NKEY)||'null');if(Array.isArray(nn))NAMES=nn.slice(0,3);}catch(e){}
+const NH=()=>NAMES.map((n,i)=>`<th class="nh" data-nh="${i}">Notes – ${esc(n||('Person '+(i+1)))}</th>`).join('');
+
+/* ---------- HELPERS ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=(v,dp=2)=>{const a=Math.abs(v).toLocaleString('en-AU',{minimumFractionDigits:dp,maximumFractionDigits:dp});return v<0?'('+a+')':a;};
+const pct=(a,b)=>{if(b===0)return a===0?'–':'new';if((a<0)!==(b<0))return 'n/m';const p=(a-b)/Math.abs(b)*100;return Math.abs(p)>999?'n/m':(p>=0?'+':'')+p.toFixed(0)+'%';};
+function badgeClass(f){const s=f.toLowerCase();if(s.startsWith('fix'))return 'b-fix';if(s.startsWith('check'))return 'b-check';if(s.startsWith('price'))return 'b-price';if(s.startsWith('cut')||s.startsWith('high'))return 'b-cut';if(s.startsWith('no receipt'))return 'b-rcpt';return 'b-info';}
+function badges(f){if(!f)return '';return f.split(/;\s*/).map(p=>`<span class="badge ${badgeClass(p)}">${esc(p)}</span>`).join(' ');}
+function actCells(id){const s=state[id]||{a:false,n:''};
+  const w=s.a?(whoIdx(s)<0?'u':String(whoIdx(s))):'';
+  const opts=[['','No action'],['u','Action – unassigned']].concat(NAMES.map((n,i)=>[String(i),'Action – '+(n||('Person '+(i+1)))]));
+  return `<td class="act"><select class="who" data-id="${id}" aria-label="Assign action">${opts.map(o=>`<option value="${o[0]}"${o[0]===w?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`+
+    `<label class="dn"${s.a?'':' hidden'}><input type="checkbox" class="dnc" data-id="${id}" ${s.d?'checked':''}> Done</label><span class="dt">${s.d&&s.dd?esc('Ticked '+s.dd+(s.db?' by '+s.db:'')):''}</span></td>`+
+         NF.map((f,i)=>`<td class="note"><textarea class="nt${s[f]?' has':''}" data-id="${id}" data-f="${f}" rows="1" placeholder="${esc(NAMES[i]||'')} note…">${esc(s[f]||'')}</textarea></td>`).join('');}
+const ROWMETA={};
+
+/* ---------- RENDER ---------- */
+function renderKPIs(){
+  const k=CONFIG.kpis.concat([["Open actions","<span id='kact'>0</span>","<span id='kactd'>0 done</span>"]]);
+  document.getElementById('kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+}
+function renderSummary(el='summary',DATA=SUMMARY,pfx='s'){
+  let h=`<tr><th>Account</th><th class="n">Oct 2026 ($)</th><th class="n">Sep 2026 ($)</th><th class="n">vs Sep</th><th class="n">Oct 2025 ($)</th><th class="n">vs Oct 25</th><th class="n">Budget ($)</th><th class="n">Over / (under) ($)</th><th>Action / assigned to</th>${NH()}</tr>`;
+  const T=[0,0,0,0];
+  DATA.forEach((r,i)=>{const id=pfx+i;const [a,c,p,y,b]=r;T[0]+=c;T[1]+=p;T[2]+=y;T[3]+=b;const v=c-b;
+    ROWMETA[id]={sec:'Summary',acct:a,desc:a,amt:c,flag:''};
+    h+=`<tr data-row="${id}" data-text="${esc(a.toLowerCase())}"><td>${esc(a)}</td><td class="n">${money(c,0)}</td><td class="n">${money(p,0)}</td><td class="n">${pct(c,p)}</td><td class="n">${money(y,0)}</td><td class="n">${pct(c,y)}</td><td class="n">${money(b,0)}</td><td class="n ${v>0?'bad':v<0?'good':''}">${money(v,0)}</td>${actCells(id)}</tr>`;});
+  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td></tr>`;
+  document.getElementById(el).innerHTML=h;
+}
+function renderSimple(el,head,rows,prefix,sec,amtIdx,map){
+  let h='<tr>'+head.map((x,i)=>`<th${i===amtIdx?' class="n"':''}>${x}</th>`).join('')+'<th>Action / assigned to</th>'+NH()+'</tr>';
+  rows.forEach((r,i)=>{const id=prefix+i;ROWMETA[id]=map(r);
+    h+=`<tr data-row="${id}" data-flag="1" data-text="${esc(r.join(' ').toLowerCase())}">`+r.map((c,j)=>`<td${j===amtIdx?' class="n"':''}>${j===amtIdx&&typeof c==='number'?money(c):esc(c)}</td>`).join('')+actCells(id)+'</tr>';});
+  document.getElementById(el).innerHTML=h;
+}
+function renderAccts(){
+  let h='',lastG=null;
+  ACCTS.forEach((acc,ai)=>{const [name,total,note,rows]=acc;const grp=acc[4];if(grp&&grp!==lastG){h+=`<h3 style="margin:22px 0 4px;font-size:16px">${esc(grp)}</h3>`;lastG=grp;}const flagged=rows.filter(r=>r[5]).length;
+    let t=`<tr><th>Date</th><th>Type</th><th>Description</th><th>Ref</th><th class="n">Amount ($)</th><th>Flag</th><th>Action / assigned to</th>${NH()}</tr>`;
+    rows.forEach((r,ri)=>{const id='t'+ai+'_'+ri;ROWMETA[id]={sec:'Transactions',acct:name,date:r[0],desc:r[2],ref:r[3],amt:r[4],flag:r[5]};
+      t+=`<tr data-row="${id}" ${r[5]?'data-flag="1"':''} data-text="${esc((name+' '+r.join(' ')).toLowerCase())}"><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="n">${money(r[4])}</td><td>${badges(r[5])}</td>${actCells(id)}</tr>`;});
+    h+=`<details class="acct" data-acct="${ai}"><summary><h3>${esc(name)}</h3><span class="pill">${rows.length} transaction${rows.length>1?'s':''}</span>${flagged?`<span class="pill f">${flagged} flagged</span>`:''}<span class="pill a hide" data-acnt="${ai}"></span><span class="amt">$${money(total)}</span></summary>${note?`<div class="anote">${esc(note)}</div>`:''}<div class="scroll"><table>${t}</table></div></details>`;});
+  document.getElementById('accts').innerHTML=h;
+}
+
+/* ---------- FILTERS & COUNTS ---------- */
+let view='all',whof='all';
+function applyFilter(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  document.querySelectorAll('tr[data-row]').forEach(tr=>{const id=tr.dataset.row;const s=state[id]||{};
+    let ok=true;
+    if(view==='flagged')ok=!!tr.dataset.flag;
+    if(view==='action')ok=isOpen(s);
+    if(view==='done')ok=isDone(s);
+    if(ok&&whof!=='all'){ok=!!s.a&&(whof==='u'?whoIdx(s)<0:whoIdx(s)===Number(whof));}
+    if(view==='notes')ok=hasNote(s);
+    if(ok&&q)ok=tr.dataset.text.includes(q)||allNotes(s).toLowerCase().includes(q);
+    tr.classList.toggle('hide',!ok);});
+  document.querySelectorAll('details.acct').forEach(d=>{const any=d.querySelector('tr[data-row]:not(.hide)');d.classList.toggle('hide',!any);if((view!=='all'||q)&&any)d.open=true;});
+}
+function refreshCounts(){
+  let n=0;const per={};
+  let dn=0;const pw=[0,0,0],pu=[0];
+  Object.entries(state).forEach(([id,s])=>{if(isDone(s))dn++;if(isOpen(s)){n++;const i=whoIdx(s);if(i<0)pu[0]++;else pw[i]=(pw[i]||0)+1;const m=id.match(/^t(\d+)_/);if(m)per[m[1]]=(per[m[1]]||0)+1;}});
+  document.getElementById('cnt').textContent=n?n+' open action'+(n>1?'s':''):'';
+  document.getElementById('cnt2').textContent=n?'('+n+')':'';
+  document.getElementById('cnt3').textContent=dn?'('+dn+')':'';
+  const k=document.getElementById('kact');if(k)k.textContent=n;
+  const kd=document.getElementById('kactd');if(kd)kd.textContent=dn+' done · open: '+NAMES.map((x,i)=>(x||'Person '+(i+1))+' '+pw[i]).join(' · ');
+  const wf=document.getElementById('whof');if(wf){const o=[['all','All reviewers']].concat(NAMES.map((x,i)=>[String(i),(x||'Person '+(i+1))+' ('+pw[i]+' open)']),[['u','Unassigned ('+pu[0]+' open)']]);
+    wf.innerHTML=o.map(x=>`<option value="${x[0]}"${x[0]===whof?' selected':''}>${esc(x[1])}</option>`).join('');}
+  document.querySelectorAll('[data-acnt]').forEach(p=>{const c=per[p.dataset.acnt]||0;p.textContent=c+' open';p.classList.toggle('hide',!c);});
+  document.querySelectorAll('tr[data-row]').forEach(tr=>{const s=state[tr.dataset.row]||{};tr.classList.toggle('actioned',isOpen(s));tr.classList.toggle('done',isDone(s));});
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('select.who[data-id]')){const s=st(t.dataset.id);const v=t.value;
+    if(v===''){s.a=false;delete s.w;delete s.d;delete s.dd;delete s.db;}
+    else{s.a=true;s.w=v==='u'?null:Number(v);}
+    const td=t.closest('td');td.querySelector('.dn').hidden=!s.a;if(!s.a){td.querySelector('.dnc').checked=false;td.querySelector('.dt').textContent='';}
+    persist();if(view!=='all'||whof!=='all')applyFilter();}
+  else if(t.matches('input.dnc[data-id]')){const s=st(t.dataset.id);s.d=t.checked;
+    if(s.d){const d=new Date();s.dd=d.toLocaleDateString('en-AU',{day:'numeric',month:'short'});s.db=whoIdx(s)<0?'':whoName(s);}else{delete s.dd;delete s.db;}
+    t.closest('td').querySelector('.dt').textContent=s.d?'Ticked '+s.dd+(s.db?' by '+s.db:''):'';
+    persist();if(view!=='all')applyFilter();}
+  else if(t.id==='whof'){whof=t.value;applyFilter();}
+});
+document.addEventListener('input',e=>{if(e.target.matches('textarea.nt')){const t=e.target;st(t.dataset.id)[t.dataset.f||'n']=t.value;t.classList.toggle('has',!!t.value);t.style.height='auto';t.style.height=t.scrollHeight+'px';clearTimeout(t._tm);t._tm=setTimeout(persist,300);}});
+document.getElementById('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;document.querySelectorAll('#view button').forEach(x=>x.classList.toggle('on',x===b));applyFilter();});
+document.getElementById('q').addEventListener('input',applyFilter);
+document.getElementById('expand').addEventListener('click',e=>{const ds=[...document.querySelectorAll('details.acct')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);e.target.textContent=open?'Collapse all':'Expand all';});
+document.getElementById('csv').addEventListener('click',()=>{
+  const rows=[["Section","Account","Date","Description","Ref","Amount","Flag","Action","Assigned to","Done","Done date",...NAMES.map((n,i)=>"Notes – "+(n||("Person "+(i+1))))]];
+  Object.entries(state).forEach(([id,s])=>{if(!s||(!s.a&&!hasNote(s)))return;const m=ROWMETA[id];if(!m)return;
+    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'']);});
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=CONFIG.title+' - action list.csv';a.click();
+});
+document.getElementById('savecopy').addEventListener('click',()=>{
+  const clean={};Object.entries(state).forEach(([k,v])=>{if(v&&(v.a||hasNote(v)))clean[k]=v;});
+  const doc=document.documentElement.cloneNode(true);
+  doc.querySelector('#saved-state').textContent=JSON.stringify({_savedAt:Date.now(),items:clean,names:NAMES}).replace(/</g,'\\u003c');
+  ['#summary','#issues','#prices','#cuts','#accts','#kpis'].forEach(s=>{const el=doc.querySelector(s);if(el)el.innerHTML='';});
+  const html='<!doctype html>\n'+doc.outerHTML;
+  const d=new Date();const stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=CONFIG.file+' (notes '+stamp+').html';a.click();
+});
+
+
+/* ---------- NOTE NAMES ---------- */
+NAMES.forEach((n,i)=>{const el=document.getElementById('nn'+i);if(!el)return;el.value=n;
+  el.addEventListener('input',()=>{NAMES[i]=el.value;try{localStorage.setItem(NKEY,JSON.stringify(NAMES));}catch(e){}
+    document.querySelectorAll(`th[data-nh="${i}"]`).forEach(th=>th.textContent='Notes – '+(el.value||('Person '+(i+1))));
+    document.querySelectorAll(`textarea.nt[data-f="${NF[i]}"]`).forEach(t=>t.placeholder=(el.value||'')+' note…');
+    document.querySelectorAll(`select.who option[value="${i}"]`).forEach(o=>o.textContent='Action – '+(el.value||('Person '+(i+1))));refreshCounts();});});
+/* ---------- INIT ---------- */
+renderKPIs();renderSummary();if(SUMMARY_COGS.length)renderSummary('summary_cogs',SUMMARY_COGS,'sc');
+renderSimple('issues',['Date','Account','Transaction','Amount ($)','Issue','Suggested fix'],ISSUES,'i','Incorrect / missing',3,r=>({sec:'Incorrect / missing',acct:r[1],date:r[0],desc:r[2],amt:r[3],flag:r[4]+' → '+r[5]}));
+renderSimple('prices',['Supplier / item','Account','Before','Now (Oct 2026)','Change','Since'],PRICES,'p','Price increases',-1,r=>({sec:'Price increases',acct:r[1],desc:r[0],flag:r[2]+' → '+r[3]+' ('+r[4]+')'}));
+renderSimple('cuts',['Item','Account','Current cost','Why','Suggestion','Est. annual saving ($)'],CUTS,'c','Cut / overpriced',-1,r=>({sec:'Cut / overpriced',acct:r[1],desc:r[0],flag:r[4]+' (saving '+r[5]+')'}));
+renderAccts();refreshCounts();
+document.querySelectorAll('textarea.nt.has').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';});
+</script>
+</body>
+</html>

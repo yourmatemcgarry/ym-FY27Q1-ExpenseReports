@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en-AU"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations Expense Report October 2026</title>
+<style>
+:root{
+  --bg:#f6f5f2;--panel:#ffffff;--ink:#1d1d1b;--muted:#6b6a65;--line:#e4e2dc;--soft:#f0efea;
+  --accent:#1f5f8b;--accent-soft:#e7f1fb;
+  --fix:#b42318;--fix-bg:#fdecea;--check:#b54708;--check-bg:#fdf0e3;--price:#8a6100;--price-bg:#fbf3d9;
+  --cut:#5b45c2;--cut-bg:#efedff;--rcpt:#55534e;--rcpt-bg:#eeede9;--ok:#1d7a3e;--ok-bg:#e5f4e4;
+  --act:#b42318;--act-bg:#fff4f2;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#151513;--panel:#1e1e1b;--ink:#ecebe6;--muted:#a3a19a;--line:#33322e;--soft:#26251f;
+  --accent:#7fb6e0;--accent-soft:#1c2b38;
+  --fix:#ff8a7a;--fix-bg:#3a1d19;--check:#f6b26b;--check-bg:#3a2a17;--price:#e8c768;--price-bg:#352c12;
+  --cut:#b3a6ff;--cut-bg:#28234a;--rcpt:#c9c7c0;--rcpt-bg:#2c2b27;--ok:#7fd49a;--ok-bg:#1b3323;
+  --act:#ff8a7a;--act-bg:#2d1a17;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1560px;margin:0 auto;padding:24px 16px 80px}
+h1{font-size:26px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:19px;margin:36px 0 6px}
+h3{font-size:15px;margin:0}
+p{margin:6px 0}
+.sub{color:var(--muted);font-size:13px}
+.lead{font-size:15px;max-width:900px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:18px 0}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .l{font-size:12px;color:var(--muted)}
+.kpi .v{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12px;color:var(--muted)}
+.good{color:var(--ok)}.bad{color:var(--fix)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0;margin:0 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.bar input[type=search]{flex:1;min-width:180px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);font:inherit}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--panel);color:var(--ink);padding:7px 11px;font:inherit;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:#fff}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 11px;border-radius:8px;font:inherit;cursor:pointer}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.count{font-weight:600;color:var(--act)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:10px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--soft);font-weight:600;font-size:12px;color:var(--muted);white-space:nowrap}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.total td{font-weight:650;background:var(--soft)}
+tr.actioned td{background:var(--act-bg)}
+tr.actioned td:first-child{box-shadow:inset 3px 0 0 var(--act)}
+td.act{width:150px;white-space:nowrap}
+.act select.who{font:12px/1.2 inherit;font-family:inherit;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 4px;max-width:140px;cursor:pointer}
+tr.actioned .act select.who{color:var(--act);border-color:var(--act);font-weight:600}
+tr.done .act select.who{color:var(--ok);border-color:var(--ok)}
+.act .dn{margin-top:5px}
+.act .dn[hidden]{display:none}
+.act .dt{display:block;font-size:11px;color:var(--ok);margin-top:2px;white-space:normal}
+tr.done td{background:var(--ok-bg)}
+tr.done td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
+tr.done .act .dn{color:var(--ok);font-weight:600}
+.whof{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer}
+td.note{min-width:150px;width:13%}
+.notenames{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px;font-size:13px;color:var(--muted)}
+.notenames input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 8px;width:150px}
+th.nh{min-width:150px}
+.act label{display:inline-flex;gap:5px;align-items:center;cursor:pointer;font-size:12px;color:var(--muted)}
+.act input{width:16px;height:16px;accent-color:var(--ok);cursor:pointer}
+tr.actioned .act label{color:var(--act);font-weight:600}
+textarea.nt{width:100%;min-height:30px;resize:vertical;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--ink);font:12px/1.4 inherit;font-family:inherit;padding:5px 6px}
+textarea.nt:hover{border-color:var(--line)}
+textarea.nt:focus{outline:none;border-color:var(--accent);background:var(--panel)}
+textarea.nt.has{background:var(--accent-soft);border-color:transparent}
+.badge{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11.5px;font-weight:600;line-height:1.6;white-space:normal}
+.b-fix{background:var(--fix-bg);color:var(--fix)}.b-check{background:var(--check-bg);color:var(--check)}
+.b-price{background:var(--price-bg);color:var(--price)}.b-cut{background:var(--cut-bg);color:var(--cut)}
+.b-rcpt{background:var(--rcpt-bg);color:var(--rcpt)}.b-info{background:var(--ok-bg);color:var(--ok)}
+details.acct{background:var(--panel);border:1px solid var(--line);border-radius:10px;margin-top:8px;overflow:hidden}
+details.acct summary{cursor:pointer;padding:10px 12px;display:flex;gap:10px;align-items:center;list-style:none;flex-wrap:wrap}
+details.acct summary::-webkit-details-marker{display:none}
+details.acct summary::before{content:"▸";color:var(--muted);transition:transform .15s}
+details.acct[open] summary::before{transform:rotate(90deg)}
+details.acct summary .amt{margin-left:auto;font-weight:650;font-variant-numeric:tabular-nums}
+details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
+.pill{font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:0 7px}
+.pill.f{color:var(--fix);border-color:var(--fix-bg);background:var(--fix-bg)}
+.pill.a{color:#fff;background:var(--act);border-color:var(--act)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.hide{display:none!important}
+.foot{margin-top:28px;color:var(--muted);font-size:12px}
+.saved{font-size:12px;color:var(--muted)}
+@media print{
+  .bar,.noprint{display:none!important}
+  body{background:#fff}
+  details.acct{break-inside:avoid}
+  textarea.nt{border:0;background:none!important}
+}
+@media (max-width:640px){h1{font-size:21px}.kpi .v{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back noprint" href="../#2026-10" style="display:inline-block;margin-bottom:10px;font-size:13px;color:var(--accent);text-decoration:none">← All expense reports</a>
+  <h1>Operations Expense Report – October 2026</h1>
+  <div class="sub">Your Mates Brewing Co. · 1–31 October 2026 · Updated 8 Dec 2026 for Christen McGarry · All figures ex-GST from Xero</div>
+  <div class="kpis" id="kpis"></div>
+  <p class="lead">Production and Logistics overheads were <b>$124.8k</b> in October: <b>$16.1k (11%) under</b> the $140.9k budget and about a third lower than October last year ($183.1k). Rent ($39.1k across both sites) and brewing and packaging wages make up most of it.</p><p class="lead"><b>October cost of goods hasn't been posted.</b> Excise, brewing materials and the Container Refund Scheme are all $0, against $214.7k in September, so October gross profit is overstated until the month-end journals go in. The monthly filter media journal and the Biomerieux lab bill are also missing, which is part of why overheads look under budget. The one real increase is CO2: BOC's product surcharge went from 46% of the bulk CO2 price to 75%.</p>
+  <div class="bar noprint">
+    <input type="search" id="q" placeholder="Search transactions, suppliers, notes…">
+    <div class="seg" id="view">
+      <button data-v="all" class="on">All</button>
+      <button data-v="flagged">Flagged</button>
+      <button data-v="action">Open actions <span id="cnt2"></span></button>
+      <button data-v="done">Done <span id="cnt3"></span></button>
+      <button data-v="notes">With notes</button>
+    </div>
+    <select class="whof" id="whof" aria-label="Show actions assigned to"></select>
+    <span class="count" id="cnt"></span>
+    <button class="btn" id="expand">Expand all</button>
+    <button class="btn" id="csv">Export action list (CSV)</button>
+    <button class="btn primary" id="savecopy">Save copy with notes</button>
+    <button class="btn" onclick="window.print()">Print</button>
+    <span class="saved" id="saved"></span>
+  </div>
+  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are shared across all the expense reports on this device.</span></div>
+
+  <h2>Cost of goods (volume-driven)</h2>
+  <p class="sub">Excise, brewing materials and the Container Refund Scheme move with volume, so they're shown apart from overheads. <b>None of them is booked for October yet</b> (September was $214.7k).</p>
+  <div class="card scroll"><table id="summary_cogs"></table></div>
+
+  <h2>Operating overheads</h2>
+  <p class="sub">Each account vs last month, October last year and the Your Mates Xero File Budget, sorted by October spend.</p>
+  <div class="card scroll"><table id="summary"></table></div>
+  <p class="sub" style="margin-top:8px">Budget is the FY25 Your Mates Xero File Budget (October 2026 column). Wages run from the 5, 12, 19 and 26 October pay runs; the week to 1 November falls into November.</p>
+
+  <h2>Incorrect, missing or miscoded transactions</h2>
+  <p class="sub">6 items to fix or check, most important first.</p>
+  <div class="card scroll"><table id="issues"></table></div>
+  <p class="sub" style="margin-top:8px">RWC and Colliers rent are split 50/50 between Production and Logistics with the same reference on both lines – that's the usual split, not a duplicate.</p>
+
+  <h2>Price increases over time</h2>
+  <p class="sub">The CO2 surcharge is the change that matters: on October's order it added about $1,800 more than the old rate would have.</p>
+  <div class="card scroll"><table id="prices"></table></div>
+
+  <h2>Spend to cut or that looks overpriced</h2>
+  <p class="sub">Overheads are under budget, but partly because the filter media journal and the Biomerieux bill haven't been posted yet.</p>
+  <div class="card scroll"><table id="cuts"></table></div>
+
+  <h2>Transactions by account</h2>
+  <p class="sub">All 110 October 2026 transactions (12 flagged); each account total matches the Xero P&amp;L. Price flags compare the unit price with the earliest quarter it was bought from the same supplier. Type: PI = bill, SM = spend money, MJ = manual journal, RM = receive money.</p>
+  <div class="legend">
+    <span class="badge b-fix">Fix – miscoded, wrong period or missing</span>
+    <span class="badge b-check">Check – possible duplicate or error</span>
+    <span class="badge b-price">Price up</span>
+    <span class="badge b-cut">Cut? / over budget</span>
+    <span class="badge b-rcpt">No receipt</span>
+  </div>
+  <div id="accts"></div>
+
+  <p class="foot">Source: Xero (Your Mates Brewing Co.) Account Transactions and Profit &amp; Loss, pulled 8 Dec 2026, and the FY25 Your Mates Xero File Budget (October 2026 column). Every account total matches the October P&amp;L. The Bowls Pub is a separate Xero file and report. Actions and notes save in this browser automatically; use <b>Save copy with notes</b> to keep or send a version that carries them.</p>
+</div>
+<script id="saved-state" type="application/json">{}</script>
+<script>
+/* ---------- DATA ---------- */
+const CONFIG={"key": "ymb-ops-2026-10-v1-", "file": "Operations-Expense-Report-Oct-2026", "title": "Operations Expense Report – October 2026", "kpis": [["Operating overheads", "$124.8k", "Excludes excise, CRS and brewing materials"], ["Overheads vs budget", "$140.9k", "<span class='good'>$16.1k (11%) under<\/span>"], ["Overheads vs October 2025", "$183.1k", "<span class='good'>−32%<\/span>"], ["Cost of goods (volume)", "$0", "<span class='bad'>Not booked yet<\/span> – Sep $214.7k"]]};
+const SUMMARY=[["Production - Rent", 19557.6, 20278.5, 21650.57, 19488.0], ["Logistics - Rent", 19557.59, 20278.5, 21650.57, 19488.0], ["Production - Wages and Salaries - Brewing Permanent", 16886.48, 17509.09, 20617.31, 18893.0], ["Production - Gas", 15754.76, 13965.88, 19527.91, 13417.0], ["Logistics - Wages and Salaries - Logistics Permanent", 11679.31, 11238.85, 11388.98, 11267.0], ["Production - Wages and Salaries - Packaging Permanent", 7603.48, 7440.32, 8663.63, 5833.0], ["Production - Repairs and Maintenance", 5545.64, 6616.03, 17353.08, 5750.0], ["Production - Electricty", 4111.16, 3896.56, 5100.64, 5271.0], ["Logistics - Chep Pallets", 3715.46, 2944.18, 3037.99, 1917.0], ["Production - Waste water", 3130.56, 166.1, 1841.35, 3354.0], ["Production - Subscriptions", 2856.63, 2771.67, 8196.75, 4300.0], ["Production - Wages and Salaries - Brewing on Costs", 2166.12, 3192.23, 5180.96, 3590.0], ["Production - Wages and Salaries - Packaging Casual", 1970.72, 1238.73, 4891.36, 1733.0], ["Logistics - Wages and Salaries - Logistics On Costs", 1460.09, 1321.0, 4215.31, 2710.0], ["Logistics - Forklift", 1452.0, 1453.46, 1364.0, 1400.0], ["Production - Wages and Salaries - Packaging On Costs", 1242.51, 1652.78, 3087.23, 1438.0], ["Production - Wages and Salaries - Management", 1170.0, 1267.5, 9909.82, 1750.0], ["Production - Wages and Salaries - Brewing Annual Leave", 1164.6, 278.85, 0.0, 0.0], ["Production - Freight", 885.58, 0.0, 0.0, 0.0], ["Production - Wages and Salaries - Packaging Annual Leave", 780.0, 0.0, 0.0, 0.0], ["Production - Forklift", 699.6, 683.7, 733.43, 730.0], ["Logistics - Wages and Salaries - Logistics Annual Leave", 500.0, 899.12, 0.0, 0.0], ["Logistics - Hire Equipment", 361.2, 361.2, 361.2, 360.0], ["Production - Lab Expense", 290.51, 865.08, 0.0, 3833.0], ["Production - Wages and Salaries - Management On Costs", 140.4, 152.1, 1723.94, 333.0], ["Production - Research Development", 102.0, 68.68, 204.29, 0.0], ["Production - Lab Consumables", 10.91, 7956.11, 5320.22, 6708.0], ["Production - Safety", 0.0, 0.0, 0.0, 400.0], ["Production - General Expenses", 0.0, 0.0, 12.56, 400.0], ["Production - Filter Media", 0.0, 2545.44, 2615.0, 2875.0], ["Production - Pest Control", 0.0, 0.0, 0.0, 275.0], ["Logistics - Wages and Salaries - Logistics Casual", 0.0, 0.0, 4186.22, 2998.0], ["Logistics - Subscriptions", 0.0, 45.67, 0.0, 0.0], ["Production - HR Expense", 0.0, 164.29, 312.49, 350.0]];
+const SUMMARY_COGS=[["Production - Excise", 0.0, 108807.35, 140959.46, 148889.0], ["Production - Container Refund Scheme", 0.0, 14800.38, 18995.68, 16603.0], ["Production - Brewing Materials Kegs", 0.0, 15952.73, 23040.32, 26236.0], ["Production - Brewing Materials Cartons", 0.0, 75180.0, 83553.88, 76361.0]];
+const ISSUES=[["31 Oct", "Production - Excise / Brewing Materials / CRS", "October cost of goods journals not posted", 0, "Excise, brewing materials (cartons and kegs) and the Container Refund Scheme are all $0 for October. September was $214.7k; October last year $266.5k.", "Post the October excise, materials and CRS journals before anyone uses October profit."], ["31 Oct", "Production - Filter Media", "Filtration Media Monthly Expense – no October journal", 0, "This journal ran every month July–September ($2.1–3.6k).", "Post the October filter media journal."], ["—", "Production - Lab Consumables", "Biomerieux Australia – no October bill", 0, "$7,169 was billed in both August and September. October lab consumables are $11.", "Check whether Biomerieux is monthly and the October bill is missing, or whether Aug/Sep were one-off orders."], ["28 Oct", "Production - Gas", "BOC – CO2 Product Surcharge (invoice 4042871933)", 4735.8, "Surcharge is 75% of the $6,322.65 bulk CO2 charge. It was 46% in June, July and September.", "Ask BOC why the surcharge rate rose and whether it's permanent."], ["9 Oct", "Production - Repairs and Maintenance", "Buderim Air – chiller call-out 24 Sep", 4067.18, "Work done 24 September but dated October.", "Fine if the bill arrived in October; otherwise date it to September."], ["9 Oct", "Production - Waste water", "Unity Water – Trade Waste Permit Fee, Category 2 from 1 Jul", 1011.02, "An annual permit fee in one month.", "Consider spreading it over the year so October isn't overstated."]];
+const PRICES=[["BOC – CO2 product surcharge (as % of bulk CO2)", "Production - Gas", "46% of bulk price", "75% of bulk price", "+29 pts", "Jun 2026"], ["Colliers – rent and outgoings, 43 Tech (each site share)", "Production / Logistics - Rent", "$15,560.61", "$16,798.10", "+8%", "Q3 FY26"], ["BOC – vaporiser rental", "Production - Gas", "$115.54", "$129.17", "+12%", "Q2 FY26"], ["BOC – Elgas LPG forklift 15kg", "Production - Gas", "$40.52", "$48.40", "+19%", "Q3 FY26"]];
+const CUTS=[["CO2 surcharge", "Production - Gas", "$4,736 on one delivery", "Surcharge rate up from 46% to 75% of bulk CO2.", "Ask BOC for the basis, and get a quote from another supplier for bulk CO2.", "$15,000"], ["Chep pallets", "Logistics - Chep Pallets", "$3,715 in Oct (budget $1,917)", "Nearly double budget.", "Chase pallet returns from customers so hire days fall.", "$12,000"], ["Packaging permanent wages", "Production - Wages and Salaries - Packaging Permanent", "$7,603 in Oct (budget $5,833)", "30% over budget.", "Check rostering against the packaging schedule.", "$15,000"]];
+const ACCTS=[["Logistics - Chep Pallets", 3715.46, "", [["3 Oct", "PI", "Chep - Chep Pallet Aust", "3816428032", 721.02, "Cut? – nearly double budget"], ["10 Oct", "PI", "Chep - Chep Pallet Aust", "3816433756", 693.21, "Cut? – nearly double budget"], ["17 Oct", "PI", "Chep - Chep Pallet Aust", "3816442003", 652.57, "Cut? – nearly double budget"], ["24 Oct", "PI", "Chep - Chep Pallet Aust", "3816450655", 736.02, "Cut? – nearly double budget"], ["31 Oct", "PI", "Chep - Chep Pallet Aust", "3816458533", 778.83, "Cut? – nearly double budget"], ["31 Oct", "PI", "All Purpose Transport - JN1783096 19/10/26 ALL PURPOSE TRANSPOR YOUR MATES BREWING - EMPTY CHEP PLTS", "188744", 133.81, "Cut? – nearly double budget"]], "Operating overheads"], ["Logistics - Forklift", 1452.0, "", [["2 Oct", "PI", "North Coast Forklifts Pty Ltd - Heli CPD16SQ-GB2 - 1.6T, 4.8M 3 Stage Mast, Solid Tyres, Sideshift", "4999", 682.0, ""], ["2 Oct", "PI", "North Coast Forklifts Pty Ltd - Heli CPQYD25-RC1H 2.5T LPG Forklift, 3 stage 6m Mast, side shift, fork positioner.", "4980", 770.0, ""]], "Operating overheads"], ["Logistics - Hire Equipment", 361.2, "", [["20 Oct", "PI", "Buderim Air - Monthly rental", "INV-12458", 361.2, "Check – September work dated October"]], "Operating overheads"], ["Logistics - Rent", 19557.59, "", [["1 Oct", "PI", "RWC - Rent & Outgoings", "69850", 2611.05, ""], ["1 Oct", "PI", "Colliers Sunshine Coast Management - Rent and outgoings", "048866", 16798.09, ""], ["28 Oct", "PI", "RWC - Rent & Outgoings", "70938", 148.45, ""]], "Operating overheads"], ["Logistics - Wages and Salaries - Logistics Annual Leave", 500.0, "", [["26 Oct", "MJ", "Pay Run 19 October - 25 October - Logistics Annual Leave", "#398995", 500.0, ""]], "Operating overheads"], ["Logistics - Wages and Salaries - Logistics On Costs", 1460.09, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Logistics On Costs", "#398969", 359.91, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Logistics On Costs", "#398973", 360.93, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Logistics On Costs", "#398971", 352.81, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Logistics On Costs", "#398995", 386.44, ""]], "Operating overheads"], ["Logistics - Wages and Salaries - Logistics Permanent", 11679.31, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Logistics Permanent", "#398969", 2999.29, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Logistics Permanent", "#398973", 3007.75, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Logistics Permanent", "#398971", 2940.05, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Logistics Permanent", "#398995", 2732.22, ""]], "Operating overheads"], ["Production - Electricty", 4111.16, "", [["8 Oct", "PI", "Momentum Energy - Electricity - 43 TECHNOLOGY Drive WARANA QLD 4575 01-Sep-2026 30-Sep-2026", "22432574", 1864.79, ""], ["8 Oct", "PI", "Momentum Energy - Electricity - 41 TECHNOLOGY Drive WARANA QLD 4575 01-Sep-2026 30-Sep-2026", "22432572", 2271.21, "Check – 50/50 split with Brew Pub"], ["8 Oct", "PI", "Momentum Energy - Solar Credits**", "22432572", -24.84, ""]], "Operating overheads"], ["Production - Forklift", 699.6, "", [["2 Oct", "PI", "North Coast Forklifts Pty Ltd - CQDB16-AC1S-J Hangcha 1.6T Walkie Reach Stacker", "5000", 699.6, ""]], "Operating overheads"], ["Production - Freight", 885.58, "", [["17 Oct", "PI", "All Purpose Transport - JN1780411 13/10/26 ORORA BEVERAGE YOUR MATES BREWING C 2021", "188264", 885.58, ""]], "Operating overheads"], ["Production - Gas", 15754.76, "BOC CO2 product surcharge rose to 75% of the bulk price on the 28 Oct delivery.", [["1 Oct", "PI", "Cellar Maintenance Australia Pty Ltd - Gas Monitor CellarBuddy Premium Rental Serial No: E7074000271 Asset No: CMA0452", "INV-3832", 90.0, ""], ["1 Oct", "PI", "BOC - CARBON DIOXIDE LIQ HOSPITALITY VIE 1500", "4042765582", 1114.71, ""], ["1 Oct", "PI", "BOC - VAPORISER CRYOQUIP MODEL TA1524L4", "4042765569", 129.17, ""], ["2 Oct", "PI", "BOC - ELGAS DELIVERED LPG FORKLIFT 15KG", "4042776282", 48.4, ""], ["2 Oct", "PI", "BOC - Fuel Surcharge", "4042776282", 1.46, ""], ["7 Oct", "PI", "Elgas - Gas Supplied", "1023266019 P", 692.25, ""], ["7 Oct", "PI", "Elgas - Transport Surcharge", "1023266019 P", 45.86, ""], ["12 Oct", "PI", "BOC - NITROGEN HIGH PURITY/FOOD", "4042810209", 61.06, ""], ["12 Oct", "PI", "BOC - Fuel Surcharge", "4042810209", 2.91, ""], ["13 Oct", "PI", "Elgas - Gas Supplied", "1023278863 P", 494.4, ""], ["13 Oct", "PI", "Elgas - Transport Surcharge", "1023278863 P", 32.76, ""], ["20 Oct", "PI", "Elgas - Gas Supplied", "1023289546 P", 620.93, ""], ["20 Oct", "PI", "Elgas - Transport Surcharge", "1023289546 P", 41.15, ""], ["22 Oct", "PI", "BOC - CO2 BULK FOOD", "4042850783", 222.29, ""], ["22 Oct", "PI", "BOC - Fuel Surcharge", "4042850783", 9.21, ""], ["22 Oct", "PI", "BOC - CO2 Product Surcharge", "4042850783", 166.5, "Price up – surcharge now 75% of bulk CO2 (was 46%)"], ["26 Oct", "PI", "Elgas - Gas Supplied", "1023298511 P", 508.05, ""], ["26 Oct", "PI", "Elgas - Transport Surcharge", "1023298511 P", 33.67, ""], ["28 Oct", "PI", "BOC - CO2 BULK FOOD", "4042871933", 6322.65, ""], ["28 Oct", "PI", "BOC - Fuel Surcharge", "4042871933", 262.05, ""], ["28 Oct", "PI", "BOC - CO2 Product Surcharge", "4042871933", 4735.8, "Price up – surcharge now 75% of bulk CO2 (was 46%)"], ["29 Oct", "PI", "BOC - RLG118P HANDIGAS P SIZE", "4042898931", 21.39, ""], ["29 Oct", "PI", "BOC - RLG112TS ELGAS DELIVERED LPG FORKLIFT 15KG", "4042898931", 9.39, ""], ["29 Oct", "PI", "BOC - R196DE PESTIGAS DE SIZE", "4042898931", 6.04, ""], ["29 Oct", "PI", "BOC - R112TS HANDIGAS LPG FORKLIFT TS 15KG", "4042898956", 37.57, ""], ["29 Oct", "PI", "BOC - R025E OXYGEN FOOD GRADE E SIZE", "4042898956", 16.84, ""], ["29 Oct", "PI", "BOC - R034E2 NITROGEN HIGH PURITY E2 SIZE", "4042898956", 28.25, ""]], "Operating overheads"], ["Production - Lab Consumables", 10.91, "No Biomerieux bill this month (was $7,169 in Aug and Sep).", [["12 Oct", "PI", "COLES SUPERMARKETS - %Coles Ultra Dishwasher Tablets 100 Pack", "277898107", 10.91, ""]], "Operating overheads"], ["Production - Lab Expense", 290.51, "", [["5 Oct", "PI", "Hanna Instruments - Wireless pH Tester for Beer with built-in specialized electrode", "76341", 290.51, ""]], "Operating overheads"], ["Production - Rent", 19557.6, "", [["1 Oct", "PI", "RWC - Rent & Outgoings", "69850", 2611.05, ""], ["1 Oct", "PI", "Colliers Sunshine Coast Management - Rent and outgoings", "048866", 16798.1, ""], ["28 Oct", "PI", "RWC - Rent & Outgoings", "70938", 148.45, ""]], "Operating overheads"], ["Production - Repairs and Maintenance", 5545.64, "", [["6 Oct", "PI", "Valve Warehouse Australia - Inox MX6 Food Grade Rubber Grease 2.5kg Tub Inox MX6 Food Grade Rubber Grease 450g Cartridge", "202601452410", 169.23, ""], ["9 Oct", "PI", "Buderim Air - 24/9/26 Reece (1:45pmñ4:15pm, 2.5 hrs) Chiller ñ Low Pressure Fault Findings: Found system rapidly tripping on low pressure. Checked condensing temperature at 39C, with condenser fan speed ramping correctly. Sight glass discoloured and difficult to read, with some bubbles visible. Removed TX valve sensing bulb from suction line and noted slight pressure increase before system tripped on LP again. Need to return to replace faulty tx valve. 25/9/26 Freddy (1:00pm-6:15pm, 3 hrs + 2.25 afterhours) Replaced TX valve, filter drier and sight glass. Pressure tested system and identified leak at Rotalock service valve, repaired leak. Evacuated system and charged with 14 kg R407C. Test ran and confirmed system operating correctly. Superheat adjustment required at next attendance. 1/10/26 Freddy (2 hrs) Measured and adjusted superheat. Found system tripping on low pressure safety rather than cycling off at temperature setpoint. Discussed findings with Luke and Ben. Established that now with the", "62961", 4067.18, "Check – September work dated October"], ["26 Oct", "PI", "Alfa Laval Australia - Schedule #27-Oct 26", "000046833", 1242.86, ""], ["28 Oct", "PI", "Bunnings - SPRINKLER ADAPTER BRASS HOLMAN 12MM BSP THREAD 8010HB", "005-38062-8203-2026-10-28", 26.04, ""], ["28 Oct", "PI", "Bunnings - GLOVES CRAFTRIGHT 45CM RED PVC RHCR65", "005-38062-8203-2026-10-28", 4.47, ""], ["28 Oct", "PI", "Bunnings - BOLTS&NUTS ROUND HEAD PINNACLE M4X10MM ZP PK20 SFA436", "005-38062-8203-2026-10-28", 1.83, ""], ["28 Oct", "PCN", "Bunnings - SPRINKLER ADAPTER BRASS HOLMAN 12MM BSP THREAD 8010HB", "004-04452-8203-2026-10-28", -6.51, ""], ["28 Oct", "PCN", "Bunnings - SPRINKLER ADAPTER BRASS HOLMAN 12MM BSP THREAD 8010HB", "004-04452-8203-2026-10-28", -6.51, ""], ["28 Oct", "PCN", "Bunnings - SPRINKLER ADAPTER BRASS HOLMAN 12MM BSP THREAD 8010HB", "004-04452-8203-2026-10-28", -6.51, ""], ["28 Oct", "PCN", "Bunnings - SPRINKLER ADAPTER BRASS HOLMAN 12MM BSP THREAD 8010HB", "004-04452-8203-2026-10-28", -6.51, ""], ["28 Oct", "PI", "Bunnings - TAP ADAPTER BRASS HOLMAN 12MM BSP GRIP N LOCK 8518H", "005-38134-8203-2026-10-28", 39.96, ""], ["28 Oct", "PI", "Bunnings - BRASS THR HEX RD NIP BRASSHARD 20X15MM LF", "005-38134-8203-2026-10-28", 20.11, ""]], "Operating overheads"], ["Production - Research Development", 102.0, "", [["2 Oct", "PI", "Headland Golf Club - Golf day with customers - drinks for team after event", "23739", 45.09, ""], ["2 Oct", "PI", "Headland Golf Club - Your Mates Larry", "23698", 56.91, ""]], "Operating overheads"], ["Production - Subscriptions", 2856.63, "", [["1 Oct", "PI", "Oculyze - BB Plus - Subscriptions", "EB-16546", 170.95, ""], ["3 Oct", "PI", "The 5th Ingredient - Beer30 Subscription", "INV-17269", 2685.68, ""]], "Operating overheads"], ["Production - Wages and Salaries - Brewing Annual Leave", 1164.6, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Brewing Annual Leave", "#398969", 279.98, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Brewing Annual Leave", "#398973", 326.92, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Brewing Annual Leave", "#398971", 278.85, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Brewing Annual Leave", "#398995", 278.85, ""]], "Operating overheads"], ["Production - Wages and Salaries - Brewing Permanent", 16886.48, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Brewing Permanent", "#398969", 4232.79, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Brewing Permanent", "#398973", 4185.85, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Brewing Permanent", "#398971", 4233.92, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Brewing Permanent", "#398995", 4233.92, ""]], "Operating overheads"], ["Production - Wages and Salaries - Brewing on Costs", 2166.12, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Brewing on Costs", "#398969", 541.53, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Brewing on Costs", "#398973", 541.53, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Brewing on Costs", "#398971", 541.53, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Brewing on Costs", "#398995", 541.53, ""]], "Operating overheads"], ["Production - Wages and Salaries - Management", 1170.0, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Production Management", "#398969", 325.0, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Production Management", "#398973", 292.5, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Production Management", "#398971", 195.0, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Production Management", "#398995", 357.5, ""]], "Operating overheads"], ["Production - Wages and Salaries - Management On Costs", 140.4, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Production Management On Costs", "#398969", 39.0, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Production Management On Costs", "#398973", 35.1, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Production Management On Costs", "#398971", 23.4, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Production Management On Costs", "#398995", 42.9, ""]], "Operating overheads"], ["Production - Wages and Salaries - Packaging Annual Leave", 780.0, "", [["19 Oct", "MJ", "Pay Run 12 October - 18 October - Packaging Annual Leave", "#398971", 780.0, ""]], "Operating overheads"], ["Production - Wages and Salaries - Packaging Casual", 1970.72, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Packaging Casual", "#398969", 176.96, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Packaging Casual", "#398973", 723.94, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Packaging Casual", "#398971", 474.58, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Packaging Casual", "#398995", 595.24, ""]], "Operating overheads"], ["Production - Wages and Salaries - Packaging On Costs", 1242.51, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Packaging On Costs", "#398969", 248.21, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Packaging On Costs", "#398973", 316.34, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Packaging On Costs", "#398971", 338.32, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Packaging On Costs", "#398995", 339.64, ""]], "Operating overheads"], ["Production - Wages and Salaries - Packaging Permanent", 7603.48, "", [["5 Oct", "MJ", "Pay Run 28 September - 4 October - Packaging Permanent", "#398969", 1891.39, ""], ["12 Oct", "MJ", "Pay Run 5 October - 11 October - Packaging Permanent", "#398973", 1912.26, ""], ["19 Oct", "MJ", "Pay Run 12 October - 18 October - Packaging Permanent", "#398971", 1564.74, ""], ["26 Oct", "MJ", "Pay Run 19 October - 25 October - Packaging Permanent", "#398995", 2235.09, ""]], "Operating overheads"], ["Production - Waste water", 3130.56, "", [["7 Oct", "PI", "Unity Water - Laboratory Job:UW-76481 Trade Waste Your Mates Brewing Co: Purchase Order:", "7129301007", 166.1, ""], ["9 Oct", "PI", "Unity Water Trade Waste - Trade Waste Permit Fee - Category 2 1 Jul 26 to 1 Oct 26", "7129302006", 1011.02, "Check – annual permit fee in one month"], ["9 Oct", "PI", "Unity Water Trade Waste - Quality Charges - Chemical Oxygen Demand 1 Jul 26 to 1 Oct 26", "7129302006", 1953.44, ""]], "Operating overheads"]];
+
+/* ---------- STATE ---------- */
+let state={},EMB={};
+try{EMB=JSON.parse(document.getElementById('saved-state').textContent||'{}')||{};}catch(e){EMB={};}
+const KEY=CONFIG.key+(EMB._savedAt||"orig");
+state=Object.assign({},EMB.items||{});
+try{const ls=JSON.parse(localStorage.getItem(KEY)||'null');if(ls){state=Object.assign({},state,ls);}}catch(e){}
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(state));document.getElementById('saved').textContent='Saved in this browser '+new Date().toLocaleTimeString('en-AU',{hour:'2-digit',minute:'2-digit'});}
+  catch(e){document.getElementById('saved').textContent='Not saved – use "Save copy with notes"';}
+  refreshCounts();
+}
+/* ---------- MIGRATE IDS FROM PREVIOUS VERSION ---------- */
+if(typeof IDMAP!=='undefined'&&!state._m2){const ns={_m2:1};let moved=0;
+  for(const [k,v] of Object.entries(state)){if(k==='_m2')continue;
+    if(Object.prototype.hasOwnProperty.call(IDMAP,k)){if(IDMAP[k]){ns[IDMAP[k]]=v;moved++;}}
+    else if(/^(t\d+_\d+|s\d+|sc\d+)$/.test(k)){ns['old_'+k]=v;}
+    else ns[k]=v;}
+  state=ns;}
+const st=id=>state[id]||(state[id]={a:false,n:""});
+const NF=['n','n2','n3'];
+const isOpen=s=>!!s&&!!s.a&&!s.d;
+const isDone=s=>!!s&&!!s.a&&!!s.d;
+const whoIdx=s=>s&&s.a&&s.w!=null&&s.w!==''?Number(s.w):-1;
+const whoName=s=>{const i=whoIdx(s);return i<0?'Unassigned':(NAMES[i]||('Person '+(i+1)));};
+const hasNote=s=>!!s&&NF.some(f=>(s[f]||'').trim());
+const allNotes=s=>s?NF.map(f=>s[f]||'').join(' '):'';
+const NKEY='ymb-q1fy27-note-names';
+let NAMES=['Person 1','Person 2','Person 3'];
+try{if(Array.isArray(EMB.names))NAMES=EMB.names.slice(0,3);}catch(e){}
+try{const nn=JSON.parse(localStorage.getItem(NKEY)||'null');if(Array.isArray(nn))NAMES=nn.slice(0,3);}catch(e){}
+const NH=()=>NAMES.map((n,i)=>`<th class="nh" data-nh="${i}">Notes – ${esc(n||('Person '+(i+1)))}</th>`).join('');
+
+/* ---------- HELPERS ---------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const money=(v,dp=2)=>{const a=Math.abs(v).toLocaleString('en-AU',{minimumFractionDigits:dp,maximumFractionDigits:dp});return v<0?'('+a+')':a;};
+const pct=(a,b)=>{if(b===0)return a===0?'–':'new';if((a<0)!==(b<0))return 'n/m';const p=(a-b)/Math.abs(b)*100;return Math.abs(p)>999?'n/m':(p>=0?'+':'')+p.toFixed(0)+'%';};
+function badgeClass(f){const s=f.toLowerCase();if(s.startsWith('fix'))return 'b-fix';if(s.startsWith('check'))return 'b-check';if(s.startsWith('price'))return 'b-price';if(s.startsWith('cut')||s.startsWith('high'))return 'b-cut';if(s.startsWith('no receipt'))return 'b-rcpt';return 'b-info';}
+function badges(f){if(!f)return '';return f.split(/;\s*/).map(p=>`<span class="badge ${badgeClass(p)}">${esc(p)}</span>`).join(' ');}
+function actCells(id){const s=state[id]||{a:false,n:''};
+  const w=s.a?(whoIdx(s)<0?'u':String(whoIdx(s))):'';
+  const opts=[['','No action'],['u','Action – unassigned']].concat(NAMES.map((n,i)=>[String(i),'Action – '+(n||('Person '+(i+1)))]));
+  return `<td class="act"><select class="who" data-id="${id}" aria-label="Assign action">${opts.map(o=>`<option value="${o[0]}"${o[0]===w?' selected':''}>${esc(o[1])}</option>`).join('')}</select>`+
+    `<label class="dn"${s.a?'':' hidden'}><input type="checkbox" class="dnc" data-id="${id}" ${s.d?'checked':''}> Done</label><span class="dt">${s.d&&s.dd?esc('Ticked '+s.dd+(s.db?' by '+s.db:'')):''}</span></td>`+
+         NF.map((f,i)=>`<td class="note"><textarea class="nt${s[f]?' has':''}" data-id="${id}" data-f="${f}" rows="1" placeholder="${esc(NAMES[i]||'')} note…">${esc(s[f]||'')}</textarea></td>`).join('');}
+const ROWMETA={};
+
+/* ---------- RENDER ---------- */
+function renderKPIs(){
+  const k=CONFIG.kpis.concat([["Open actions","<span id='kact'>0</span>","<span id='kactd'>0 done</span>"]]);
+  document.getElementById('kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="l">${x[0]}</div><div class="v">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+}
+function renderSummary(el='summary',DATA=SUMMARY,pfx='s'){
+  let h=`<tr><th>Account</th><th class="n">Oct 2026 ($)</th><th class="n">Sep 2026 ($)</th><th class="n">vs Sep</th><th class="n">Oct 2025 ($)</th><th class="n">vs Oct 25</th><th class="n">Budget ($)</th><th class="n">Over / (under) ($)</th><th>Action / assigned to</th>${NH()}</tr>`;
+  const T=[0,0,0,0];
+  DATA.forEach((r,i)=>{const id=pfx+i;const [a,c,p,y,b]=r;T[0]+=c;T[1]+=p;T[2]+=y;T[3]+=b;const v=c-b;
+    ROWMETA[id]={sec:'Summary',acct:a,desc:a,amt:c,flag:''};
+    h+=`<tr data-row="${id}" data-text="${esc(a.toLowerCase())}"><td>${esc(a)}</td><td class="n">${money(c,0)}</td><td class="n">${money(p,0)}</td><td class="n">${pct(c,p)}</td><td class="n">${money(y,0)}</td><td class="n">${pct(c,y)}</td><td class="n">${money(b,0)}</td><td class="n ${v>0?'bad':v<0?'good':''}">${money(v,0)}</td>${actCells(id)}</tr>`;});
+  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td></tr>`;
+  document.getElementById(el).innerHTML=h;
+}
+function renderSimple(el,head,rows,prefix,sec,amtIdx,map){
+  let h='<tr>'+head.map((x,i)=>`<th${i===amtIdx?' class="n"':''}>${x}</th>`).join('')+'<th>Action / assigned to</th>'+NH()+'</tr>';
+  rows.forEach((r,i)=>{const id=prefix+i;ROWMETA[id]=map(r);
+    h+=`<tr data-row="${id}" data-flag="1" data-text="${esc(r.join(' ').toLowerCase())}">`+r.map((c,j)=>`<td${j===amtIdx?' class="n"':''}>${j===amtIdx&&typeof c==='number'?money(c):esc(c)}</td>`).join('')+actCells(id)+'</tr>';});
+  document.getElementById(el).innerHTML=h;
+}
+function renderAccts(){
+  let h='',lastG=null;
+  ACCTS.forEach((acc,ai)=>{const [name,total,note,rows]=acc;const grp=acc[4];if(grp&&grp!==lastG){h+=`<h3 style="margin:22px 0 4px;font-size:16px">${esc(grp)}</h3>`;lastG=grp;}const flagged=rows.filter(r=>r[5]).length;
+    let t=`<tr><th>Date</th><th>Type</th><th>Description</th><th>Ref</th><th class="n">Amount ($)</th><th>Flag</th><th>Action / assigned to</th>${NH()}</tr>`;
+    rows.forEach((r,ri)=>{const id='t'+ai+'_'+ri;ROWMETA[id]={sec:'Transactions',acct:name,date:r[0],desc:r[2],ref:r[3],amt:r[4],flag:r[5]};
+      t+=`<tr data-row="${id}" ${r[5]?'data-flag="1"':''} data-text="${esc((name+' '+r.join(' ')).toLowerCase())}"><td style="white-space:nowrap">${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])}</td><td>${esc(r[3])}</td><td class="n">${money(r[4])}</td><td>${badges(r[5])}</td>${actCells(id)}</tr>`;});
+    h+=`<details class="acct" data-acct="${ai}"><summary><h3>${esc(name)}</h3><span class="pill">${rows.length} transaction${rows.length>1?'s':''}</span>${flagged?`<span class="pill f">${flagged} flagged</span>`:''}<span class="pill a hide" data-acnt="${ai}"></span><span class="amt">$${money(total)}</span></summary>${note?`<div class="anote">${esc(note)}</div>`:''}<div class="scroll"><table>${t}</table></div></details>`;});
+  document.getElementById('accts').innerHTML=h;
+}
+
+/* ---------- FILTERS & COUNTS ---------- */
+let view='all',whof='all';
+function applyFilter(){
+  const q=document.getElementById('q').value.trim().toLowerCase();
+  document.querySelectorAll('tr[data-row]').forEach(tr=>{const id=tr.dataset.row;const s=state[id]||{};
+    let ok=true;
+    if(view==='flagged')ok=!!tr.dataset.flag;
+    if(view==='action')ok=isOpen(s);
+    if(view==='done')ok=isDone(s);
+    if(ok&&whof!=='all'){ok=!!s.a&&(whof==='u'?whoIdx(s)<0:whoIdx(s)===Number(whof));}
+    if(view==='notes')ok=hasNote(s);
+    if(ok&&q)ok=tr.dataset.text.includes(q)||allNotes(s).toLowerCase().includes(q);
+    tr.classList.toggle('hide',!ok);});
+  document.querySelectorAll('details.acct').forEach(d=>{const any=d.querySelector('tr[data-row]:not(.hide)');d.classList.toggle('hide',!any);if((view!=='all'||q)&&any)d.open=true;});
+}
+function refreshCounts(){
+  let n=0;const per={};
+  let dn=0;const pw=[0,0,0],pu=[0];
+  Object.entries(state).forEach(([id,s])=>{if(isDone(s))dn++;if(isOpen(s)){n++;const i=whoIdx(s);if(i<0)pu[0]++;else pw[i]=(pw[i]||0)+1;const m=id.match(/^t(\d+)_/);if(m)per[m[1]]=(per[m[1]]||0)+1;}});
+  document.getElementById('cnt').textContent=n?n+' open action'+(n>1?'s':''):'';
+  document.getElementById('cnt2').textContent=n?'('+n+')':'';
+  document.getElementById('cnt3').textContent=dn?'('+dn+')':'';
+  const k=document.getElementById('kact');if(k)k.textContent=n;
+  const kd=document.getElementById('kactd');if(kd)kd.textContent=dn+' done · open: '+NAMES.map((x,i)=>(x||'Person '+(i+1))+' '+pw[i]).join(' · ');
+  const wf=document.getElementById('whof');if(wf){const o=[['all','All reviewers']].concat(NAMES.map((x,i)=>[String(i),(x||'Person '+(i+1))+' ('+pw[i]+' open)']),[['u','Unassigned ('+pu[0]+' open)']]);
+    wf.innerHTML=o.map(x=>`<option value="${x[0]}"${x[0]===whof?' selected':''}>${esc(x[1])}</option>`).join('');}
+  document.querySelectorAll('[data-acnt]').forEach(p=>{const c=per[p.dataset.acnt]||0;p.textContent=c+' open';p.classList.toggle('hide',!c);});
+  document.querySelectorAll('tr[data-row]').forEach(tr=>{const s=state[tr.dataset.row]||{};tr.classList.toggle('actioned',isOpen(s));tr.classList.toggle('done',isDone(s));});
+}
+
+/* ---------- EVENTS ---------- */
+document.addEventListener('change',e=>{const t=e.target;
+  if(t.matches('select.who[data-id]')){const s=st(t.dataset.id);const v=t.value;
+    if(v===''){s.a=false;delete s.w;delete s.d;delete s.dd;delete s.db;}
+    else{s.a=true;s.w=v==='u'?null:Number(v);}
+    const td=t.closest('td');td.querySelector('.dn').hidden=!s.a;if(!s.a){td.querySelector('.dnc').checked=false;td.querySelector('.dt').textContent='';}
+    persist();if(view!=='all'||whof!=='all')applyFilter();}
+  else if(t.matches('input.dnc[data-id]')){const s=st(t.dataset.id);s.d=t.checked;
+    if(s.d){const d=new Date();s.dd=d.toLocaleDateString('en-AU',{day:'numeric',month:'short'});s.db=whoIdx(s)<0?'':whoName(s);}else{delete s.dd;delete s.db;}
+    t.closest('td').querySelector('.dt').textContent=s.d?'Ticked '+s.dd+(s.db?' by '+s.db:''):'';
+    persist();if(view!=='all')applyFilter();}
+  else if(t.id==='whof'){whof=t.value;applyFilter();}
+});
+document.addEventListener('input',e=>{if(e.target.matches('textarea.nt')){const t=e.target;st(t.dataset.id)[t.dataset.f||'n']=t.value;t.classList.toggle('has',!!t.value);t.style.height='auto';t.style.height=t.scrollHeight+'px';clearTimeout(t._tm);t._tm=setTimeout(persist,300);}});
+document.getElementById('view').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;view=b.dataset.v;document.querySelectorAll('#view button').forEach(x=>x.classList.toggle('on',x===b));applyFilter();});
+document.getElementById('q').addEventListener('input',applyFilter);
+document.getElementById('expand').addEventListener('click',e=>{const ds=[...document.querySelectorAll('details.acct')];const open=!ds.every(d=>d.open);ds.forEach(d=>d.open=open);e.target.textContent=open?'Collapse all':'Expand all';});
+document.getElementById('csv').addEventListener('click',()=>{
+  const rows=[["Section","Account","Date","Description","Ref","Amount","Flag","Action","Assigned to","Done","Done date",...NAMES.map((n,i)=>"Notes – "+(n||("Person "+(i+1))))]];
+  Object.entries(state).forEach(([id,s])=>{if(!s||(!s.a&&!hasNote(s)))return;const m=ROWMETA[id];if(!m)return;
+    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'']);});
+  const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=CONFIG.title+' - action list.csv';a.click();
+});
+document.getElementById('savecopy').addEventListener('click',()=>{
+  const clean={};Object.entries(state).forEach(([k,v])=>{if(v&&(v.a||hasNote(v)))clean[k]=v;});
+  const doc=document.documentElement.cloneNode(true);
+  doc.querySelector('#saved-state').textContent=JSON.stringify({_savedAt:Date.now(),items:clean,names:NAMES}).replace(/</g,'\\u003c');
+  ['#summary','#issues','#prices','#cuts','#accts','#kpis'].forEach(s=>{const el=doc.querySelector(s);if(el)el.innerHTML='';});
+  const html='<!doctype html>\n'+doc.outerHTML;
+  const d=new Date();const stamp=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download=CONFIG.file+' (notes '+stamp+').html';a.click();
+});
+
+
+/* ---------- NOTE NAMES ---------- */
+NAMES.forEach((n,i)=>{const el=document.getElementById('nn'+i);if(!el)return;el.value=n;
+  el.addEventListener('input',()=>{NAMES[i]=el.value;try{localStorage.setItem(NKEY,JSON.stringify(NAMES));}catch(e){}
+    document.querySelectorAll(`th[data-nh="${i}"]`).forEach(th=>th.textContent='Notes – '+(el.value||('Person '+(i+1))));
+    document.querySelectorAll(`textarea.nt[data-f="${NF[i]}"]`).forEach(t=>t.placeholder=(el.value||'')+' note…');
+    document.querySelectorAll(`select.who option[value="${i}"]`).forEach(o=>o.textContent='Action – '+(el.value||('Person '+(i+1))));refreshCounts();});});
+/* ---------- INIT ---------- */
+renderKPIs();renderSummary();if(SUMMARY_COGS.length)renderSummary('summary_cogs',SUMMARY_COGS,'sc');
+renderSimple('issues',['Date','Account','Transaction','Amount ($)','Issue','Suggested fix'],ISSUES,'i','Incorrect / missing',3,r=>({sec:'Incorrect / missing',acct:r[1],date:r[0],desc:r[2],amt:r[3],flag:r[4]+' → '+r[5]}));
+renderSimple('prices',['Supplier / item','Account','Before','Now (Oct 2026)','Change','Since'],PRICES,'p','Price increases',-1,r=>({sec:'Price increases',acct:r[1],desc:r[0],flag:r[2]+' → '+r[3]+' ('+r[4]+')'}));
+renderSimple('cuts',['Item','Account','Current cost','Why','Suggestion','Est. annual saving ($)'],CUTS,'c','Cut / overpriced',-1,r=>({sec:'Cut / overpriced',acct:r[1],desc:r[0],flag:r[4]+' (saving '+r[5]+')'}));
+renderAccts();refreshCounts();
+document.querySelectorAll('textarea.nt.has').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px';});
+</script>
+</body>
+</html>
