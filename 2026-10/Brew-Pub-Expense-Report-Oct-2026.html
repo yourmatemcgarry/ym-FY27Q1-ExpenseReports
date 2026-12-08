@@ -63,7 +63,7 @@ tr.done td{background:var(--ok-bg)}
 tr.done td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
 tr.done .act .dn{color:var(--ok);font-weight:600}
 .whof{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer}
-td.note{min-width:150px;width:13%}
+td.note{min-width:140px;width:11%}
 .notenames{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px;font-size:13px;color:var(--muted)}
 .notenames input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 8px;width:150px}
 th.nh{min-width:150px}
@@ -125,7 +125,7 @@ details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
     <button class="btn" onclick="window.print()">Print</button>
     <span class="saved" id="saved"></span>
   </div>
-  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are shared across all the expense reports on this device.</span></div>
+  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <input id="nn3" aria-label="Name for note column 4"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are saved for the Brew Pub reports on this device (each department has its own reviewers).</span></div>
 
   
   <h2>Account summary</h2>
@@ -163,7 +163,7 @@ details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
 <script>
 /* ---------- DATA ---------- */
 const CONFIG={"key": "ymb-brewpub-2026-10-v1-", "file": "Brew-Pub-Expense-Report-Oct-2026", "title": "Brew Pub Expense Report – October 2026", "kpis": [["October operating expenses", "$41.0k", "Excludes direct costs (food, drinks, bar & kitchen wages)"], ["Budget", "$44.4k", "<span class='good'>$3.4k (8%) under<\/span>"], ["October last year", "$46.1k", "<span class='good'>−11%<\/span> vs Oct 2025"], ["Merchant fees", "$3.2k", "<span class='bad'>vs $0.9k in September<\/span>"]]};
-const SUMMARY=[["Brew Pub - Rent", 16557.02, 20882.45, 14722.3, 15138.0], ["Brew Pub - Advertising - Music & Entertainment", 4298.2, 6484.38, 5170.4, 3681.0], ["Brew Pub - Merchant Fee", 3167.36, 850.51, 935.51, 1000.0], ["Brew Pub - Hospitality Equipment Expenses", 2825.35, 865.66, 439.09, 1000.0], ["Brew Pub - Cleaning", 2627.47, 2843.04, 2870.78, 2500.0], ["Brew Pub - Electricity", 2246.36, 2068.29, 2870.67, 2500.0], ["Brew Pub - Advertising - Digital Ads", 2053.18, 1385.86, 787.26, 5000.0], ["Brew Pub - Gas - Retail", 1979.91, 2138.55, 1650.34, 1400.0], ["Brew Pub - Wages and Salaries - Management On Costs", 923.08, 1399.45, 1553.87, 570.0], ["Brew Pub - Hire Equipment", 912.88, 967.05, 2020.08, 0.0], ["Brew Pub - Repairs and Maintenance", 785.62, 549.84, 4688.72, 2000.0], ["Brew Pub - Consumables Kitchen", 724.84, 1375.99, 825.67, 1250.0], ["Brew Pub - Consumables Bar", 671.73, 531.39, 521.98, 700.0], ["Brew Pub - Subscriptions", 616.02, 1415.39, 1043.23, 850.0], ["Brew Pub - Advertising - Print & POS", 457.0, 761.09, 202.72, 250.0], ["Brew Pub - Advertising - Events", 84.05, 1610.1, 48.45, 2000.0], ["Brew Pub - General Expenses", 50.18, 0.0, 67.99, 50.0], ["Brew Pub - Advertising - Product, Merchandise & Vouchers", 0.0, 335.27, 544.01, 0.0], ["Brew Pub - Security", 0.0, 0.0, 0.0, 270.0], ["Brew Pub - Advertising - Design", 0.0, 568.18, 0.0, 0.0], ["Brew Pub - Safety", 0.0, 0.0, 0.0, 50.0], ["Brew Pub - Training", 0.0, 0.0, 0.0, 400.0], ["Brew Pub - Advertising - Traditional", 0.0, 0.0, 0.0, 500.0], ["Brew Pub - Wages and Salaries - Management", 0.0, 0.0, 4865.42, 3000.0], ["Brew Pub - Advertising - Donations and Charity Events", 0.0, 145.54, 0.0, 0.0], ["Brew Pub - HR Expense", 0.0, 0.0, 196.44, 175.0], ["Brew Pub - Research & Development", 0.0, 0.0, 49.0, 0.0], ["Brew Pub - Licence Fees", 0.0, 147.45, 0.0, 0.0], ["Brew Pub - Telephone and Internet", 0.0, 581.25, 0.0, 100.0]];
+const SUMMARY=[["Brew Pub - Rent", 16557.02, 20882.45, 14722.3, 15138.0], ["Brew Pub - Advertising - Music & Entertainment", 4298.2, 6484.38, 5170.4, 3681.0], ["Brew Pub - Merchant Fee", 3167.36, 850.51, 935.51, 1000.0], ["Brew Pub - Hospitality Equipment Expenses", 2825.35, 865.66, 439.09, 1000.0], ["Brew Pub - Cleaning", 2627.47, 2843.04, 2870.78, 2500.0], ["Brew Pub - Electricity", 2246.36, 2068.29, 2870.67, 2500.0], ["Brew Pub - Advertising - Digital Ads", 2053.18, 1385.86, 787.26, 5000.0], ["Brew Pub - Gas - Retail", 1979.91, 2138.55, 1650.34, 1400.0], ["Brew Pub - Wages and Salaries - Management On Costs", 923.08, 1399.45, 1553.87, 570.0], ["Brew Pub - Hire Equipment", 912.88, 967.05, 2020.08, 0.0], ["Brew Pub - Repairs and Maintenance", 785.62, 549.84, 4688.72, 2000.0], ["Brew Pub - Consumables Kitchen", 724.84, 1375.99, 825.67, 1250.0], ["Brew Pub - Consumables Bar", 671.73, 531.39, 521.98, 700.0], ["Brew Pub - Subscriptions", 616.02, 1415.39, 1043.23, 850.0], ["Brew Pub - Advertising - Print & POS", 457.0, 761.09, 202.72, 250.0], ["Brew Pub - Advertising - Events", 84.05, 1610.1, 48.45, 2000.0], ["Brew Pub - General Expenses", 50.18, 0.0, 67.99, 50.0], ["Brew Pub - Advertising - Product, Merchandise & Vouchers", 0.0, 335.27, 544.01, 0.0], ["Brew Pub - Security", 0.0, 0.0, 0.0, 270.0], ["Brew Pub - Telephone and Internet", 0.0, 581.25, 0.0, 100.0], ["Brew Pub - Advertising - Donations and Charity Events", 0.0, 145.54, 0.0, 0.0], ["Brew Pub - Advertising - Traditional", 0.0, 0.0, 0.0, 500.0], ["Brew Pub - Safety", 0.0, 0.0, 0.0, 50.0], ["Brew Pub - Licence Fees", 0.0, 147.45, 0.0, 0.0], ["Brew Pub - Wages and Salaries - Management", 0.0, 0.0, 4865.42, 3000.0], ["Brew Pub - Training", 0.0, 0.0, 0.0, 400.0], ["Brew Pub - Research & Development", 0.0, 0.0, 49.0, 0.0], ["Brew Pub - Advertising - Design", 0.0, 568.18, 0.0, 0.0], ["Brew Pub - HR Expense", 0.0, 0.0, 196.44, 175.0]];
 const SUMMARY_COGS=[];
 const ISSUES=[["31 Oct", "Brew Pub - Merchant Fee", "Adyen Merchant fee October – manual journal #397529", 2193.71, "First Adyen fee journal. July–September only have Meandu fees ($810–880 a month).", "Confirm when Adyen started. If it was before October, journal the missing months so merchant fees aren't understated in Q1."], ["28 Oct", "Brew Pub - Hospitality Equipment Expenses", "Brettsplants – purchase of all BPSC plants", 1279.53, "Brettsplants is usually a monthly plant-hire subscription (37 of 37 past bills in Subscriptions). This one is a one-off purchase.", "Fine as equipment if the pub now owns the plants. Check the hire has stopped so it isn't paid twice."], ["—", "Brew Pub - Telephone and Internet", "OzeIT – no Brew Pub share in October", 0, "In September $581 of OzeIT went to the Brew Pub. In October the whole OzeIT bill ($1,642) is in Shared Expenses.", "Split the October OzeIT bill the same way as September."], ["—", "Brew Pub - Advertising - Music & Entertainment", "Solar Sounds – no October bill", 0, "Solar Sounds was $350 a month July–September. Two new acts were paid instead (Jaz Mckenzie $400, William O'Keeffe $350).", "Check whether Solar Sounds played in October and hasn't billed yet."], ["8 Oct", "Brew Pub - Electricity", "Momentum Energy – 41 Technology Drive (bill 22432572)", 2271.2, "Half of the 41 Tech power bill is charged to the Brew Pub; the other half ($2,271.21) is in Production.", "Check a 50/50 split is still right for 41 Tech."], ["14, 19 Oct", "Several", "Ryan Henshaw reimbursements", 533.0, "Four reimbursements referenced only as “Reimbursement”.", "Attach receipts and add what was bought."]];
 const PRICES=[["QCC – kraft cutlery sleeve with napkin", "Brew Pub - Consumables Kitchen", "$171.54", "$257.31", "+50%", "Q1 FY27 (check pack size)"], ["Quiz Meisters – hosted trivia night", "Brew Pub - Advertising - Music & Entertainment", "$340.00", "$354.55", "+4%", "Q2 FY26"], ["On The Spot – filter clean", "Brew Pub - Cleaning", "$64.00", "$72.00", "+12%", "Q2 FY26"], ["Super Clean Tank Q – tank clean", "Brew Pub - Cleaning", "$220.00", "$240.00", "+9%", "Q2 FY26"], ["Tensens – True Blue cleaning chemicals (range)", "Brew Pub - Cleaning", "e.g. $52.65 (Blue Lazer 5L)", "$55.82", "+6%", "Q3 FY26"], ["BOC – CO2 food fresh VT size", "Brew Pub - Gas - Retail", "$35.42", "$46.40", "+31%", "Q2 FY26"]];
@@ -189,17 +189,18 @@ if(typeof IDMAP!=='undefined'&&!state._m2){const ns={_m2:1};let moved=0;
     else ns[k]=v;}
   state=ns;}
 const st=id=>state[id]||(state[id]={a:false,n:""});
-const NF=['n','n2','n3'];
+const NF=['n','n2','n3','n4'];
 const isOpen=s=>!!s&&!!s.a&&!s.d;
 const isDone=s=>!!s&&!!s.a&&!!s.d;
 const whoIdx=s=>s&&s.a&&s.w!=null&&s.w!==''?Number(s.w):-1;
 const whoName=s=>{const i=whoIdx(s);return i<0?'Unassigned':(NAMES[i]||('Person '+(i+1)));};
 const hasNote=s=>!!s&&NF.some(f=>(s[f]||'').trim());
 const allNotes=s=>s?NF.map(f=>s[f]||'').join(' '):'';
-const NKEY='ymb-q1fy27-note-names';
-let NAMES=['Person 1','Person 2','Person 3'];
-try{if(Array.isArray(EMB.names))NAMES=EMB.names.slice(0,3);}catch(e){}
-try{const nn=JSON.parse(localStorage.getItem(NKEY)||'null');if(Array.isArray(nn))NAMES=nn.slice(0,3);}catch(e){}
+const NKEY='ymb-reviewers-'+((CONFIG.key.match(/^ymb-([a-z]+)/)||[0,'all'])[1]);
+const NKEY_OLD='ymb-q1fy27-note-names';
+let NAMES=['Person 1','Person 2','Person 3','Person 4'];
+try{if(Array.isArray(EMB.names))NAMES=NAMES.map((d,i)=>EMB.names[i]||d);}catch(e){}
+try{const nn=JSON.parse(localStorage.getItem(NKEY)||localStorage.getItem(NKEY_OLD)||'null');if(Array.isArray(nn))NAMES=NAMES.map((d,i)=>nn[i]||d);}catch(e){}
 const NH=()=>NAMES.map((n,i)=>`<th class="nh" data-nh="${i}">Notes – ${esc(n||('Person '+(i+1)))}</th>`).join('');
 
 /* ---------- HELPERS ---------- */
@@ -227,7 +228,7 @@ function renderSummary(el='summary',DATA=SUMMARY,pfx='s'){
   DATA.forEach((r,i)=>{const id=pfx+i;const [a,c,p,y,b]=r;T[0]+=c;T[1]+=p;T[2]+=y;T[3]+=b;const v=c-b;
     ROWMETA[id]={sec:'Summary',acct:a,desc:a,amt:c,flag:''};
     h+=`<tr data-row="${id}" data-text="${esc(a.toLowerCase())}"><td>${esc(a)}</td><td class="n">${money(c,0)}</td><td class="n">${money(p,0)}</td><td class="n">${pct(c,p)}</td><td class="n">${money(y,0)}</td><td class="n">${pct(c,y)}</td><td class="n">${money(b,0)}</td><td class="n ${v>0?'bad':v<0?'good':''}">${money(v,0)}</td>${actCells(id)}</tr>`;});
-  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td></tr>`;
+  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td><td></td></tr>`;
   document.getElementById(el).innerHTML=h;
 }
 function renderSimple(el,head,rows,prefix,sec,amtIdx,map){
@@ -263,7 +264,7 @@ function applyFilter(){
 }
 function refreshCounts(){
   let n=0;const per={};
-  let dn=0;const pw=[0,0,0],pu=[0];
+  let dn=0;const pw=[0,0,0,0],pu=[0];
   Object.entries(state).forEach(([id,s])=>{if(isDone(s))dn++;if(isOpen(s)){n++;const i=whoIdx(s);if(i<0)pu[0]++;else pw[i]=(pw[i]||0)+1;const m=id.match(/^t(\d+)_/);if(m)per[m[1]]=(per[m[1]]||0)+1;}});
   document.getElementById('cnt').textContent=n?n+' open action'+(n>1?'s':''):'';
   document.getElementById('cnt2').textContent=n?'('+n+')':'';
@@ -296,7 +297,7 @@ document.getElementById('expand').addEventListener('click',e=>{const ds=[...docu
 document.getElementById('csv').addEventListener('click',()=>{
   const rows=[["Section","Account","Date","Description","Ref","Amount","Flag","Action","Assigned to","Done","Done date",...NAMES.map((n,i)=>"Notes – "+(n||("Person "+(i+1))))]];
   Object.entries(state).forEach(([id,s])=>{if(!s||(!s.a&&!hasNote(s)))return;const m=ROWMETA[id];if(!m)return;
-    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'']);});
+    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'',s.n4||'']);});
   const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=CONFIG.title+' - action list.csv';a.click();
 });

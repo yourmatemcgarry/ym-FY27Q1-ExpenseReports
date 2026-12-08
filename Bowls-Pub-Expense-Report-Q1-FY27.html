@@ -63,7 +63,7 @@ tr.done td{background:var(--ok-bg)}
 tr.done td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
 tr.done .act .dn{color:var(--ok);font-weight:600}
 .whof{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer}
-td.note{min-width:150px;width:13%}
+td.note{min-width:140px;width:11%}
 .notenames{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px;font-size:13px;color:var(--muted)}
 .notenames input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 8px;width:150px}
 th.nh{min-width:150px}
@@ -125,7 +125,7 @@ details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
     <button class="btn" onclick="window.print()">Print</button>
     <span class="saved" id="saved">Saved in this browser 02:45 pm</span>
   </div>
-  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are shared across all the Q1 reports on this device.</span></div>
+  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <input id="nn3" aria-label="Name for note column 4"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are saved for the Bowls Pub reports on this device (each department has its own reviewers).</span></div>
 
   
   <h2>Account summary</h2>
@@ -190,17 +190,18 @@ if(typeof IDMAP!=='undefined'&&!state._m2){const ns={_m2:1};let moved=0;
     else ns[k]=v;}
   state=ns;}
 const st=id=>state[id]||(state[id]={a:false,n:""});
-const NF=['n','n2','n3'];
+const NF=['n','n2','n3','n4'];
 const isOpen=s=>!!s&&!!s.a&&!s.d;
 const isDone=s=>!!s&&!!s.a&&!!s.d;
 const whoIdx=s=>s&&s.a&&s.w!=null&&s.w!==''?Number(s.w):-1;
 const whoName=s=>{const i=whoIdx(s);return i<0?'Unassigned':(NAMES[i]||('Person '+(i+1)));};
 const hasNote=s=>!!s&&NF.some(f=>(s[f]||'').trim());
 const allNotes=s=>s?NF.map(f=>s[f]||'').join(' '):'';
-const NKEY='ymb-q1fy27-note-names';
-let NAMES=['Person 1','Person 2','Person 3'];
-try{if(Array.isArray(EMB.names))NAMES=EMB.names.slice(0,3);}catch(e){}
-try{const nn=JSON.parse(localStorage.getItem(NKEY)||'null');if(Array.isArray(nn))NAMES=nn.slice(0,3);}catch(e){}
+const NKEY='ymb-reviewers-'+((CONFIG.key.match(/^ymb-([a-z]+)/)||[0,'all'])[1]);
+const NKEY_OLD='ymb-q1fy27-note-names';
+let NAMES=['Person 1','Person 2','Person 3','Person 4'];
+try{if(Array.isArray(EMB.names))NAMES=NAMES.map((d,i)=>EMB.names[i]||d);}catch(e){}
+try{const nn=JSON.parse(localStorage.getItem(NKEY)||localStorage.getItem(NKEY_OLD)||'null');if(Array.isArray(nn))NAMES=NAMES.map((d,i)=>nn[i]||d);}catch(e){}
 const NH=()=>NAMES.map((n,i)=>`<th class="nh" data-nh="${i}">Notes – ${esc(n||('Person '+(i+1)))}</th>`).join('');
 
 /* ---------- HELPERS ---------- */
@@ -228,7 +229,7 @@ function renderSummary(el='summary',DATA=SUMMARY,pfx='s'){
   DATA.forEach((r,i)=>{const id=pfx+i;const [a,c,p,y,b]=r;T[0]+=c;T[1]+=p;T[2]+=y;T[3]+=b;const v=c-b;
     ROWMETA[id]={sec:'Summary',acct:a,desc:a,amt:c,flag:''};
     h+=`<tr data-row="${id}" data-text="${esc(a.toLowerCase())}"><td>${esc(a)}</td><td class="n">${money(c,0)}</td><td class="n">${money(p,0)}</td><td class="n">${pct(c,p)}</td><td class="n">${money(y,0)}</td><td class="n">${pct(c,y)}</td><td class="n">${money(b,0)}</td><td class="n ${v>0?'bad':v<0?'good':''}">${money(v,0)}</td>${actCells(id)}</tr>`;});
-  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td></tr>`;
+  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td><td></td></tr>`;
   document.getElementById(el).innerHTML=h;
 }
 function renderSimple(el,head,rows,prefix,sec,amtIdx,map){
@@ -264,7 +265,7 @@ function applyFilter(){
 }
 function refreshCounts(){
   let n=0;const per={};
-  let dn=0;const pw=[0,0,0],pu=[0];
+  let dn=0;const pw=[0,0,0,0],pu=[0];
   Object.entries(state).forEach(([id,s])=>{if(isDone(s))dn++;if(isOpen(s)){n++;const i=whoIdx(s);if(i<0)pu[0]++;else pw[i]=(pw[i]||0)+1;const m=id.match(/^t(\d+)_/);if(m)per[m[1]]=(per[m[1]]||0)+1;}});
   document.getElementById('cnt').textContent=n?n+' open action'+(n>1?'s':''):'';
   document.getElementById('cnt2').textContent=n?'('+n+')':'';
@@ -297,7 +298,7 @@ document.getElementById('expand').addEventListener('click',e=>{const ds=[...docu
 document.getElementById('csv').addEventListener('click',()=>{
   const rows=[["Section","Account","Date","Description","Ref","Amount","Flag","Action","Assigned to","Done","Done date",...NAMES.map((n,i)=>"Notes – "+(n||("Person "+(i+1))))]];
   Object.entries(state).forEach(([id,s])=>{if(!s||(!s.a&&!hasNote(s)))return;const m=ROWMETA[id];if(!m)return;
-    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'']);});
+    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'',s.n4||'']);});
   const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=CONFIG.title+' - action list.csv';a.click();
 });

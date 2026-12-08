@@ -63,7 +63,7 @@ tr.done td{background:var(--ok-bg)}
 tr.done td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
 tr.done .act .dn{color:var(--ok);font-weight:600}
 .whof{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer}
-td.note{min-width:150px;width:13%}
+td.note{min-width:140px;width:11%}
 .notenames{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px;font-size:13px;color:var(--muted)}
 .notenames input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 8px;width:150px}
 th.nh{min-width:150px}
@@ -125,7 +125,7 @@ details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
     <button class="btn" onclick="window.print()">Print</button>
     <span class="saved" id="saved"></span>
   </div>
-  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are shared across all the expense reports on this device.</span></div>
+  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <input id="nn3" aria-label="Name for note column 4"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are saved for the Bowls Pub reports on this device (each department has its own reviewers).</span></div>
 
   
   <h2>Account summary</h2>
@@ -163,7 +163,7 @@ details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
 <script>
 /* ---------- DATA ---------- */
 const CONFIG={"key": "ymb-bowlspub-2026-10-v1-", "file": "Bowls-Pub-Expense-Report-Oct-2026", "title": "Bowls Pub / Crackerjack Expense Report – October 2026", "kpis": [["October operating expenses", "$46.4k", "Excludes cost of sales (food, drinks, bar & kitchen wages)"], ["Budget", "$36.8k", "<span class='bad'>$9.6k (26%) over<\/span>"], ["October last year", "$46.4k", "Level with Oct 2025"], ["Rent (related party)", "$18.8k", "<span class='bad'>$6.4k over budget<\/span>"]]};
-const SUMMARY=[["Rent", 18750.0, 18750.0, 17750.0, 12333.0], ["Shared Business Expense", 4356.06, 4791.67, 4356.06, 4167.0], ["Advertising - Music & Entertainment", 2856.61, 1996.59, 0.0, 1299.0], ["Green Maintenance", 2850.0, 2850.0, 2850.0, 2850.0], ["Advertising - Digital Ads", 2498.47, 1242.67, 1328.42, 2500.0], ["Hospitality Equipment Expenses", 1879.37, 2629.04, 2690.79, 1800.0], ["Light, Power, Heating", 1856.27, 1659.73, 1470.28, 1600.0], ["Cleaning", 1763.97, 2681.77, 1674.77, 1300.0], ["Gas - Retail", 1515.56, 1165.78, 722.51, 1200.0], ["Repairs and Maintenance", 1340.02, 1675.49, 1439.33, 1600.0], ["Advertising - Content Creation", 1300.0, 0.0, 0.0, 0.0], ["Hire Equipment", 1187.05, 523.64, 0.0, 0.0], ["Insurance - Company", 883.85, 427.18, 444.22, 2138.0], ["Subscriptions", 808.81, 1034.81, 690.0, 651.0], ["Waste and Recyclables", 691.6, 1263.42, 834.74, 700.0], ["Consumables Kitchen", 511.58, 339.39, 814.17, 800.0], ["HR Expense", 468.18, 0.0, 38.7, 500.0], ["Consumables Bar", 421.72, 0.0, 62.58, 300.0], ["Telephone & Internet", 113.64, 113.64, 109.09, 120.0], ["Motor Vehicle - Fuel", 101.99, 364.11, 540.57, 150.0], ["Printing, Postage & Stationery", 77.96, 116.39, 168.93, 200.0], ["General Expenses", 53.08, 66.36, 55.53, 200.0], ["Bank Fees", 40.0, 39.87, 40.0, 50.0], ["Merchant Fee", 34.87, 191.73, 26.64, 50.0], ["Stripe Fees (no GST)", 30.25, 25.64, 0.0, 0.0], ["Wages and Salaries - Management On Costs", 0.0, 0.0, 903.01, 0.0], ["Advertising - Events", 0.0, 540.0, 0.0, 0.0], ["Advertising - Product & Merchandise", 0.0, 255.17, 0.0, 0.0], ["Wages and Salaries - Management", 0.0, 0.0, 4865.42, 0.0], ["Advertising - Traditional", 0.0, 0.0, 645.45, 0.0], ["Safety", 0.0, 345.77, 0.0, 50.0], ["Security", 0.0, 143.0, 0.0, 0.0], ["Depreciation", 0.0, 0.0, 1468.9, 0.0], ["Advertising - Print, Design & POS", 0.0, 786.26, 351.38, 250.0], ["Donations and Charity Events", 0.0, 0.0, 31.15, 0.0]];
+const SUMMARY=[["Rent", 18750.0, 18750.0, 17750.0, 12333.0], ["Shared Business Expense", 4356.06, 4791.67, 4356.06, 4167.0], ["Advertising - Music & Entertainment", 2856.61, 1996.59, 0.0, 1299.0], ["Green Maintenance", 2850.0, 2850.0, 2850.0, 2850.0], ["Advertising - Digital Ads", 2498.47, 1242.67, 1328.42, 2500.0], ["Hospitality Equipment Expenses", 1879.37, 2629.04, 2690.79, 1800.0], ["Light, Power, Heating", 1856.27, 1659.73, 1470.28, 1600.0], ["Cleaning", 1763.97, 2681.77, 1674.77, 1300.0], ["Gas - Retail", 1515.56, 1165.78, 722.51, 1200.0], ["Repairs and Maintenance", 1340.02, 1675.49, 1439.33, 1600.0], ["Advertising - Content Creation", 1300.0, 0.0, 0.0, 0.0], ["Hire Equipment", 1187.05, 523.64, 0.0, 0.0], ["Insurance - Company", 883.85, 427.18, 444.22, 2138.0], ["Subscriptions", 808.81, 1034.81, 690.0, 651.0], ["Waste and Recyclables", 691.6, 1263.42, 834.74, 700.0], ["Consumables Kitchen", 511.58, 339.39, 814.17, 800.0], ["HR Expense", 468.18, 0.0, 38.7, 500.0], ["Consumables Bar", 421.72, 0.0, 62.58, 300.0], ["Telephone & Internet", 113.64, 113.64, 109.09, 120.0], ["Motor Vehicle - Fuel", 101.99, 364.11, 540.57, 150.0], ["Printing, Postage & Stationery", 77.96, 116.39, 168.93, 200.0], ["General Expenses", 53.08, 66.36, 55.53, 200.0], ["Bank Fees", 40.0, 39.87, 40.0, 50.0], ["Merchant Fee", 34.87, 191.73, 26.64, 50.0], ["Stripe Fees (no GST)", 30.25, 25.64, 0.0, 0.0], ["Advertising - Events", 0.0, 540.0, 0.0, 0.0], ["Advertising - Traditional", 0.0, 0.0, 645.45, 0.0], ["Wages and Salaries - Management On Costs", 0.0, 0.0, 903.01, 0.0], ["Donations and Charity Events", 0.0, 0.0, 31.15, 0.0], ["Security", 0.0, 143.0, 0.0, 0.0], ["Advertising - Product & Merchandise", 0.0, 255.17, 0.0, 0.0], ["Safety", 0.0, 345.77, 0.0, 50.0], ["Advertising - Print, Design & POS", 0.0, 786.26, 351.38, 250.0], ["Depreciation", 0.0, 0.0, 1468.9, 0.0], ["Wages and Salaries - Management", 0.0, 0.0, 4865.42, 0.0]];
 const SUMMARY_COGS=[];
 const ISSUES=[["6 Oct", "Advertising - Music & Entertainment", "Finley Wegener Production – invoice 274 entered twice", 200.0, "Two $200 lines with the same invoice number on the same day.", "Delete one line, or check the invoice really was for two performances."], ["2 Oct", "Advertising - Music & Entertainment", "Wright Cut Meats – meat trays (invoice 6735)", 200.0, "Meat trays for raffles coded to entertainment.", "Recode to the account you use for raffle prizes, or Food COG if it was kitchen stock."], ["20 Oct", "Rent", "Good Mates Property Trust 2 – Extra Outgoings per month FY27 (INV-0039)", 1000.0, "Related-party charge not in the budget. Same as Q1.", "Decide whether the extra outgoings stand, and update the budget if so."], ["2 Oct", "Green Maintenance", "GC & MT Pike – greenkeeping for September", 2850.0, "September's greenkeeping dated 2 October.", "Fine if it's always a month behind; otherwise date it to September."], ["31 Oct", "Hire Equipment", "Your Mates Brewing Co recharge – $590", 590.0, "This recharge was in Hospitality Equipment Expenses July–September and is in Hire Equipment now.", "Pick one account so months compare."], ["23 Oct", "Insurance - Company", "Monument Funding – insurance instalment and application fee", 456.67, "Insurance is $884: the usual $427 plus a new Monument premium-funding instalment ($402.12) and a $54.55 application fee. Budget is $2,138.", "Check whether the Monument funding replaces the existing instalment or adds to it, and that the fee is one-off."], ["18 Oct", "Waste and Recyclables", "Enda reimbursement – $30.91", 30.91, "Enda's reimbursements usually go to Hospitality Equipment Expenses.", "Check what was bought and recode if needed."]];
 const PRICES=[["Tensens – Whisper Deluxe fold towel", "Cleaning", "$51.90", "$90.00", "+73%", "Q2 FY26 (check pack size)"], ["Super Clean Tank Q – tank clean", "Cleaning", "$180.00", "$200.00", "+11%", "Q2 FY26"], ["Tensens – oven & grill cleaner 20L", "Cleaning", "$149.01", "$160.18", "+7%", "Q2 FY26"], ["On The Spot – filter exchange", "Cleaning", "$42.50", "$47.50", "+12%", "Q2 FY26"], ["Telstra – business internet", "Telephone & Internet", "$109.09", "$113.64", "+4%", "Q4 FY26"]];
@@ -189,17 +189,18 @@ if(typeof IDMAP!=='undefined'&&!state._m2){const ns={_m2:1};let moved=0;
     else ns[k]=v;}
   state=ns;}
 const st=id=>state[id]||(state[id]={a:false,n:""});
-const NF=['n','n2','n3'];
+const NF=['n','n2','n3','n4'];
 const isOpen=s=>!!s&&!!s.a&&!s.d;
 const isDone=s=>!!s&&!!s.a&&!!s.d;
 const whoIdx=s=>s&&s.a&&s.w!=null&&s.w!==''?Number(s.w):-1;
 const whoName=s=>{const i=whoIdx(s);return i<0?'Unassigned':(NAMES[i]||('Person '+(i+1)));};
 const hasNote=s=>!!s&&NF.some(f=>(s[f]||'').trim());
 const allNotes=s=>s?NF.map(f=>s[f]||'').join(' '):'';
-const NKEY='ymb-q1fy27-note-names';
-let NAMES=['Person 1','Person 2','Person 3'];
-try{if(Array.isArray(EMB.names))NAMES=EMB.names.slice(0,3);}catch(e){}
-try{const nn=JSON.parse(localStorage.getItem(NKEY)||'null');if(Array.isArray(nn))NAMES=nn.slice(0,3);}catch(e){}
+const NKEY='ymb-reviewers-'+((CONFIG.key.match(/^ymb-([a-z]+)/)||[0,'all'])[1]);
+const NKEY_OLD='ymb-q1fy27-note-names';
+let NAMES=['Person 1','Person 2','Person 3','Person 4'];
+try{if(Array.isArray(EMB.names))NAMES=NAMES.map((d,i)=>EMB.names[i]||d);}catch(e){}
+try{const nn=JSON.parse(localStorage.getItem(NKEY)||localStorage.getItem(NKEY_OLD)||'null');if(Array.isArray(nn))NAMES=NAMES.map((d,i)=>nn[i]||d);}catch(e){}
 const NH=()=>NAMES.map((n,i)=>`<th class="nh" data-nh="${i}">Notes – ${esc(n||('Person '+(i+1)))}</th>`).join('');
 
 /* ---------- HELPERS ---------- */
@@ -227,7 +228,7 @@ function renderSummary(el='summary',DATA=SUMMARY,pfx='s'){
   DATA.forEach((r,i)=>{const id=pfx+i;const [a,c,p,y,b]=r;T[0]+=c;T[1]+=p;T[2]+=y;T[3]+=b;const v=c-b;
     ROWMETA[id]={sec:'Summary',acct:a,desc:a,amt:c,flag:''};
     h+=`<tr data-row="${id}" data-text="${esc(a.toLowerCase())}"><td>${esc(a)}</td><td class="n">${money(c,0)}</td><td class="n">${money(p,0)}</td><td class="n">${pct(c,p)}</td><td class="n">${money(y,0)}</td><td class="n">${pct(c,y)}</td><td class="n">${money(b,0)}</td><td class="n ${v>0?'bad':v<0?'good':''}">${money(v,0)}</td>${actCells(id)}</tr>`;});
-  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td></tr>`;
+  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td><td></td></tr>`;
   document.getElementById(el).innerHTML=h;
 }
 function renderSimple(el,head,rows,prefix,sec,amtIdx,map){
@@ -263,7 +264,7 @@ function applyFilter(){
 }
 function refreshCounts(){
   let n=0;const per={};
-  let dn=0;const pw=[0,0,0],pu=[0];
+  let dn=0;const pw=[0,0,0,0],pu=[0];
   Object.entries(state).forEach(([id,s])=>{if(isDone(s))dn++;if(isOpen(s)){n++;const i=whoIdx(s);if(i<0)pu[0]++;else pw[i]=(pw[i]||0)+1;const m=id.match(/^t(\d+)_/);if(m)per[m[1]]=(per[m[1]]||0)+1;}});
   document.getElementById('cnt').textContent=n?n+' open action'+(n>1?'s':''):'';
   document.getElementById('cnt2').textContent=n?'('+n+')':'';
@@ -296,7 +297,7 @@ document.getElementById('expand').addEventListener('click',e=>{const ds=[...docu
 document.getElementById('csv').addEventListener('click',()=>{
   const rows=[["Section","Account","Date","Description","Ref","Amount","Flag","Action","Assigned to","Done","Done date",...NAMES.map((n,i)=>"Notes – "+(n||("Person "+(i+1))))]];
   Object.entries(state).forEach(([id,s])=>{if(!s||(!s.a&&!hasNote(s)))return;const m=ROWMETA[id];if(!m)return;
-    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'']);});
+    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'',s.n4||'']);});
   const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=CONFIG.title+' - action list.csv';a.click();
 });

@@ -63,7 +63,7 @@ tr.done td{background:var(--ok-bg)}
 tr.done td:first-child{box-shadow:inset 3px 0 0 var(--ok)}
 tr.done .act .dn{color:var(--ok);font-weight:600}
 .whof{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 8px;cursor:pointer}
-td.note{min-width:150px;width:13%}
+td.note{min-width:140px;width:11%}
 .notenames{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:-4px 0 18px;font-size:13px;color:var(--muted)}
 .notenames input{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:5px 8px;width:150px}
 th.nh{min-width:150px}
@@ -125,7 +125,7 @@ details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
     <button class="btn" onclick="window.print()">Print</button>
     <span class="saved" id="saved"></span>
   </div>
-  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are shared across all the expense reports on this device.</span></div>
+  <div class="notenames noprint"><b>Reviewers:</b> <input id="nn0" aria-label="Name for note column 1"> <input id="nn1" aria-label="Name for note column 2"> <input id="nn2" aria-label="Name for note column 3"> <input id="nn3" aria-label="Name for note column 4"> <span>Type each person's name. Each person gets their own notes column, and actions can be assigned to them. Names are saved for the Sales reports on this device (each department has its own reviewers).</span></div>
 
   
   <h2>Account summary</h2>
@@ -163,7 +163,7 @@ details.acct .anote{padding:0 12px 8px;color:var(--muted);font-size:13px}
 <script>
 /* ---------- DATA ---------- */
 const CONFIG={"key": "ymb-sales-2026-10-v1-", "file": "Sales-Expense-Report-Oct-2026", "title": "Sales Expense Report – October 2026", "kpis": [["October spend", "$28.5k", "Sales and marketing accounts, ex-GST"], ["Budget", "$74.9k", "<span class='good'>$46.4k (62%) under<\/span>"], ["October last year", "$73.6k", "<span class='good'>−61%<\/span> vs Oct 2025"], ["Last month", "$48.3k", "<span class='good'>−41%<\/span> vs Sep 2026"]]};
-const SUMMARY=[["Freight (COGS)", 6647.65, 3896.97, 5623.59, 11607.0], ["Marketing - Wages and Salaries - Marketing Full Time", 6566.08, 5740.17, 12882.29, 8429.0], ["Wages – Sales Full Time", 6153.84, 11923.08, 27587.35, 13333.0], ["Advertising – Design & Content Creation", 2000.0, 2700.0, 43.89, 0.0], ["Fuel", 1956.41, 1812.97, 3729.58, 1500.0], ["Subscriptions – Sales", 1498.19, 1539.46, 2007.11, 1500.0], ["Service & Maintenance", 942.25, 967.25, 74.29, 800.0], ["Marketing - Wages and Salaries - Marketing On Costs", 784.6, 353.56, 3248.89, 0.0], ["Wages – Sales On Costs", 738.48, -301.69, 2036.07, 3509.0], ["Advertising – Print & POS", 671.72, 1396.65, 1997.66, 3625.0], ["Advertising – Digital Ads", 500.0, 743.91, 3412.76, 7500.0], ["Telephone & Internet", 152.72, 202.99, 141.81, 130.0], ["Food & Drink", 57.63, 0.0, 188.22, 250.0], ["Advertising – Trade Spend Beer", 56.91, 21.0, 2234.78, 7583.0], ["Advertising – Brand Spend Beer", 17.18, 17.03, 459.75, 2000.0], ["Advertising – Traditional", 11.82, 0.0, 27.27, 0.0], ["Registration", 0.0, 1392.63, 468.49, 500.0], ["Flights & Long Haul Driving", 0.0, 0.0, 0.0, 200.0], ["Marketing - Wages and Salaries - Marketing Annual Leave", 0.0, 825.91, 0.0, 0.0], ["Parking & Tolls", 0.0, 30.01, 28.24, 50.0], ["Subscriptions – Data", 0.0, 0.0, 2758.6, 1700.0], ["HR Expense", 0.0, 0.0, 0.0, 350.0], ["Advertising – Trade Spend Merchandise", 0.0, 10993.0, 0.01, 4500.0], ["Wages – Sales Road Crew", 0.0, 142.17, 229.39, 500.0], ["General Expenses", 0.0, 0.0, 1049.35, 80.0], ["Advertising – Paid Ambassadors", 0.0, 0.0, 0.0, 1000.0], ["Advertising – Brand Spend Merchandise", 0.0, 0.0, 0.0, 200.0], ["Larry Keg COGS", 0.0, 345.0, 0.0, 0.0], ["Safety", 0.0, 0.0, 0.0, 30.0], ["Advertising – Brewpub Hospitality", 0.0, 89.45, 251.8, 500.0], ["Repairs and Maintenance", 0.0, 0.0, 0.0, 150.0], ["Wages – Sales Annual Leave", 0.0, 2666.5, 0.0, 0.0], ["Accommodation", 0.0, 0.0, 0.0, 300.0], ["Merchant Fee – Sales", 0.0, 176.81, 156.35, 180.0], ["Taxi / Uber / Hire Car", 0.0, 0.0, 0.0, 50.0], ["Advertising – Events", -253.49, 598.16, 3000.0, 2858.0]];
+const SUMMARY=[["Freight (COGS)", 6647.65, 3896.97, 5623.59, 11607.0], ["Marketing - Wages and Salaries - Marketing Full Time", 6566.08, 5740.17, 12882.29, 8429.0], ["Wages – Sales Full Time", 6153.84, 11923.08, 27587.35, 13333.0], ["Advertising – Design & Content Creation", 2000.0, 2700.0, 43.89, 0.0], ["Fuel", 1956.41, 1812.97, 3729.58, 1500.0], ["Subscriptions – Sales", 1498.19, 1539.46, 2007.11, 1500.0], ["Service & Maintenance", 942.25, 967.25, 74.29, 800.0], ["Marketing - Wages and Salaries - Marketing On Costs", 784.6, 353.56, 3248.89, 0.0], ["Wages – Sales On Costs", 738.48, -301.69, 2036.07, 3509.0], ["Advertising – Print & POS", 671.72, 1396.65, 1997.66, 3625.0], ["Advertising – Digital Ads", 500.0, 743.91, 3412.76, 7500.0], ["Telephone & Internet", 152.72, 202.99, 141.81, 130.0], ["Food & Drink", 57.63, 0.0, 188.22, 250.0], ["Advertising – Trade Spend Beer", 56.91, 21.0, 2234.78, 7583.0], ["Advertising – Brand Spend Beer", 17.18, 17.03, 459.75, 2000.0], ["Advertising – Traditional", 11.82, 0.0, 27.27, 0.0], ["Larry Keg COGS", 0.0, 345.0, 0.0, 0.0], ["Advertising – Paid Ambassadors", 0.0, 0.0, 0.0, 1000.0], ["Parking & Tolls", 0.0, 30.01, 28.24, 50.0], ["Advertising – Trade Spend Merchandise", 0.0, 10993.0, 0.01, 4500.0], ["Wages – Sales Road Crew", 0.0, 142.17, 229.39, 500.0], ["Marketing - Wages and Salaries - Marketing Annual Leave", 0.0, 825.91, 0.0, 0.0], ["Accommodation", 0.0, 0.0, 0.0, 300.0], ["Merchant Fee – Sales", 0.0, 176.81, 156.35, 180.0], ["Flights & Long Haul Driving", 0.0, 0.0, 0.0, 200.0], ["Subscriptions – Data", 0.0, 0.0, 2758.6, 1700.0], ["Advertising – Brand Spend Merchandise", 0.0, 0.0, 0.0, 200.0], ["Taxi / Uber / Hire Car", 0.0, 0.0, 0.0, 50.0], ["Advertising – Brewpub Hospitality", 0.0, 89.45, 251.8, 500.0], ["Safety", 0.0, 0.0, 0.0, 30.0], ["Registration", 0.0, 1392.63, 468.49, 500.0], ["Repairs and Maintenance", 0.0, 0.0, 0.0, 150.0], ["Wages – Sales Annual Leave", 0.0, 2666.5, 0.0, 0.0], ["General Expenses", 0.0, 0.0, 1049.35, 80.0], ["HR Expense", 0.0, 0.0, 0.0, 350.0], ["Advertising – Events", -253.49, 598.16, 3000.0, 2858.0]];
 const SUMMARY_COGS=[];
 const ISSUES=[["5–26 Oct", "Wages – Sales Full Time", "Pay runs 5–26 Oct – Sales Full Time", 6153.84, "Sales Full Time is $1,538 a week in October against about $2,980 a week in September, so roughly one full-time sales wage stopped. Marketing wages are unchanged.", "Confirm whether a sales role ended or moved to another account, and update the forecast to match."], ["28 Oct", "Advertising – Events", "Brewpub wine from event stock – Brut and Pinot Noir", -517.24, "Journal credits Sales event spend for wine the Brew Pub took from event stock, leaving Events at −$253 for the month.", "Fine if the wine was charged to Brew Pub – Wine. Check the other side of the journal hit the Brew Pub cost account, not revenue."], ["3, 17, 31 Oct", "Freight (COGS)", "All Purpose Transport – invoices 187820, 188264, 188744", 6648.24, "Three freight invoices in October against two in September ($3.9k). Some lines repeat to the cent within an invoice (e.g. $340.44 twice on 188264).", "Check the 31 Oct invoice belongs to October, and match repeated lines to delivery dockets."], ["—", "Subscriptions – Data", "Swigg Consulting – no bill since August", 0, "Swigg billed $1,259–1,500 a month to August. Nothing in September or October.", "Check whether Swigg was cancelled or the bills are sitting unapproved. If cancelled, take $1.7k a month out of the forecast."], ["1 Oct", "Advertising – Design & Content Creation", "Sunny Advertising Group – October retainer INV-5102", 2000.0, "$2,000 a month retainer with no budget line. Same as September.", "Decide whether it stays. If it does, add it to the budget or offset it against digital ads, which is $7.0k under budget."], ["31 Oct", "Fuel", "BP card statement – 340AM8 Ford Transit", 1382.51, "One vehicle used $1,383 of fuel in October, 71% of all Sales fuel ($1,956).", "Check the vehicle's kilometres and that the card isn't being used for other vehicles."]];
 const PRICES=[["Adobe Creative Cloud", "Subscriptions – Sales", "$96.99", "$113.49", "+17%", "Q2 FY26"], ["Sunny Advertising – monthly retainer", "Advertising – Design & Content Creation", "$0 (not budgeted)", "$2,000 / month", "new", "Sep 2026"]];
@@ -189,17 +189,18 @@ if(typeof IDMAP!=='undefined'&&!state._m2){const ns={_m2:1};let moved=0;
     else ns[k]=v;}
   state=ns;}
 const st=id=>state[id]||(state[id]={a:false,n:""});
-const NF=['n','n2','n3'];
+const NF=['n','n2','n3','n4'];
 const isOpen=s=>!!s&&!!s.a&&!s.d;
 const isDone=s=>!!s&&!!s.a&&!!s.d;
 const whoIdx=s=>s&&s.a&&s.w!=null&&s.w!==''?Number(s.w):-1;
 const whoName=s=>{const i=whoIdx(s);return i<0?'Unassigned':(NAMES[i]||('Person '+(i+1)));};
 const hasNote=s=>!!s&&NF.some(f=>(s[f]||'').trim());
 const allNotes=s=>s?NF.map(f=>s[f]||'').join(' '):'';
-const NKEY='ymb-q1fy27-note-names';
-let NAMES=['Person 1','Person 2','Person 3'];
-try{if(Array.isArray(EMB.names))NAMES=EMB.names.slice(0,3);}catch(e){}
-try{const nn=JSON.parse(localStorage.getItem(NKEY)||'null');if(Array.isArray(nn))NAMES=nn.slice(0,3);}catch(e){}
+const NKEY='ymb-reviewers-'+((CONFIG.key.match(/^ymb-([a-z]+)/)||[0,'all'])[1]);
+const NKEY_OLD='ymb-q1fy27-note-names';
+let NAMES=['Person 1','Person 2','Person 3','Person 4'];
+try{if(Array.isArray(EMB.names))NAMES=NAMES.map((d,i)=>EMB.names[i]||d);}catch(e){}
+try{const nn=JSON.parse(localStorage.getItem(NKEY)||localStorage.getItem(NKEY_OLD)||'null');if(Array.isArray(nn))NAMES=NAMES.map((d,i)=>nn[i]||d);}catch(e){}
 const NH=()=>NAMES.map((n,i)=>`<th class="nh" data-nh="${i}">Notes – ${esc(n||('Person '+(i+1)))}</th>`).join('');
 
 /* ---------- HELPERS ---------- */
@@ -227,7 +228,7 @@ function renderSummary(el='summary',DATA=SUMMARY,pfx='s'){
   DATA.forEach((r,i)=>{const id=pfx+i;const [a,c,p,y,b]=r;T[0]+=c;T[1]+=p;T[2]+=y;T[3]+=b;const v=c-b;
     ROWMETA[id]={sec:'Summary',acct:a,desc:a,amt:c,flag:''};
     h+=`<tr data-row="${id}" data-text="${esc(a.toLowerCase())}"><td>${esc(a)}</td><td class="n">${money(c,0)}</td><td class="n">${money(p,0)}</td><td class="n">${pct(c,p)}</td><td class="n">${money(y,0)}</td><td class="n">${pct(c,y)}</td><td class="n">${money(b,0)}</td><td class="n ${v>0?'bad':v<0?'good':''}">${money(v,0)}</td>${actCells(id)}</tr>`;});
-  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td></tr>`;
+  h+=`<tr class="total"><td>Total</td><td class="n">${money(T[0],0)}</td><td class="n">${money(T[1],0)}</td><td class="n">${pct(T[0],T[1])}</td><td class="n">${money(T[2],0)}</td><td class="n">${pct(T[0],T[2])}</td><td class="n">${money(T[3],0)}</td><td class="n ${T[0]-T[3]>0?'bad':'good'}">${money(T[0]-T[3],0)}</td><td></td><td></td><td></td><td></td><td></td></tr>`;
   document.getElementById(el).innerHTML=h;
 }
 function renderSimple(el,head,rows,prefix,sec,amtIdx,map){
@@ -263,7 +264,7 @@ function applyFilter(){
 }
 function refreshCounts(){
   let n=0;const per={};
-  let dn=0;const pw=[0,0,0],pu=[0];
+  let dn=0;const pw=[0,0,0,0],pu=[0];
   Object.entries(state).forEach(([id,s])=>{if(isDone(s))dn++;if(isOpen(s)){n++;const i=whoIdx(s);if(i<0)pu[0]++;else pw[i]=(pw[i]||0)+1;const m=id.match(/^t(\d+)_/);if(m)per[m[1]]=(per[m[1]]||0)+1;}});
   document.getElementById('cnt').textContent=n?n+' open action'+(n>1?'s':''):'';
   document.getElementById('cnt2').textContent=n?'('+n+')':'';
@@ -296,7 +297,7 @@ document.getElementById('expand').addEventListener('click',e=>{const ds=[...docu
 document.getElementById('csv').addEventListener('click',()=>{
   const rows=[["Section","Account","Date","Description","Ref","Amount","Flag","Action","Assigned to","Done","Done date",...NAMES.map((n,i)=>"Notes – "+(n||("Person "+(i+1))))]];
   Object.entries(state).forEach(([id,s])=>{if(!s||(!s.a&&!hasNote(s)))return;const m=ROWMETA[id];if(!m)return;
-    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'']);});
+    rows.push([m.sec,m.acct||'',m.date||'',m.desc||'',m.ref||'',m.amt??'',m.flag||'',s.a?'Yes':'',s.a?whoName(s):'',s.d?'Yes':'',s.dd||'',s.n||'',s.n2||'',s.n3||'',s.n4||'']);});
   const csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv'}));a.download=CONFIG.title+' - action list.csv';a.click();
 });
